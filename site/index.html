@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陈文杰 Francis Jie — Agent 开发者 · 个人博客</title>
+  <meta name="description" content="陈文杰 Francis Jie — AI Agent 开发者 · 全栈实践者。用 LangChain 编排智能体，用 Vue 构建界面，用 Python 连接一切。作品、技术栈与实践笔记。">
+  <link rel="canonical" href="https://cwjblog.gkgeek-set.cn/">
+  <!-- 分享预览卡 Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="陈文杰 · 个人主页">
+  <meta property="og:title" content="陈文杰 Francis Jie — AI Agent 开发者 · 全栈实践者">
+  <meta property="og:description" content="用 LangChain 编排智能体，用 Vue 构建界面，用 Python 连接一切 — 从前端到 AI Agent 的作品与实践。">
+  <meta property="og:url" content="https://cwjblog.gkgeek-set.cn/">
+  <meta property="og:image" content="https://cwjblog.gkgeek-set.cn/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="陈文杰 Francis Jie — AI Agent 开发者 · 全栈实践者">
+  <meta name="twitter:description" content="从前端到 AI Agent 的作品与实践。">
+  <meta name="twitter:image" content="https://cwjblog.gkgeek-set.cn/assets/og-cover.png">
+  <!-- 站点图标 -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#090909">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20260727a">
+</head>
+<body>
+
+  <!-- Frosted Nav -->
+  <nav class="nav" aria-label="主导航">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">陈文杰<span class="dot">.dev</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">关于</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#journey">经历</a></li>
+        <li><a href="#portfolio">作品集</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#writing">文章</a></li>
+        <li><a href="#life">生活</a></li>
+      </ul>
+      <!-- 黑胶唱片机 · 点击展开曲目列表 -->
+      <div class="music-dock" id="musicDock">
+        <button class="music-box" id="music" aria-haspopup="true" aria-expanded="false" aria-label="环境音乐：展开曲目列表" title="环境音乐 · Vinyl">
+          <span class="music-eq"><i></i><i></i><i></i><i></i></span>
+          <span class="turntable">
+            <span class="vinyl"><span class="vinyl-label"></span></span>
+            <span class="tonearm"><span class="tonearm-head"></span></span>
+          </span>
+        </button>
+        <div class="music-panel" id="musicPanel" role="menu" aria-label="曲目列表">
+          <div class="music-panel-head">VINYL · PIANO CLASSICS</div>
+          <button class="music-track" data-track="0" role="menuitem">
+            <span class="mt-idx">A1</span>
+            <span class="mt-name">致爱丽丝<small>FÜR ELISE · BEETHOVEN</small></span>
+            <span class="mt-state" aria-hidden="true"></span>
+          </button>
+          <button class="music-track" data-track="1" role="menuitem">
+            <span class="mt-idx">A2</span>
+            <span class="mt-name">月光奏鸣曲<small>MOONLIGHT SONATA · BEETHOVEN</small></span>
+            <span class="mt-state" aria-hidden="true"></span>
+          </button>
+          <button class="music-track" data-track="2" role="menuitem">
+            <span class="mt-idx">B1</span>
+            <span class="mt-name">命运交响曲<small>SYMPHONY NO.5 · BEETHOVEN</small></span>
+            <span class="mt-state" aria-hidden="true"></span>
+          </button>
+          <button class="music-track" data-track="3" role="menuitem">
+            <span class="mt-idx">B2</span>
+            <span class="mt-name">D 大调卡农<small>CANON IN D · PACHELBEL</small></span>
+            <span class="mt-state" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <a class="btn-filled" href="mailto:1539598168@qq.com">联系我</a>
+    </div>
+    <span class="nav-progress" aria-hidden="true"></span>
+  </nav>
+
+  <!-- Hero Boarding Pass -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">你好，我是</div>
+        <h1 class="hero-name">陈文杰</h1>
+        <div class="hero-role"><span class="nowrap">Agent 开发者，</span><span class="nowrap">全栈实践者</span></div>
+        <p class="hero-sub">
+          用 LangChain 编排智能体，用 Vue 构建界面，用 Python 连接一切。
+          这里记录我从前端到 AI Agent 的迁徙航线。
+        </p>
+      </div>
+
+      <aside class="pass-card">
+        <div class="pass-main">
+          <div class="pass-label"><span>✈</span> Boarding Pass · <span class="nowrap">开发者通行证</span></div>
+          <div class="pass-route">
+            <span><small>ORIGIN</small>FRONTEND</span>
+            <span class="arrow">⟶</span>
+            <span><small>DESTINATION</small>AI&nbsp;AGENT</span>
+          </div>
+          <div class="pass-heading"><span class="nowrap">多智能体工作流，</span><span class="nowrap">从设计稿</span><span class="nowrap">到生产环境</span></div>
+          <div class="pass-meta">
+            PASSENGER&nbsp;&nbsp;FRANCIS JIE / 陈文杰<br>
+            SEAT&nbsp;&nbsp;广东 · 广州<br>
+            CLASS&nbsp;&nbsp;计算机科学与技术 · 本科<br>
+            GATE&nbsp;&nbsp;LangChain / Vue3 / FastAPI
+          </div>
+          <div class="pass-actions">
+            <a class="btn-pill" href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf"><span class="glyph">⬇</span> 下载简历 PDF</a>
+            <a class="btn-pill" href="#portfolio"><span class="glyph">↗</span> 看我的线上作品</a>
+            <a class="btn-pill" href="mailto:1539598168@qq.com"><span class="glyph">@</span> 给我写邮件</a>
+          </div>
+        </div>
+        <div class="pass-barcode" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- 技术栈跑马灯 -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>LANGCHAIN</span><span>LANGGRAPH</span><span>MULTI-AGENT</span><span>RAG</span><span>VUE3</span><span>THREE.JS</span><span>FASTAPI</span><span>MYSQL</span><span>NGINX</span><span>OPENCV</span><span>PROMPT&nbsp;ENGINEERING</span><span>F5-TTS</span>
+      <span>LANGCHAIN</span><span>LANGGRAPH</span><span>MULTI-AGENT</span><span>RAG</span><span>VUE3</span><span>THREE.JS</span><span>FASTAPI</span><span>MYSQL</span><span>NGINX</span><span>OPENCV</span><span>PROMPT&nbsp;ENGINEERING</span><span>F5-TTS</span>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- About -->
+    <section class="section" id="about">
+      <h2 class="stamp reveal">About</h2>
+      <p class="stamp-caption reveal">关于我</p>
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="about-lede">
+            广东理工学院计算机科学与技术在读，现任高科极客会长。
+            我相信最好的学习方式是<em>把想法直接部署到生产环境</em>。
+          </p>
+          <p class="about-body">
+            从 python-qt 机器视觉标注平台，到日均活跃 126 人的校园小程序，再到基于
+            LangChain 的多智能体编排系统 —— 三段实习和两个校园项目让我完整走过了
+            "需求 → 设计 → 开发 → 部署 → 运维" 的全流程。带领团队斩获国家级奖项四项、
+            省级八项，但我更享受的是替队友修 bug 的那些深夜。
+          </p>
+        </div>
+        <div class="reveal" data-delay="1">
+          <div class="profile-chip">
+            <div class="avatar" aria-hidden="true">文</div>
+            <!-- 换成真实照片：<div class="avatar"><img src="img/me.jpg" alt="陈文杰"></div> -->
+            <div class="profile-meta">
+              <div class="name">陈文杰 · Francis Jie</div>
+              <div class="sub">GUANGZHOU · 23.13° N</div>
+            </div>
+          </div>
+        <dl class="about-facts">
+          <div class="fact"><dt>Base</dt><dd>广东 · 广州</dd></div>
+          <div class="fact"><dt>教育</dt><dd>广东理工学院 2023–2027</dd></div>
+          <div class="fact"><dt>方向</dt><dd>AI Agent / 全栈</dd></div>
+          <div class="fact"><dt>现职</dt><dd>AI 应用开发工程师（实习）</dd></div>
+          <div class="fact"><dt>社团</dt><dd>高科极客 · 会长</dd></div>
+        </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <h2 class="stamp reveal">Skills</h2>
+      <p class="stamp-caption reveal">技术栈</p>
+
+      <p class="skills-intro reveal">
+        我的技术栈围绕一条主线组织：<strong>让智能体真正落地到生产环境</strong>。
+        上层用 <strong>LangChain / LangGraph</strong> 编排多智能体与 RAG，中间用
+        <strong>Vue3 / FastAPI</strong> 把能力封装成可交互的产品，底层用
+        <strong>MySQL / Linux / Nginx</strong> 支撑部署与运维——从一张 Figma 设计稿，
+        到公网上跑着的服务，整条链路我都能独立打通。下面按五个方向展开：
+      </p>
+
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">01</span>Agent 开发</div>
+        <p class="feature-desc"><strong>LangChain / LangGraph / Coze / Dify</strong> — 多智能体编排、RAG 知识库（Chroma）、
+        Prompt 工程与工作流搭建。做过港口智能客服、企业微信助手、论文写作多 Agent 流水线。</p>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">02</span>前端工程</div>
+        <p class="feature-desc"><strong>Vue3 / React / uniapp / TypeScript</strong> — 从 Figma 设计稿到上线的一体化流程，
+        Element Plus、Vant、Pinia、axios，以及用 Three.js 做过 3D 龙门吊模型展示。</p>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">03</span>后端与数据</div>
+        <p class="feature-desc"><strong>Python (Flask / FastAPI) / Node.js (Express)</strong> — 三范式 MySQL 表设计，
+        索引、事务与锁机制，爬虫（requests / XPath / BeautifulSoup）与定时任务托管。</p>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">04</span>机器学习</div>
+        <p class="feature-desc"><strong>Scikit-learn / OpenCV</strong> — 机器视觉标注平台、本地大模型训练流程，
+        能独立搭建数据采集到模型应用的一体化程序。</p>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">05</span>部署运维</div>
+        <p class="feature-desc"><strong>Linux / Nginx / 宝塔</strong> — 完整的网站部署链路：反向代理、公网 IP
+        对接硬件、云服务器日常运维。工具链：Git、Apifox、Cursor、Claude Code、Figma。</p>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section class="section" id="journey">
+      <h2 class="stamp reveal">Journey</h2>
+      <p class="stamp-caption reveal">经历</p>
+
+      <div class="xp">
+        <span class="xp-progress" aria-hidden="true"></span>
+        <div class="xp-row current reveal">
+          <div class="xp-date">2026/01 — 至今</div>
+          <div>
+            <div class="xp-title">AI 应用开发工程师</div>
+            <div class="xp-org">广州惟一智能有限公司</div>
+            <p class="xp-desc">用 LangChain 搭建智能体平台框架，以 Flow 编排论文书写、英语阅读、智能成图的多
+            Agent 工作流；负责语音助手的 Prompt 工程与 RAG 润色链路；基于 Hermes 框架构建企业微信智能助手，
+            集任务分发、日报管理、日程安排、聊天总结于一体的多 Skill 定时流程。</p>
+          </div>
+        </div>
+        <div class="xp-row reveal">
+          <div class="xp-date">2025/09 — 2025/12</div>
+          <div>
+            <div class="xp-title">全栈实习生</div>
+            <div class="xp-org">广州云海科技有限公司</div>
+            <p class="xp-desc">独立完成 AI 船舶分析平台：Figma 页面设计、三范式 MySQL 建模（船时/桥时/航线多表索引）、
+            JavaScript 动态评分算法；用 LangChain + Chroma 搭建本地知识库模拟港口人工客服；Vue3 + Three.js
+            实现 3D 龙门吊展示层。</p>
+          </div>
+        </div>
+        <div class="xp-row reveal">
+          <div class="xp-date">2025/07 — 2025/09</div>
+          <div>
+            <div class="xp-title">Python 后端实习生</div>
+            <div class="xp-org">肇庆云虫科技有限公司</div>
+            <p class="xp-desc">用 python-qt 搭建机器视觉标注平台并打包为桌面工具，配套 Agent 工作流实时反馈日志异常；
+            独立搭建支持 cron 表达式的爬虫任务托管平台；基于 FastAPI 构建电池管理系统，优化机器视觉模块的
+            内存占用问题。</p>
+          </div>
+        </div>
+        <div class="xp-row reveal">
+          <div class="xp-date">2025/06 — 至今</div>
+          <div>
+            <div class="xp-title">总负责人 · 校园高科学院小程序</div>
+            <div class="xp-org">校园项目 · 4000+ 注册用户，日活约 126 人</div>
+            <p class="xp-desc">负责前端页面与数据库表设计，指导成员前后端联调，与校领导对接需求，
+            基于若依后台完成数据管理与日常运维。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section" id="portfolio">
+      <h2 class="stamp reveal">Portfolio</h2>
+      <p class="stamp-caption reveal">作品集 — 全部线上可访问，欢迎体验</p>
+
+      <div class="pf-grid">
+
+        <!-- 01 智慧港口可视化大屏（主打，横跨两列） -->
+        <div class="pf-card featured reveal">
+          <div class="pf-cover">
+            <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- 雷达 -->
+              <g stroke="#f7f9fa" fill="none">
+                <circle cx="200" cy="170" r="120" stroke-opacity="0.12"/>
+                <circle cx="200" cy="170" r="82" stroke-opacity="0.16"/>
+                <circle cx="200" cy="170" r="44" stroke-opacity="0.2"/>
+                <line x1="80" y1="170" x2="320" y2="170" stroke-opacity="0.08"/>
+                <line x1="200" y1="50" x2="200" y2="290" stroke-opacity="0.08"/>
+              </g>
+              <line class="cover-sweep" x1="200" y1="170" x2="318" y2="170" stroke="#e1bdff" stroke-opacity="0.8" stroke-width="1.5"/>
+              <circle class="cover-pulse" cx="252" cy="128" r="3.5" fill="#af50ff"/>
+              <circle class="cover-pulse d1" cx="160" cy="212" r="3" fill="#f7f9fa" fill-opacity="0.7"/>
+              <circle class="cover-pulse d2" cx="228" cy="226" r="2.5" fill="#f7f9fa" fill-opacity="0.5"/>
+              <!-- 四块大屏 -->
+              <g stroke="#f7f9fa" stroke-opacity="0.25" fill="none">
+                <rect x="400" y="60" width="170" height="100" rx="8"/>
+                <rect x="590" y="60" width="170" height="100" rx="8"/>
+                <rect x="400" y="180" width="170" height="100" rx="8"/>
+                <rect x="590" y="180" width="170" height="100" rx="8"/>
+              </g>
+              <polyline class="cover-flow" points="415,135 445,110 470,125 500,88 530,105 555,80" stroke="#af50ff" stroke-width="1.5" fill="none"/>
+              <polyline points="605,140 635,120 660,132 690,100 720,115 745,95" stroke="#f7f9fa" stroke-opacity="0.4" fill="none"/>
+              <g fill="#f7f9fa" fill-opacity="0.35">
+                <rect x="612" y="240" width="10" height="24"/><rect x="630" y="222" width="10" height="42"/>
+                <rect x="648" y="232" width="10" height="32"/><rect x="666" y="210" width="10" height="54"/>
+                <rect x="684" y="226" width="10" height="38"/><rect x="702" y="204" width="10" height="60"/>
+              </g>
+              <circle cx="420" cy="230" r="18" stroke="#e1bdff" stroke-opacity="0.6" fill="none"/>
+              <circle class="cover-pulse" cx="420" cy="230" r="7" fill="#e1bdff" fill-opacity="0.5"/>
+              <text x="400" y="46" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">4-SCREEN COMMAND CENTER</text>
+              <text x="86" y="310" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">SHIP RADAR · LIVE</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">DataV · Agent Analytics · Vue3</div>
+            <h3 class="pf-title">智慧港口可视化大屏</h3>
+            <p class="pf-desc">四块业务大屏的统一汇总入口 —— 进入系统后可切换四个不同可视化大屏；
+            分析大盘后台由 Agent 驱动，对港口船舶数据做智能分析与建议。</p>
+            <div class="pf-links">
+              <a href="http://ship-agent.gkgeek-set.cn" target="_blank" rel="noopener">进入系统 →</a>
+              <a href="http://portmanagement.gkgeek.cn/" target="_blank" rel="noopener">船舶分析平台</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 校园智能体平台 -->
+        <div class="pf-card reveal" data-delay="1">
+          <div class="pf-cover">
+            <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#f7f9fa" fill="none">
+                <rect x="60" y="50" width="180" height="64" rx="14" stroke-opacity="0.35"/>
+                <path d="M84 114 l-10 16 22-8" stroke-opacity="0.35"/>
+                <rect x="170" y="130" width="170" height="52" rx="14" stroke-opacity="0.2"/>
+              </g>
+              <g fill="#f7f9fa" fill-opacity="0.75">
+                <circle class="cover-pulse" cx="105" cy="82" r="4"/>
+                <circle class="cover-pulse d1" cx="127" cy="82" r="4"/>
+                <circle class="cover-pulse d2" cx="149" cy="82" r="4"/>
+              </g>
+              <line x1="192" y1="150" x2="300" y2="150" stroke="#f7f9fa" stroke-opacity="0.3"/>
+              <line x1="192" y1="164" x2="266" y2="164" stroke="#f7f9fa" stroke-opacity="0.18"/>
+              <path d="M296 44 l24 10 -24 10 -24 -10 z" stroke="#f7f9fa" stroke-opacity="0.6" fill="none"/>
+              <line x1="320" y1="54" x2="320" y2="74" stroke="#f7f9fa" stroke-opacity="0.5"/>
+              <text x="60" y="208" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">CAMPUS AGENT</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">Agent Platform · Campus</div>
+            <h3 class="pf-title">校园智能体平台</h3>
+            <p class="pf-desc">面向校园场景的智能体服务平台，开放体验环境，登录即可对话与搭建。</p>
+            <p class="pf-cred">体验账号 admin@example.com · admin123</p>
+            <div class="pf-links">
+              <a href="http://8.136.7.249:3030/" target="_blank" rel="noopener">在线体验 →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 Agent 工作流平台 -->
+        <div class="pf-card reveal">
+          <div class="pf-cover">
+            <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#f7f9fa" stroke-opacity="0.35" fill="none">
+                <rect x="40" y="92" width="72" height="40" rx="9"/>
+                <rect x="286" y="92" width="74" height="40" rx="9"/>
+                <rect x="164" y="34" width="76" height="40" rx="9"/>
+              </g>
+              <rect x="164" y="150" width="76" height="40" rx="9" stroke="#f7f9fa" stroke-opacity="0.7" fill="none"/>
+              <g stroke-width="1.2" fill="none">
+                <path class="cover-flow" d="M112 106 C 140 100, 150 62, 164 56" stroke="#f7f9fa" stroke-opacity="0.4"/>
+                <path class="cover-flow" d="M112 120 C 140 128, 150 164, 164 168" stroke="#f7f9fa" stroke-opacity="0.7"/>
+                <path class="cover-flow" d="M240 56 C 260 62, 272 100, 286 106" stroke="#f7f9fa" stroke-opacity="0.4"/>
+                <path class="cover-flow" d="M240 168 C 260 164, 272 128, 286 120" stroke="#f7f9fa" stroke-opacity="0.4"/>
+              </g>
+              <circle class="cover-pulse" cx="202" cy="170" r="3" fill="#f7f9fa"/>
+              <text x="40" y="208" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">SELF-HOSTED FLOWS</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">Workflow · Self-hosted</div>
+            <h3 class="pf-title">Agent 工作流搭建平台</h3>
+            <p class="pf-desc">自建的可视化 Agent 工作流编排平台，拖拽节点即可搭建多智能体流程。</p>
+            <div class="pf-links">
+              <a href="http://8.136.7.249:7860/flows" target="_blank" rel="noopener">打开画布 →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04 F5-TTS 语音克隆 -->
+        <div class="pf-card reveal" data-delay="1">
+          <div class="pf-cover">
+            <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="40" y1="112" x2="360" y2="112" stroke="#f7f9fa" stroke-opacity="0.1" stroke-dasharray="2 5"/>
+              <g fill="#f7f9fa" fill-opacity="0.5">
+                <rect class="cover-bar" x="56" y="88" width="5" height="48" rx="2.5" style="animation-delay:0s"/>
+                <rect class="cover-bar" x="74" y="72" width="5" height="80" rx="2.5" style="animation-delay:.12s"/>
+                <rect class="cover-bar" x="92" y="94" width="5" height="36" rx="2.5" style="animation-delay:.24s"/>
+                <rect class="cover-bar" x="110" y="62" width="5" height="100" rx="2.5" style="animation-delay:.36s"/>
+                <rect class="cover-bar" x="128" y="82" width="5" height="60" rx="2.5" style="animation-delay:.48s"/>
+                <rect class="cover-bar" x="146" y="70" width="5" height="84" rx="2.5" style="animation-delay:.6s"/>
+                <rect class="cover-bar" x="164" y="92" width="5" height="40" rx="2.5" style="animation-delay:.72s"/>
+              </g>
+              <rect class="cover-bar" x="182" y="54" width="5" height="116" rx="2.5" fill="#f7f9fa" style="animation-delay:.84s"/>
+              <g fill="#f7f9fa" fill-opacity="0.5">
+                <rect class="cover-bar" x="200" y="78" width="5" height="68" rx="2.5" style="animation-delay:.96s"/>
+                <rect class="cover-bar" x="218" y="90" width="5" height="44" rx="2.5" style="animation-delay:1.08s"/>
+                <rect class="cover-bar" x="236" y="66" width="5" height="92" rx="2.5" style="animation-delay:1.2s"/>
+                <rect class="cover-bar" x="254" y="86" width="5" height="52" rx="2.5" style="animation-delay:1.32s"/>
+                <rect class="cover-bar" x="272" y="74" width="5" height="76" rx="2.5" style="animation-delay:1.44s"/>
+                <rect class="cover-bar" x="290" y="94" width="5" height="36" rx="2.5" style="animation-delay:1.56s"/>
+                <rect class="cover-bar" x="308" y="82" width="5" height="60" rx="2.5" style="animation-delay:1.68s"/>
+                <rect class="cover-bar" x="326" y="96" width="5" height="32" rx="2.5" style="animation-delay:1.8s"/>
+              </g>
+              <text x="56" y="208" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">VOICE CLONE · F5-TTS</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">F5-TTS · FastAPI</div>
+            <h3 class="pf-title">F5-TTS 智能克隆语音后端</h3>
+            <p class="pf-desc">基于 F5-TTS 搭建的语音克隆服务：FastAPI 封装在线合成接口 + 完整 API 文档。</p>
+            <div class="pf-links">
+              <a href="mailto:1539598168@qq.com?subject=F5-TTS%20语音克隆演示" rel="noopener">邮件索取演示 →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 学习工作室首页 -->
+        <div class="pf-card reveal" data-delay="2">
+          <div class="pf-cover">
+            <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#f7f9fa" stroke-opacity="0.25" fill="none">
+                <polyline points="70,150 130,70 200,120 260,54 330,110"/>
+                <line x1="130" y1="70" x2="200" y2="40"/>
+                <line x1="200" y1="120" x2="290" y2="160"/>
+              </g>
+              <g fill="#f7f9fa" fill-opacity="0.6">
+                <circle cx="70" cy="150" r="3"/><circle cx="130" cy="70" r="3"/>
+                <circle cx="200" cy="120" r="3"/><circle cx="330" cy="110" r="3"/>
+                <circle cx="200" cy="40" r="2.5"/><circle cx="290" cy="160" r="2.5"/>
+              </g>
+              <circle class="cover-pulse" cx="260" cy="54" r="5" fill="#f7f9fa"/>
+              <circle cx="260" cy="54" r="12" stroke="#f7f9fa" stroke-opacity="0.35" fill="none"/>
+              <text x="70" y="204" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">KNOWLEDGE STUDIO</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">Web · Knowledge Base</div>
+            <h3 class="pf-title">学习工作室首页</h3>
+            <p class="pf-desc">团队学习工作室的门户站点，沉淀知识库与项目成果的展示入口。</p>
+            <div class="pf-links">
+              <a href="http://knowledge_web.gkgeek-set.cn" target="_blank" rel="noopener">访问站点 →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 06 飞书 Hermes 智能助手 -->
+        <div class="pf-card reveal">
+          <div class="pf-cover">
+            <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#f7f9fa" stroke-opacity="0.5" fill="none">
+                <path d="M92 150 L250 74 L188 128 L196 162 L214 138"/>
+                <line x1="188" y1="128" x2="250" y2="74" stroke-opacity="0.25"/>
+              </g>
+              <g fill="none" stroke-linecap="round">
+                <path class="cover-pulse" d="M268 96 a 36 36 0 0 1 26 30" stroke="#f7f9fa" stroke-opacity="0.8"/>
+                <path class="cover-pulse d1" d="M276 80 a 56 56 0 0 1 40 46" stroke="#f7f9fa" stroke-opacity="0.4"/>
+                <path class="cover-pulse d2" d="M284 64 a 76 76 0 0 1 54 62" stroke="#f7f9fa" stroke-opacity="0.55"/>
+              </g>
+              <text x="92" y="204" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">HERMES · FEISHU BOT</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">Hermes · 飞书应用</div>
+            <h3 class="pf-title">飞书 Hermes 智能助手</h3>
+            <p class="pf-desc">多 Skill + cron 定时流程：任务分发、日报管理、日程安排、聊天记录总结，
+            已作为飞书应用上线。</p>
+            <div class="pf-links">
+              <a href="https://applink.feishu.cn/T973O8XfEUQD" target="_blank" rel="noopener">在飞书中打开 →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 07 OpenWebUI 二开 -->
+        <div class="pf-card reveal" data-delay="1">
+          <div class="pf-cover">
+            <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g stroke="#f7f9fa" stroke-opacity="0.3" fill="none">
+                <rect x="56" y="46" width="230" height="132" rx="10"/>
+                <line x1="56" y1="74" x2="286" y2="74"/>
+              </g>
+              <g fill="#f7f9fa" fill-opacity="0.35">
+                <circle cx="74" cy="60" r="3"/><circle cx="88" cy="60" r="3"/><circle cx="102" cy="60" r="3"/>
+              </g>
+              <text x="74" y="104" font-family="JetBrains Mono, monospace" font-size="11" fill="#828384">$ git clone open-webui</text>
+              <text x="74" y="126" font-family="JetBrains Mono, monospace" font-size="11" fill="#828384">$ contribute --feature</text>
+              <rect class="cover-blink" x="74" y="138" width="7" height="12" fill="#f7f9fa"/>
+              <path class="cover-pulse" d="M322 84 l7 15 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2 z" stroke="#f7f9fa" stroke-opacity="0.7" fill="none"/>
+              <text x="306" y="152" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1" fill="#f0f0f0">2K+</text>
+              <text x="56" y="206" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">OPEN SOURCE</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">Open Source · GitHub</div>
+            <h3 class="pf-title">OpenWebUI 二次开发</h3>
+            <p class="pf-desc">参与 OpenWebUI 的二次开发与功能贡献，项目持续迭代中。</p>
+            <span class="pf-star">★ 2k stars</span>
+            <div class="pf-links">
+              <a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 08 Mineradio 3D 音乐播放器 -->
+        <div class="pf-card reveal" data-delay="2">
+          <div class="pf-cover">
+            <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- 3D 歌单架：透视排列的专辑卡 -->
+              <g stroke="#f7f9fa" fill="none">
+                <path d="M64 64 L118 56 L118 152 L64 164 Z" stroke-opacity="0.7"/>
+                <path d="M138 60 L184 54 L184 144 L138 153 Z" stroke-opacity="0.45"/>
+                <path d="M202 57 L240 52 L240 137 L202 144 Z" stroke-opacity="0.3"/>
+                <path d="M256 55 L288 51 L288 131 L256 137 Z" stroke-opacity="0.2"/>
+              </g>
+              <line x1="52" y1="172" x2="304" y2="136" stroke="#f7f9fa" stroke-opacity="0.15"/>
+              <!-- 首张专辑上的黑胶 -->
+              <circle cx="91" cy="106" r="20" stroke="#f7f9fa" stroke-opacity="0.55" fill="none"/>
+              <circle cx="91" cy="106" r="12" stroke="#f7f9fa" stroke-opacity="0.25" fill="none"/>
+              <circle cx="91" cy="106" r="3" fill="#f7f9fa" fill-opacity="0.7"/>
+              <!-- 节奏粒子 -->
+              <g fill="#f7f9fa">
+                <circle class="cover-pulse" cx="322" cy="70" r="2.5" fill-opacity="0.7"/>
+                <circle class="cover-pulse d1" cx="342" cy="96" r="2" fill-opacity="0.45"/>
+                <circle class="cover-pulse d2" cx="330" cy="122" r="2.5" fill-opacity="0.6"/>
+                <circle class="cover-pulse d1" cx="350" cy="58" r="1.5" fill-opacity="0.35"/>
+              </g>
+              <!-- 均衡器 -->
+              <g fill="#f7f9fa" fill-opacity="0.5">
+                <rect class="cover-bar" x="318" y="150" width="4" height="26" rx="2" style="animation-delay:0s"/>
+                <rect class="cover-bar" x="330" y="142" width="4" height="34" rx="2" style="animation-delay:.18s"/>
+                <rect class="cover-bar" x="342" y="156" width="4" height="20" rx="2" style="animation-delay:.36s"/>
+                <rect class="cover-bar" x="354" y="146" width="4" height="30" rx="2" style="animation-delay:.54s"/>
+              </g>
+              <text x="52" y="208" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">MINERADIO · 3D MUSIC PLAYER</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">Electron · Node.js</div>
+            <h3 class="pf-title">Mineradio 沉浸式 3D 音乐播放器</h3>
+            <p class="pf-desc">Electron 桌面端音乐空间：天气电台动态生成播放队列、节奏驱动的粒子舞台与歌词舞台、
+            3D 歌单架浏览，接入网易云 / QQ 音乐搜索与歌单，Windows / macOS 双端 + 自动更新。</p>
+            <div class="pf-links">
+              <a href="https://github.com/123akw/music-3D" target="_blank" rel="noopener">GitHub →</a>
+              <a href="https://github.com/123akw/music-3D/releases" target="_blank" rel="noopener">下载安装包</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 09 企业微信 AI 机器人 -->
+        <div class="pf-card reveal">
+          <div class="pf-cover">
+            <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Accessibility UI 树 -->
+              <g stroke="#f7f9fa" stroke-opacity="0.3" fill="none">
+                <path d="M84 56 L84 160"/>
+                <path d="M84 76 L112 76"/>
+                <path d="M84 112 L112 112"/>
+                <path d="M84 148 L112 148"/>
+                <path d="M120 112 L120 132 L142 132"/>
+              </g>
+              <g fill="#f7f9fa">
+                <rect x="76" y="40" width="16" height="10" rx="3" fill-opacity="0.6"/>
+                <rect x="112" y="71" width="24" height="10" rx="3" fill-opacity="0.35"/>
+                <rect x="112" y="107" width="24" height="10" rx="3" fill-opacity="0.55"/>
+                <rect x="142" y="127" width="24" height="10" rx="3" fill-opacity="0.35"/>
+                <rect x="112" y="143" width="24" height="10" rx="3" fill-opacity="0.35"/>
+              </g>
+              <!-- 消息气泡：来信 + AI 回复 -->
+              <g>
+                <rect x="216" y="58" width="108" height="34" rx="12" stroke="#f7f9fa" stroke-opacity="0.35" fill="none"/>
+                <line x1="232" y1="71" x2="304" y2="71" stroke="#f7f9fa" stroke-opacity="0.3"/>
+                <line x1="232" y1="81" x2="282" y2="81" stroke="#f7f9fa" stroke-opacity="0.2"/>
+                <circle class="cover-pulse" cx="330" cy="60" r="4" fill="#f7f9fa" fill-opacity="0.8"/>
+              </g>
+              <g>
+                <rect x="238" y="112" width="108" height="42" rx="12" stroke="#f7f9fa" stroke-opacity="0.65" fill="rgba(247,249,250,0.04)"/>
+                <text x="254" y="132" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1" fill="#a8a8b0">AI REPLY</text>
+                <line x1="254" y1="142" x2="318" y2="142" stroke="#f7f9fa" stroke-opacity="0.35"/>
+                <rect class="cover-blink" x="322" y="137" width="5" height="9" fill="#f7f9fa"/>
+              </g>
+              <path d="M166 108 C 192 108 192 128 216 128" stroke="#f7f9fa" stroke-opacity="0.25" stroke-dasharray="3 5" fill="none"/>
+              <text x="76" y="204" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="3" fill="#6b6b6b">WECOM BOT · AXUIELEMENT</text>
+            </svg>
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">Python · macOS Accessibility</div>
+            <h3 class="pf-title">企业微信 AI 自动回复机器人</h3>
+            <p class="pf-desc">基于 macOS 原生 Accessibility API 读取企微 UI 树感知新消息，DeepSeek 驱动
+            私聊 / 群聊自动回复，内置 BM25 知识库检索与工具调用 —— 零注入、纯本地、后台运行不抢焦点。</p>
+            <div class="pf-links">
+              <a href="https://github.com/123akw/weixin" target="_blank" rel="noopener">GitHub →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Archive — 未上线项目档案（行式，与作品集卡片区分形态） -->
+    <section class="section" id="projects">
+      <h2 class="stamp reveal">Archive</h2>
+      <p class="stamp-caption reveal">项目档案 — 实习与竞赛交付</p>
+
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">01</span>智能环保回收箱</div>
+        <div class="feature-desc"><strong>uniapp / Flask / IoT</strong> — 软硬件一体的小程序项目，
+        云服务器暴露公网 IP 对接硬件、实时收取传感数据；为团队搭建前后端框架与 git 分支流程并负责代码审核。
+          <div class="row-links"><span class="row-badge">2025 挑战杯 · 省二等奖</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">02</span>爬虫任务托管平台</div>
+        <div class="feature-desc"><strong>Python / cron / Figma</strong> — 支持 cron 表达式定时调度的爬虫托管平台，
+        从页面设计到部署独立完成。
+          <div class="row-links"><span class="row-badge">实习期独立交付</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">03</span>机器视觉标注平台</div>
+        <div class="feature-desc"><strong>python-qt / OpenCV</strong> — 供数据标注与模型训练使用的桌面平台，
+        可打包 exe 分发；配套 Agent 工作流实时反馈日志异常。
+          <div class="row-links"><span class="row-badge">公司内部日常在用</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">04</span>电池管理系统</div>
+        <div class="feature-desc"><strong>FastAPI / 爬虫</strong> — 后台实时抓取并映射电池数据，
+        与爬虫托管平台联动，为业务侧提供持续更新的数据面板。
+          <div class="row-links"><span class="row-badge">实习期交付</span></div>
+        </div>
+      </div>
+
+      <div class="awards reveal">
+        <div class="award"><span>睿抗机器人开发者大赛 · 本科组</span><b>国赛二等奖</b></div>
+        <div class="award"><span>全国 ICAN AI 应用开发挑战赛</span><b>国赛二等奖</b></div>
+        <div class="award"><span>全国信息素养大赛 · Python 赛道</span><b>国赛二等奖</b></div>
+        <div class="award"><span>粤港澳大湾区 IT 挑战赛</span><b>省赛二等奖</b></div>
+        <div class="award"><span>蓝桥杯 · Python 赛道</span><b>省二等奖</b></div>
+        <div class="award"><span>第七届传智杯</span><b>国赛优秀奖</b></div>
+        <div class="award"><span>数据库系统工程师</span><b>中级证书</b></div>
+        <div class="award"><span>CCF 官方验题</span><b>志愿者</b></div>
+      </div>
+    </section>
+
+    <!-- Writing -->
+    <section class="section" id="writing">
+      <h2 class="stamp reveal">Writing</h2>
+      <p class="stamp-caption reveal">最新文章</p>
+
+      <div class="post-list">
+        <a class="post-row reveal" href="posts/multi-agent-langchain.html">
+          <span class="post-date">2026-07-02</span>
+          <span>
+            <span class="post-title">用 LangChain + Flow 编排多智能体：论文写作流水线实录</span>
+            <p class="post-excerpt">把论文书写拆成检索、大纲、成稿、润色四个 Agent，编排比单个大 Prompt 可靠在哪里。</p>
+          </span>
+          <span class="post-arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Life -->
+    <section class="section" id="life">
+      <h2 class="stamp reveal">Life</h2>
+      <p class="stamp-caption reveal">个人生活 — 代码之外的航段</p>
+
+      <div class="life-strip-wrap reveal">
+        <div class="life-strip" id="lifeStrip">
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/ican-national-final.jpg" alt="2025 iCAN 大学生创新创业大赛 AI 挑战赛全国总决赛颁奖现场，与队友合影" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">AWARD · iCAN 2025</span>
+              <span class="life-title">iCAN 全国总决赛 · 领奖夜</span>
+              <p class="life-desc">和队友们把国赛奖状一起带回了家。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/raicom-national-final.jpg" alt="2025 睿抗机器人开发者大赛 RAICOM 全国总决赛 AI 视觉应用赛项现场" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">RAICOM · FINAL</span>
+              <span class="life-title">睿抗全国总决赛打卡</span>
+              <p class="life-desc">AI 视觉应用赛项的赛场门牌。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/sztu-gate.jpg" alt="深圳技术大学校门" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">DEPART · SHENZHEN</span>
+              <span class="life-title">出征 · 深圳技术大学</span>
+              <p class="life-desc">大巴抵达校门那一刻，比赛才算开始。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/challenge-cup-team.jpg" alt="信息技术学院挑战杯院级决赛团队合影" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">TEAM · 挑战杯</span>
+              <span class="life-title">"挑战杯"院级决赛合影</span>
+              <p class="life-desc">手里的粉色奖金牌就是最好的团建。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/stairwell-prep.jpg" alt="比赛前在楼梯间和队友最后一轮过稿" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">BACKSTAGE</span>
+              <span class="life-title">路演前的楼梯间</span>
+              <p class="life-desc">最紧张的部分从来不在台上。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/team-formal-portrait.jpg" alt="团队白衬衫正装合影" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">TEAM · SUIT UP</span>
+              <span class="life-title">全员正装日</span>
+              <p class="life-desc">难得一次白衬衫合影，站姿比代码还整齐。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/info-tech-college-crew.jpg" alt="现代信息技术产业学院前的团队合影" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">CREW · 学院</span>
+              <span class="life-title">产业学院的兄弟们</span>
+              <p class="life-desc">红色大字下的合影，一起写代码的都在这了。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/workspace-buddy.jpg" alt="工位上与搭档的自拍" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">OFFICE DAYS</span>
+              <span class="life-title">工位日常</span>
+              <p class="life-desc">debug 间隙的标准剪刀手。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/dinner-cheers.jpg" alt="铁板牛排餐桌上三杯饮料碰杯" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">CHEERS</span>
+              <span class="life-title">铁板牛排 · 碰杯</span>
+              <p class="life-desc">该庆祝的日子，三杯饮料也算香槟。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/boarding-pass-chongqing.jpg" alt="广州白云机场飞往重庆的登机牌" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">BOARDING · CAN → CKG</span>
+              <span class="life-title">飞往重庆的登机牌</span>
+              <p class="life-desc">AQ1101 · 20A —— 这张登机牌不是 CSS 画的。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/flight-window.jpg" alt="与朋友在飞机上的自拍" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">IN FLIGHT</span>
+              <span class="life-title">飞往下一站</span>
+              <p class="life-desc">靠窗的位置留给更紧张的那个人。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/sightseeing-shuttle.jpg" alt="景区观光车上与朋友的自拍" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">ON THE ROAD</span>
+              <span class="life-title">景区观光车</span>
+              <p class="life-desc">挂着讲解器，风把头发吹成了新发型。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/qinling-sunset.jpg" alt="夕阳下与朋友们在秦陵未解之谜景区自拍" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">XI'AN · SUNSET</span>
+              <span class="life-title">夕阳下的"秦陵未解之谜"</span>
+              <p class="life-desc">握着门票，在广场被染成暖色时按下快门。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/huashan-night-gate.jpg" alt="夜爬华山，灯火通明的山门牌坊前自拍" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">MT. HUA · NIGHT</span>
+              <span class="life-title">夜爬华山 · 山门</span>
+              <p class="life-desc">月亮还挂在天上，我们从这里开始上山。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/huashan-night-cat.jpg" alt="夜爬华山途中遇到的橘白猫" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">MT. HUA · CAT</span>
+              <span class="life-title">华山守夜猫</span>
+              <p class="life-desc">登山杖还没焐热，先被一只橘白猫拦下。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot portrait">
+            <div class="life-photo"><img src="assets/life/huashan-stele.jpg" alt="华山论剑石碑" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">MT. HUA</span>
+              <span class="life-title">华山论剑</span>
+              <p class="life-desc">写代码的人，也要来一次真正的论剑。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/xiamen-gulangyu-gate.jpg" alt="厦门校门红灯笼下与朋友们的合影" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">XIAMEN</span>
+              <span class="life-title">厦门 · 红灯笼下</span>
+              <p class="life-desc">"龙马精神 开启新篇"——连横幅都在替旅行加油。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/riverside-selfie.jpg" alt="江边草坡上与朋友的自拍，远处是大桥和灯塔" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">RIVERSIDE</span>
+              <span class="life-title">江边的下午</span>
+              <p class="life-desc">风大浪平，适合发呆，也适合自拍。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot">
+            <div class="life-photo"><img src="assets/life/stone-wall-duo.jpg" alt="景区石墙金字前与朋友合影" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">SUMMER TRIP</span>
+              <span class="life-title">石墙金字前</span>
+              <p class="life-desc">白色系穿搭，和景区的大字合一张。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot portrait">
+            <div class="life-photo"><img src="assets/life/pipe-organ-recital.jpg" alt="教堂里的管风琴演奏会现场" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">PIPE ORGAN</span>
+              <span class="life-title">管风琴演奏会</span>
+              <p class="life-desc">第一次现场听管风琴，木头和铜管都在发光。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="life-shot portrait">
+            <div class="life-photo"><img src="assets/life/night-lamp.jpg" alt="深夜路灯下倚墙独照" loading="lazy"></div>
+            <figcaption>
+              <span class="life-tag">MIDNIGHT WALK</span>
+              <span class="life-title">深夜路灯下</span>
+              <p class="life-desc">散步是最好的 code review。</p>
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <div class="life-nav">
+          <span class="life-count" aria-live="polite"><span id="lifeIndex">01</span> / 21</span>
+          <button class="life-arrow" id="lifePrev" aria-label="上一张">←</button>
+          <button class="life-arrow" id="lifeNext" aria-label="下一张">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-band" id="contact">
+      <p class="contact-line reveal">有想法要一起落地？</p>
+      <a class="contact-email reveal" data-delay="1" href="mailto:1539598168@qq.com">1539598168@qq.com</a>
+      <p class="contact-resume reveal" data-delay="2"><a href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历 PDF</a></p>
+    </section>
+  </main>
+
+  <!-- Coordinate Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="plus">+</span>
+        <span>陈文杰 Francis Jie · Agent 开发者</span>
+        <span>© <span id="year">2026</span></span>
+      </div>
+      <div class="footer-coord">
+        <span id="coord">23.1291° N, 113.2644° E</span>
+        <span>GUANGZHOU</span>
+        <span class="heart">♥</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js?v=20260727a"></script>
+</body>
+</html>

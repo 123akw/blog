@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用 LangChain + Flow 编排多智能体 — 陈文杰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20260713d">
+</head>
+<body>
+
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html">陈文杰<span class="dot">.dev</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">关于</a></li>
+        <li><a href="../index.html#skills">技能</a></li>
+        <li><a href="../index.html#journey">经历</a></li>
+        <li><a href="../index.html#portfolio">作品集</a></li>
+        <li><a href="../index.html#projects">项目</a></li>
+        <li><a href="../index.html#writing">文章</a></li>
+      </ul>
+      <a class="btn-filled" href="mailto:1539598168@qq.com">联系我</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <a class="back-link" href="../index.html#writing">← 返回文章列表</a>
+    <p class="article-kicker" style="margin-top:48px">Agent Engineering</p>
+    <h1>用 LangChain + Flow 编排多智能体：论文写作流水线实录</h1>
+    <p class="article-meta">2026-07-02 · 约 8 分钟 · LangChain / 多智能体</p>
+
+    <div class="article-body">
+      <p>
+        单个大 Prompt 写论文，输出像一锅粥：结构飘忽、引用张冠李戴、改一处崩全篇。
+        在惟一智能做智能体平台时，我把这件事拆成了一条流水线 —— 检索、大纲、成稿、润色，
+        四个各司其职的 Agent，用 Flow 串起来。
+      </p>
+
+      <blockquote>编排的价值不在于"更多的模型调用"，而在于每一步都变得可观测、可重试、可替换。</blockquote>
+
+      <h2>01 · 为什么拆</h2>
+      <p>
+        大 Prompt 的失败模式是隐性的：你不知道是检索没找到资料，还是大纲没立住，还是文笔跑偏。
+        拆成多 Agent 之后，每个环节有明确的输入输出契约，坏了哪一环，日志里一目了然。
+        这和后端把单体拆成服务是同一个直觉。
+      </p>
+
+      <h2>02 · 流水线结构</h2>
+      <figure class="flow" aria-label="四段式 Agent 流水线">
+        <div class="flow-track">
+          <div class="flow-node">
+            <span class="flow-idx">01</span>
+            <span class="flow-name">检索 Agent</span>
+            <span class="flow-out">资料清单</span>
+          </div>
+          <span class="flow-link" aria-hidden="true"></span>
+          <div class="flow-node">
+            <span class="flow-idx">02</span>
+            <span class="flow-name">大纲 Agent</span>
+            <span class="flow-out">章节树 JSON</span>
+          </div>
+          <span class="flow-link" aria-hidden="true"></span>
+          <div class="flow-node">
+            <span class="flow-idx">03</span>
+            <span class="flow-name">成稿 Agent</span>
+            <span class="flow-out">分章草稿</span>
+          </div>
+          <span class="flow-link" aria-hidden="true"></span>
+          <div class="flow-node is-final">
+            <span class="flow-idx">04</span>
+            <span class="flow-name">润色 Agent</span>
+            <span class="flow-out">终稿 + diff</span>
+          </div>
+        </div>
+        <figcaption>四个 Agent 各司其职 · 中间产物全部结构化，坏在哪一环，日志一目了然</figcaption>
+      </figure>
+      <p>
+        关键约定是<strong>中间产物全部结构化</strong>。大纲 Agent 输出的是章节树 JSON 而非自然语言，
+        成稿 Agent 按章节逐个生成 —— 这样任何一章重写都不影响其他章节，用户改需求时只需从
+        对应节点重新触发下游。
+      </p>
+
+      <h2>03 · 踩过的坑</h2>
+      <p>
+        一是<code>状态传递</code>：早期把全文塞进每个 Agent 的上下文，token 爆炸。后来改成只传
+        章节树 + 当前章节的相关检索片段，成本降了七成。二是<code>润色 Agent 的越权</code>：
+        它会"顺手"改动事实性内容，最后用 diff 校验强制它只许动措辞、不许动引用。
+      </p>
+
+      <h2>04 · 收尾</h2>
+      <p>
+        多智能体不是银弹，编排本身就是新的复杂度。但当任务天然分阶段、且每阶段有可校验的产物时，
+        流水线的可靠性收益远大于编排成本。下一篇我会写港口客服场景里 RAG 的三次重构，那是另一个
+        "结构化打败大力出奇迹"的故事。
+      </p>
+    </div>
+
+    <aside class="article-author">
+      <div class="aa-avatar" aria-hidden="true">文</div>
+      <div class="aa-body">
+        <div class="aa-name">陈文杰 · Francis Jie</div>
+        <p class="aa-desc">AI Agent 开发者 · 全栈实践者。用 LangChain 编排智能体，从设计稿到生产环境独立打通全链路。</p>
+        <div class="aa-links">
+          <a href="../resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历</a>
+          <a href="mailto:1539598168@qq.com">@ 邮件联系</a>
+          <a href="../index.html#writing">← 更多文章</a>
+        </div>
+      </div>
+    </aside>
+  </article>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="plus">+</span>
+        <span>陈文杰 Francis Jie · Agent 开发者</span>
+      </div>
+      <div class="footer-coord">
+        <span>23.1291° N, 113.2644° E</span>
+        <span>GUANGZHOU</span>
+        <span class="heart">♥</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=20260713d"></script>
+  <script>
+    /* 阅读进度条 */
+    (function () {
+      var bar = document.querySelector('.read-progress > span');
+      if (!bar) return;
+      function upd() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0).toFixed(1) + '%';
+      }
+      addEventListener('scroll', upd, { passive: true });
+      addEventListener('resize', upd);
+      upd();
+    })();
+  </script>
+</body>
+</html>
