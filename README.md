@@ -2,11 +2,50 @@
 
 基于 `design-system/DESIGN.md`（"午夜航站楼"暗色设计系统）搭建的纯静态个人博客。
 
+**在线访问：<https://cwjblog.gkgeek-set.cn/>**
+
+## 前端展示
+
+> 全站为 `#090909` 近黑画布 + 发丝线分隔的暗色设计，紫罗兰 `#af50ff` 只在重点处出现。
+
+### 首页 Hero · 登机牌卡片
+
+![Hero 登机牌](docs/screenshots/hero.png)
+
+### 关于 & 技能
+
+| 关于 | 技能矩阵 |
+|:---:|:---:|
+| ![关于](docs/screenshots/about.png) | ![技能](docs/screenshots/skills.png) |
+
+### 经历时间线 & 作品集
+
+| 经历（航线时间线） | 作品集（生成式 SVG 封面） |
+|:---:|:---:|
+| ![经历](docs/screenshots/journey.png) | ![作品集](docs/screenshots/portfolio.png) |
+
+### 项目档案 & 文章列表
+
+| 项目档案 | 文章 |
+|:---:|:---:|
+| ![项目](docs/screenshots/projects.png) | ![文章](docs/screenshots/writing.png) |
+
+### 个人生活 · 拍立得胶片带
+
+![个人生活](docs/screenshots/life.png)
+
+### 文章详情页 & GPS 页脚
+
+| 文章页 | 页脚 |
+|:---:|:---:|
+| ![文章页](docs/screenshots/post.png) | ![页脚](docs/screenshots/footer.png) |
+
 ## 目录结构
 
 ```
 blog/
 ├── README.md            # 本文件
+├── docs/screenshots/    # README 用的前端截图
 ├── design-system/       # 设计系统（风格参考与设计 token）
 │   ├── DESIGN.md        # 主设计文档：色彩 / 字体 / 组件 / 布局规范
 │   ├── variables.css    # CSS 自定义属性版 token
