@@ -22,26 +22,21 @@
   <!-- 站点图标 -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#090909">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20260727a">
+  <meta name="theme-color" content="#030712">
+  <link rel="stylesheet" href="css/style.css?v=20260727b">
 </head>
 <body>
 
   <!-- Frosted Nav -->
   <nav class="nav" aria-label="主导航">
     <div class="nav-inner">
-      <a class="nav-brand" href="#top">陈文杰<span class="dot">.dev</span></a>
+      <a class="nav-brand" href="#top" aria-label="返回首页"><span class="prompt-mark">&gt;_</span> CJ<span class="dot">.EXE</span></a>
       <ul class="nav-links">
-        <li><a href="#about">关于</a></li>
-        <li><a href="#skills">技能</a></li>
-        <li><a href="#journey">经历</a></li>
-        <li><a href="#portfolio">作品集</a></li>
-        <li><a href="#projects">项目</a></li>
-        <li><a href="#writing">文章</a></li>
-        <li><a href="#life">生活</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#journey">JOURNEY</a></li>
+        <li><a href="#portfolio">WORK</a></li>
+        <li><a href="#life">LIFE</a></li>
       </ul>
       <!-- 黑胶唱片机 · 点击展开曲目列表 -->
       <div class="music-dock" id="musicDock">
@@ -76,43 +71,56 @@
           </button>
         </div>
       </div>
-      <a class="btn-filled" href="mailto:1539598168@qq.com">联系我</a>
+      <a class="btn-filled" href="mailto:1539598168@qq.com">CONTACT ↗</a>
     </div>
     <span class="nav-progress" aria-hidden="true"></span>
   </nav>
 
-  <!-- Hero Boarding Pass -->
+  <aside class="chapter-rail" aria-label="页面章节">
+    <a href="#top" data-index="01"><span>HOME</span></a>
+    <a href="#about" data-index="02"><span>ABOUT</span></a>
+    <a href="#skills" data-index="03"><span>SKILLS</span></a>
+    <a href="#journey" data-index="04"><span>JOURNEY</span></a>
+    <a href="#portfolio" data-index="05"><span>WORK</span></a>
+    <a href="#life" data-index="06"><span>LIFE</span></a>
+  </aside>
+
+  <!-- Hero · Anime Code Runner -->
   <header class="hero" id="top">
+    <div class="hero-art" aria-hidden="true">
+      <img src="assets/anime/code-runner-hero.jpg" alt="">
+      <span class="hero-scan"></span>
+      <span class="hero-bracket bracket-a"></span>
+      <span class="hero-bracket bracket-b"></span>
+    </div>
     <div class="hero-inner">
-      <div>
-        <div class="hero-kicker">你好，我是</div>
+      <div class="hero-copy">
         <h1 class="hero-name">陈文杰</h1>
         <div class="hero-role"><span class="nowrap">Agent 开发者，</span><span class="nowrap">全栈实践者</span></div>
         <p class="hero-sub">
-          用 LangChain 编排智能体，用 Vue 构建界面，用 Python 连接一切。
-          这里记录我从前端到 AI Agent 的迁徙航线。
+          用 LangChain 编排智能体，用 Vue 构建体验，用 Python 把想法部署上线。
         </p>
+        <div class="hero-actions">
+          <a class="hero-primary" href="#portfolio">查看作品 <span>↗</span></a>
+          <a class="hero-secondary" href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">下载简历 <span>↓</span></a>
+        </div>
+        <div class="hero-status"><i></i> OPEN TO WORK <span>// GUANGZHOU</span></div>
       </div>
 
       <aside class="pass-card">
         <div class="pass-main">
-          <div class="pass-label"><span>✈</span> Boarding Pass · <span class="nowrap">开发者通行证</span></div>
+          <div class="pass-label"><span>◈</span> AGENT OS · <span class="nowrap">DEVELOPER PROFILE</span></div>
           <div class="pass-route">
-            <span><small>ORIGIN</small>FRONTEND</span>
+            <span><small>INPUT</small>IDEA</span>
             <span class="arrow">⟶</span>
-            <span><small>DESTINATION</small>AI&nbsp;AGENT</span>
+            <span><small>OUTPUT</small>PRODUCTION</span>
           </div>
-          <div class="pass-heading"><span class="nowrap">多智能体工作流，</span><span class="nowrap">从设计稿</span><span class="nowrap">到生产环境</span></div>
+          <div class="pass-heading"><span class="nowrap">BUILD / SHIP /</span><span class="nowrap">ITERATE</span></div>
           <div class="pass-meta">
-            PASSENGER&nbsp;&nbsp;FRANCIS JIE / 陈文杰<br>
-            SEAT&nbsp;&nbsp;广东 · 广州<br>
-            CLASS&nbsp;&nbsp;计算机科学与技术 · 本科<br>
-            GATE&nbsp;&nbsp;LangChain / Vue3 / FastAPI
-          </div>
-          <div class="pass-actions">
-            <a class="btn-pill" href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf"><span class="glyph">⬇</span> 下载简历 PDF</a>
-            <a class="btn-pill" href="#portfolio"><span class="glyph">↗</span> 看我的线上作品</a>
-            <a class="btn-pill" href="mailto:1539598168@qq.com"><span class="glyph">@</span> 给我写邮件</a>
+            USER&nbsp;&nbsp;FRANCIS JIE / 陈文杰<br>
+            CORE&nbsp;&nbsp;LANGCHAIN / LANGGRAPH / RAG<br>
+            STACK&nbsp;&nbsp;VUE3 / FASTAPI / MYSQL<br>
+            STATUS&nbsp;&nbsp;<b>ONLINE</b>
           </div>
         </div>
         <div class="pass-barcode" aria-hidden="true"></div>
@@ -132,8 +140,8 @@
 
     <!-- About -->
     <section class="section" id="about">
-      <h2 class="stamp reveal">About</h2>
-      <p class="stamp-caption reveal">关于我</p>
+      <h2 class="stamp reveal">About <span>/ Player Profile</span></h2>
+      <p class="stamp-caption reveal">关于我 · PROFILE INITIALIZED</p>
       <div class="about-grid">
         <div class="reveal">
           <p class="about-lede">
@@ -169,8 +177,8 @@
 
     <!-- Skills -->
     <section class="section" id="skills">
-      <h2 class="stamp reveal">Skills</h2>
-      <p class="stamp-caption reveal">技术栈</p>
+      <h2 class="stamp reveal">Skills <span>/ Tech Loadout</span></h2>
+      <p class="stamp-caption reveal">核心技术栈与开发武器库</p>
 
       <p class="skills-intro reveal">
         我的技术栈围绕一条主线组织：<strong>让智能体真正落地到生产环境</strong>。
@@ -209,8 +217,8 @@
 
     <!-- Journey -->
     <section class="section" id="journey">
-      <h2 class="stamp reveal">Journey</h2>
-      <p class="stamp-caption reveal">经历</p>
+      <h2 class="stamp reveal">Journey <span>/ Mission Log</span></h2>
+      <p class="stamp-caption reveal">成长轨迹与关键任务记录</p>
 
       <div class="xp">
         <span class="xp-progress" aria-hidden="true"></span>
@@ -258,14 +266,15 @@
 
     <!-- Portfolio -->
     <section class="section" id="portfolio">
-      <h2 class="stamp reveal">Portfolio</h2>
-      <p class="stamp-caption reveal">作品集 — 全部线上可访问，欢迎体验</p>
+      <h2 class="stamp reveal">Work <span>/ Deployed Projects</span></h2>
+      <p class="stamp-caption reveal">已部署作品 · 全部线上可访问，欢迎体验</p>
 
       <div class="pf-grid">
 
         <!-- 01 智慧港口可视化大屏（主打，横跨两列） -->
         <div class="pf-card featured reveal">
           <div class="pf-cover">
+            <img src="assets/projects/smart-port.jpg" alt="智慧港口系统的船舶调度、泊位状态与 AI 分析大屏" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- 雷达 -->
               <g stroke="#f7f9fa" fill="none">
@@ -314,6 +323,7 @@
         <!-- 02 校园智能体平台 -->
         <div class="pf-card reveal" data-delay="1">
           <div class="pf-cover">
+            <img src="assets/projects/campus-agent.jpg" alt="校园智能体平台的课程规划对话、知识引用与日程界面" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" fill="none">
                 <rect x="60" y="50" width="180" height="64" rx="14" stroke-opacity="0.35"/>
@@ -346,6 +356,7 @@
         <!-- 03 Agent 工作流平台 -->
         <div class="pf-card reveal">
           <div class="pf-cover">
+            <img src="assets/projects/agent-workflow.jpg" alt="多智能体工作流平台的节点编排画布、配置面板与运行日志" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" stroke-opacity="0.35" fill="none">
                 <rect x="40" y="92" width="72" height="40" rx="9"/>
@@ -376,6 +387,7 @@
         <!-- 04 F5-TTS 语音克隆 -->
         <div class="pf-card reveal" data-delay="1">
           <div class="pf-cover">
+            <img src="assets/projects/f5-tts.jpg" alt="F5-TTS 语音克隆平台的音频波形、参数控制与 API 调试界面" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <line x1="40" y1="112" x2="360" y2="112" stroke="#f7f9fa" stroke-opacity="0.1" stroke-dasharray="2 5"/>
               <g fill="#f7f9fa" fill-opacity="0.5">
@@ -414,6 +426,7 @@
         <!-- 05 学习工作室首页 -->
         <div class="pf-card reveal" data-delay="2">
           <div class="pf-cover">
+            <img src="assets/projects/knowledge-studio.jpg" alt="学习工作室的学习路径、工程笔记、知识图谱与文档库界面" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" stroke-opacity="0.25" fill="none">
                 <polyline points="70,150 130,70 200,120 260,54 330,110"/>
@@ -443,6 +456,7 @@
         <!-- 06 飞书 Hermes 智能助手 -->
         <div class="pf-card reveal">
           <div class="pf-cover">
+            <img src="assets/projects/hermes-assistant.jpg" alt="Hermes 智能助手的任务分发、日报、日程与定时流程界面" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" stroke-opacity="0.5" fill="none">
                 <path d="M92 150 L250 74 L188 128 L196 162 L214 138"/>
@@ -470,6 +484,7 @@
         <!-- 07 OpenWebUI 二开 -->
         <div class="pf-card reveal" data-delay="1">
           <div class="pf-cover">
+            <img src="assets/projects/openwebui.jpg" alt="OpenWebUI 二次开发的 AI 对话、代码制品、知识引用与扩展配置界面" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" stroke-opacity="0.3" fill="none">
                 <rect x="56" y="46" width="230" height="132" rx="10"/>
@@ -500,6 +515,7 @@
         <!-- 08 Mineradio 3D 音乐播放器 -->
         <div class="pf-card reveal" data-delay="2">
           <div class="pf-cover">
+            <img src="assets/projects/mineradio-3d.jpg" alt="Mineradio 的 3D 专辑架、唱片舞台、歌词与天气电台界面" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- 3D 歌单架：透视排列的专辑卡 -->
               <g stroke="#f7f9fa" fill="none">
@@ -545,6 +561,7 @@
         <!-- 09 企业微信 AI 机器人 -->
         <div class="pf-card reveal">
           <div class="pf-cover">
+            <img src="assets/projects/wecom-ai-bot.jpg" alt="企业微信 AI 机器人的消息监控、回复预览、知识检索与 UI 树界面" loading="lazy" decoding="async" width="1672" height="941">
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- Accessibility UI 树 -->
               <g stroke="#f7f9fa" stroke-opacity="0.3" fill="none">
@@ -594,8 +611,8 @@
 
     <!-- Archive — 未上线项目档案（行式，与作品集卡片区分形态） -->
     <section class="section" id="projects">
-      <h2 class="stamp reveal">Archive</h2>
-      <p class="stamp-caption reveal">项目档案 — 实习与竞赛交付</p>
+      <h2 class="stamp reveal">Archive <span>/ Code Vault</span></h2>
+      <p class="stamp-caption reveal">项目档案 · 实习与竞赛交付</p>
 
       <div class="feature-row reveal">
         <div class="feature-key"><span class="num">01</span>智能环保回收箱</div>
@@ -640,8 +657,8 @@
 
     <!-- Writing -->
     <section class="section" id="writing">
-      <h2 class="stamp reveal">Writing</h2>
-      <p class="stamp-caption reveal">最新文章</p>
+      <h2 class="stamp reveal">Writing <span>/ Dev Notes</span></h2>
+      <p class="stamp-caption reveal">开发笔记 · 最新文章</p>
 
       <div class="post-list">
         <a class="post-row reveal" href="posts/multi-agent-langchain.html">
@@ -657,8 +674,8 @@
 
     <!-- Life -->
     <section class="section" id="life">
-      <h2 class="stamp reveal">Life</h2>
-      <p class="stamp-caption reveal">个人生活 — 代码之外的航段</p>
+      <h2 class="stamp reveal">Life <span>/ Offline Memory</span></h2>
+      <p class="stamp-caption reveal">代码之外，也在认真生活。</p>
 
       <div class="life-strip-wrap reveal">
         <div class="life-strip" id="lifeStrip">
@@ -856,8 +873,8 @@
 
         <div class="life-nav">
           <span class="life-count" aria-live="polite"><span id="lifeIndex">01</span> / 21</span>
-          <button class="life-arrow" id="lifePrev" aria-label="上一张">←</button>
-          <button class="life-arrow" id="lifeNext" aria-label="下一张">→</button>
+          <button class="life-arrow" id="lifePrev" aria-label="上一张"><span aria-hidden="true">‹</span> PREV</button>
+          <button class="life-arrow" id="lifeNext" aria-label="下一张">NEXT <span aria-hidden="true">›</span></button>
         </div>
       </div>
     </section>
@@ -867,6 +884,7 @@
       <p class="contact-line reveal">有想法要一起落地？</p>
       <a class="contact-email reveal" data-delay="1" href="mailto:1539598168@qq.com">1539598168@qq.com</a>
       <p class="contact-resume reveal" data-delay="2"><a href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历 PDF</a></p>
+      <p class="contact-status reveal" data-delay="2"><i></i> OPEN TO WORK · SYSTEM ONLINE</p>
     </section>
   </main>
 
@@ -874,8 +892,8 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-left">
-        <span class="plus">+</span>
-        <span>陈文杰 Francis Jie · Agent 开发者</span>
+        <span class="plus">&gt;_</span>
+        <span>CJ.EXE · 陈文杰 / Agent Developer</span>
         <span>© <span id="year">2026</span></span>
       </div>
       <div class="footer-coord">
@@ -886,8 +904,9 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="js/main.js?v=20260727a"></script>
+  <!-- GSAP 3.13.0 本地化：避免招聘现场网络波动导致动效增强层加载失败 -->
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="js/main.js?v=20260727b"></script>
 </body>
 </html>

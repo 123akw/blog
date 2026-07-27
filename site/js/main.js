@@ -27,17 +27,24 @@
   const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
   const sections = [...document.querySelectorAll('main section[id]')];
   const navProgress = document.querySelector('.nav-progress');
+  const chapterLinks = [...document.querySelectorAll('.chapter-rail a[href^="#"]')];
   const xp = document.querySelector('.xp');
   const xpProgress = document.querySelector('.xp-progress');
   const xpRows = [...document.querySelectorAll('.xp-row')];
 
   const setActiveNav = (id) => {
+    const chapterId = id === 'projects' || id === 'writing' ? 'portfolio' : id === 'contact' ? 'life' : id;
     navLinks.forEach((link) => {
-      const active = link.getAttribute('href') === `#${id}`;
+      const active = link.getAttribute('href') === `#${chapterId}`;
       if (active) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+    chapterLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${chapterId}`);
+    });
   };
+
+  setActiveNav('top');
 
   if (reduceMotion) {
     revealEls.forEach((el) => el.classList.add('in'));
@@ -48,11 +55,25 @@
 
     const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTimeline
-      .fromTo('.hero-kicker', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.48 }, 0)
+      .fromTo('.hero-art img', { autoAlpha: 0, scale: 1.1 }, { autoAlpha: 1, scale: 1.03, duration: 1.15, ease: 'power2.out' }, 0)
       .fromTo('.hero-name', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.58 }, 0.08)
       .fromTo('.hero-role', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.54 }, 0.16)
       .fromTo('.hero-sub', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.46 }, 0.24)
-      .fromTo('.pass-card', { autoAlpha: 0, y: 28, rotateX: -3 }, { autoAlpha: 1, y: 0, rotateX: 0, duration: 0.72 }, 0.12);
+      .fromTo('.hero-actions', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.32)
+      .fromTo('.hero-status', { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.45 }, 0.4)
+      .fromTo('.pass-card', { autoAlpha: 0, y: 28, rotateX: -3 }, { autoAlpha: 1, y: 0, rotateX: 0, duration: 0.72 }, 0.22);
+
+    gsap.to('.hero-art img', {
+      yPercent: 5,
+      scale: 1.08,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.7,
+      },
+    });
 
     revealEls.forEach((el) => {
       const delay = Number(el.dataset.delay || 0) * 0.06;
@@ -91,6 +112,15 @@
           if (self.isActive) setActiveNav(section.id);
         },
       });
+    });
+
+    ScrollTrigger.create({
+      trigger: '.hero',
+      start: 'top top',
+      end: 'bottom 42%',
+      onToggle: (self) => {
+        if (self.isActive) setActiveNav('top');
+      },
     });
 
     if (xp && xpProgress) {
@@ -155,6 +185,23 @@
       s.style.animationDuration = (3 + Math.random() * 4).toFixed(2) + 's';
       hero.appendChild(s);
     }
+
+    const heroArt = hero.querySelector('.hero-art');
+    if (heroArt && hoverable && !reduceMotion) {
+      let heroFrame = null;
+      hero.addEventListener('pointermove', (event) => {
+        if (heroFrame) return;
+        heroFrame = requestAnimationFrame(() => {
+          const x = event.clientX / innerWidth - 0.5;
+          const y = event.clientY / innerHeight - 0.5;
+          heroArt.style.transform = `translate3d(${(x * -10).toFixed(2)}px, ${(y * -7).toFixed(2)}px, 0)`;
+          heroFrame = null;
+        });
+      }, { passive: true });
+      hero.addEventListener('pointerleave', () => {
+        heroArt.style.transform = '';
+      });
+    }
   }
 
   /* ---------- 登机牌卡片视差倾斜 ---------- */
@@ -204,6 +251,17 @@
         glowFrame = null;
       });
     }, { passive: true });
+
+    const magneticLink = document.querySelector('.contact-email');
+    magneticLink?.addEventListener('pointermove', (event) => {
+      const rect = magneticLink.getBoundingClientRect();
+      const x = (event.clientX - rect.left - rect.width / 2) * 0.08;
+      const y = (event.clientY - rect.top - rect.height / 2) * 0.16;
+      magneticLink.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    });
+    magneticLink?.addEventListener('pointerleave', () => {
+      magneticLink.style.transform = '';
+    });
   }
 
   /* ---------- 作品集：轻量景深反馈，避免频繁布局计算 ---------- */
@@ -239,15 +297,16 @@
     const idxEl = document.getElementById('lifeIndex');
     const prevButton = document.getElementById('lifePrev');
     const nextButton = document.getElementById('lifeNext');
+    let activeIndex = 0;
 
     const current = () => {
       if (strip.scrollLeft <= 2) return 0;
       if (strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2) return shots.length - 1;
-      const mid = strip.scrollLeft + strip.clientWidth / 2;
+      /* 胶片的焦点靠左展示；用左侧锚点判断，桌面宽视口也能逐张前进。 */
+      const anchor = strip.scrollLeft + shots[0].offsetLeft;
       let best = 0, bestDist = Infinity;
       shots.forEach((s, i) => {
-        const c = s.offsetLeft + s.offsetWidth / 2;
-        const d = Math.abs(c - mid);
+        const d = Math.abs(s.offsetLeft - anchor);
         if (d < bestDist) { bestDist = d; best = i; }
       });
       return best;
@@ -256,6 +315,7 @@
       /* 滚到尽头时直接显示末张（末张可能无法完全居中） */
       const atEnd = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2;
       const i = atEnd ? shots.length - 1 : current();
+      activeIndex = i;
       if (idxEl) idxEl.textContent = String(i + 1).padStart(2, '0');
       shots.forEach((shot, index) => shot.classList.toggle('is-active', index === i));
       prevButton?.toggleAttribute('disabled', i === 0);
@@ -273,14 +333,18 @@
     updateCount();
 
     const goto = (i) => {
-      const s = shots[Math.max(0, Math.min(shots.length - 1, i))];
+      const targetIndex = Math.max(0, Math.min(shots.length - 1, i));
+      const s = shots[targetIndex];
+      activeIndex = targetIndex;
       strip.scrollTo({
-        left: s.offsetLeft + s.offsetWidth / 2 - strip.clientWidth / 2,
+        left: targetIndex === shots.length - 1
+          ? strip.scrollWidth - strip.clientWidth
+          : s.offsetLeft - shots[0].offsetLeft,
         behavior: reduceMotion ? 'auto' : 'smooth',
       });
     };
-    prevButton?.addEventListener('click', () => goto(current() - 1));
-    nextButton?.addEventListener('click', () => goto(current() + 1));
+    prevButton?.addEventListener('click', () => goto(activeIndex - 1));
+    nextButton?.addEventListener('click', () => goto(activeIndex + 1));
 
     /* 桌面端鼠标拖拽滚动 */
     let dragFrom = null;
@@ -312,8 +376,7 @@
        悬停 / 拖拽 / 标签页隐藏时暂停，离开后恢复；仅在进入视口时运行 */
     let autoTimer = null, autoPaused = false;
     const autoNext = () => {
-      const i = current();
-      goto(i >= shots.length - 1 ? 0 : i + 1);
+      goto(activeIndex >= shots.length - 1 ? 0 : activeIndex + 1);
     };
     const startAuto = () => {
       if (reduceMotion || autoTimer || shots.length < 2) return;

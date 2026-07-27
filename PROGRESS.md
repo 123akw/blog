@@ -1,20 +1,46 @@
-# 动效优化进度
+# 二次元程序员简历博客改版进度
 
-- 目标：让 HR 在前 5 秒识别“AI Agent + 全栈”，并以 4–5 个克制动效形成记忆点。
-- 顺序：基线 → 动效导演系统 → Hero/导航/经历/作品/生活 → 双端与减弱动画 QA。
-- 技术：纯静态结构不变；GSAP + ScrollTrigger 为增强层，原生逻辑负责无 CDN 降级。
-- 设计：沿用“午夜航站楼”色彩、字体、登机牌、航线与胶片，不新增可见文案。
-- 内容：履历、作品链接、21 张照片和音乐功能全部保留。
-- 最大风险：滚动显现导致全页截图中未进入视口的内容保持隐藏；需确保 QA 可滚动触发且无 JS 时可读。
-- 基线：8 sections / 45 reveal / 11 keyframes / 21 life shots；node --check 通过。
-- 基线截图：`/tmp/blog-before.png`，1440 × 9192。
-- 动效导演系统：GSAP + ScrollTrigger 增强；IntersectionObserver/CSS 负责 CDN 失败降级。
-- 招聘记忆点：1.1 秒 Hero 入场、顶部航程进度/区块定位、经历航线、作品景深、生活聚焦。
-- 性能：pointermove 与横向滚动均经 requestAnimationFrame 节流；动画只用 transform/opacity。
-- 无障碍：focus-visible、aria-current、aria-live；减弱动画下内容全显、轮播和连续动画停止。
-- QA：1440×900 与 390×844 横向溢出均为 0；正常模式控制台错误为 0。
-- 生活区：21 张保留；拖拽、上一张/下一张、计数和 3.5 秒轮播已实测，末两张导航修正。
-- 降级：阻断 GSAP CDN 后 Hero 与 About 仍可读；减弱动画下 45 个 reveal 全显且 4.2 秒内轮播不移动。
-- 最终截图：`/tmp/blog-after-desktop.png`（1440×9192）、`/tmp/blog-after-mobile.png`（390×13893）。
-- 视觉复核：首屏文案零增删；暗色/紫罗兰配给、字体、开放式容器、作品 SVG、生活照片均保持原设计。
-- 修正记录：全页截图隐藏内容、未节流指针事件、经历航线缺少推进反馈、生活末张无法逐张回退。
+- 目标：HR 在首屏 5 秒内识别“陈文杰 / AI Agent 开发 / 全栈能力”，全页形成原创 anime code-runner 记忆点。
+- 顺序：基线核对 → 四段视觉概念 → 设计系统 → 全页实现 → 动效 → 桌面/移动/减弱动画 QA。
+- 视觉默认：深海军蓝与墨黑底、霓虹青 + 洋红双主色、少量电黄信号色；不使用现成动漫 IP。
+- 内容边界：保留真实履历、项目链接、9 个作品卡、21 张生活照片、文章、简历与音乐功能。
+- 技术边界：保持纯静态 HTML/CSS/JS；GSAP 3.13.0 与 ScrollTrigger 继续本地加载，不新增依赖。
+- 动效强度：桌面 8/10、移动 6/10；`prefers-reduced-motion` 下停止连续动画和自动轮播。
+- 实测基线（2026-07-27）：8 个 section、45 个 reveal、9 个 `.pf-card`、21 个 `.life-shot`、11 组 keyframes。
+- 基线校验：`node --check site/js/main.js` 通过；本地 GSAP 两文件已存在。
+- 基线截图：`/tmp/gsap-local-desktop.png`，1440 × 9192。
+- 最大风险：视觉冲击压过履历可读性；以内容真实性、对比度、首屏定位与移动端性能为优先约束。
+- 视觉概念：四段设计基准已保存到 `design-system/concepts/01-04`，覆盖 Hero/About、Skills/Journey、Work/Archive/Writing、Life/Contact。
+- 生产资产：原创角色场景已保存为 `site/assets/anime/code-runner-hero.jpg`（1586 × 992，约 295KB）。
+- 设计系统：深海军蓝 `#030712`、青 `#27f4ff`、洋红 `#ff3bd4`、电黄 `#ffd426`；16px 锐角 HUD；显示/UI/代码三字体层级。
+- 页面实现：导航改为 CJ.EXE、增加 6 段章节轨；作品改为 12 列不规则部署舱，经历改为任务日志，生活改为全息记忆轨。
+- 动效实现：Hero 角色入场与指针视差、扫描线、章节与滚动进度、经历路径、作品景深、生活聚焦、联系邮箱磁性反馈。
+- Browser 首轮 QA：1440×900 与 390×844 横向溢出均为 0；GSAP 增强态生效；9 个作品与 21 张照片保留；控制台无错误/警告。
+- 首轮修正：作品 SVG 的固有宽度覆盖网格列；移动端 Hero 滚动透明度残留；移动端 Hero 文案与 Agent OS 面板重叠。
+- 最终内容盘点：8 个 section、9 个 `.pf-card`、21 个 `.life-shot`、46 个 reveal；所有本地脚本、样式和 Hero 图片均返回 HTTP 200。
+- 最终桌面 QA（1440×900）：本地 GSAP 可用、无外部运行时脚本、横向溢出 0；滚动完整页后隐藏 reveal 为 0；控制台 0 error / 0 warning。
+- 最终移动 QA（390×844）：Hero 文案与 Agent OS 面板不重叠、作品单列化、横向溢出 0、滚动完整页后隐藏 reveal 为 0。
+- 交互复验：生活轨道按钮实测 `08 → 09 → 08`，自动播放与手动索引均基于当前激活帧。
+- 减弱动画复验：`prefers-reduced-motion: reduce` 下 GSAP 增强态不启动，扫描线、跑马灯和生活自动轮播停止，内容保持全部可见。
+- 完整截图：`/tmp/cj-anime-hero-native-v2.png`、`/tmp/cj-anime-desktop-final.png`、`/tmp/cj-anime-mobile-final.png`。
+- 截图说明：真实浏览器逐屏用于动效与交互验收；因 GSAP 离屏合成会让全页截图漏帧，完整长图使用同一页面的减弱动画静态状态拍摄。
+
+## 项目封面真实化（2026-07-27）
+
+- 使用内置 Image Gen 为 9 个已上线项目分别生成 1672×941 的真实产品界面视觉，不复用现成品牌 UI、不加入客户身份或履历外业务成果。
+- 首版知识工作室图出现了虚构项目成果与百分比，已弃用并重新生成纯学习路径、工程笔记、知识图谱和文档库版本。
+- 最终资产保存于 `site/assets/projects/`，网页使用 JPEG 84 质量压缩，单张约 283–488KB，总体约 3MB；原生标题、说明、链接和交互保持 HTML/CSS。
+- 9 个 `.pf-cover` 已接入语义化图片与中文 `alt`，使用 `loading="lazy"`、`decoding="async"` 和固定宽高，原有项目卡悬停缩放继续生效。
+- Browser 桌面 1440×900：9 张图最终全部加载、自然尺寸均为 1672×941、坏图 0、横向溢出 0、控制台 error/warn 0。
+- Browser 移动 390×844：9 张图加载、坏图 0、横向溢出 0；首卡 358px 宽、封面 356×210、标题完整显示。
+- 交互复验：点击主导航 `WORK` 后 URL 变为 `#portfolio`，Work 区顶部定位为 0。
+- 截图：`/tmp/cj-project-assets-contact-sheet.png`、`/tmp/cj-project-covers-desktop.png`、`/tmp/cj-project-covers-mobile.png`。
+
+## 跑马灯裁切修复（2026-07-27）
+
+- 根因：旧 `.ticker` 保留上下各 18px 内边距，新主题同时将总高度固定为 36px；全局 `box-sizing: border-box` 导致文字内容高度接近 0。
+- 修复：清除跑马灯旧内边距，容器改为 Flex 垂直居中，轨道行高改为 1；移动端同步处理。
+- Browser 桌面 1440×900：跑马灯 36px 高，文字 8px 高，文字上下边界完全包含于容器；动画位移实测 `-18.55px`。
+- Browser 移动 390×844：跑马灯 32px 高，文字上下边界完全包含于容器，横向溢出 0；控制台 error/warn 0。
+- 导航交互复验：点击 `ABOUT` 后 URL 为 `#about`，区块顶部定位为 0。
+- 修复截图：`/tmp/cj-ticker-fixed-desktop.png`、`/tmp/cj-ticker-fixed-mobile.png`。

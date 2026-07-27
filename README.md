@@ -1,42 +1,42 @@
 # 陈文杰 · 个人博客
 
-基于 `design-system/DESIGN.md`（"午夜航站楼"暗色设计系统）搭建的纯静态个人博客。
+基于 `design-system/DESIGN.md`（"CJ.EXE — 程序员二次元 × 赛博任务终端"设计系统）搭建的纯静态个人博客。
 
 **在线访问：<https://cwjblog.gkgeek-set.cn/>**
 
 ## 前端展示
 
-> 全站为 `#090909` 近黑画布 + 发丝线分隔的暗色设计，紫罗兰 `#af50ff` 只在重点处出现。
+> 深空画布 + 细线 HUD + 锐角切口容器；青色管交互与路径、洋红管当前状态与边缘、电黄只做在线/实时标记。原创 anime 角色只占据首屏氛围位，履历内容全部由 HTML 呈现。
 
-### 首页 Hero · 登机牌卡片
+### 首屏 Hero · 角色 & 任务终端
 
-![Hero 登机牌](docs/screenshots/hero.png)
+![Hero](docs/screenshots/hero.png)
 
-### 关于 & 技能
+### 关于 & 技能矩阵
 
-| 关于 | 技能矩阵 |
+| About | Skills |
 |:---:|:---:|
 | ![关于](docs/screenshots/about.png) | ![技能](docs/screenshots/skills.png) |
 
-### 经历时间线 & 作品集
+### 任务路径 & 作品部署舱
 
-| 经历（航线时间线） | 作品集（生成式 SVG 封面） |
+| Journey（单一任务路径） | Work（12 列不规则部署舱） |
 |:---:|:---:|
 | ![经历](docs/screenshots/journey.png) | ![作品集](docs/screenshots/portfolio.png) |
 
 ### 项目档案 & 文章列表
 
-| 项目档案 | 文章 |
+| Archive | Writing |
 |:---:|:---:|
 | ![项目](docs/screenshots/projects.png) | ![文章](docs/screenshots/writing.png) |
 
-### 个人生活 · 拍立得胶片带
+### 个人生活 · 横向照片轨
 
 ![个人生活](docs/screenshots/life.png)
 
-### 文章详情页 & GPS 页脚
+### 文章详情页 & 联系页脚
 
-| 文章页 | 页脚 |
+| 文章页 | Contact |
 |:---:|:---:|
 | ![文章页](docs/screenshots/post.png) | ![页脚](docs/screenshots/footer.png) |
 
@@ -46,17 +46,21 @@
 blog/
 ├── README.md            # 本文件
 ├── docs/screenshots/    # README 用的前端截图
-├── design-system/       # 设计系统（风格参考与设计 token）
-│   ├── DESIGN.md        # 主设计文档：色彩 / 字体 / 组件 / 布局规范
+├── design-system/       # 设计系统
+│   ├── DESIGN.md        # 主设计文档：原则 / 令牌 / 容器节奏 / 动效 / 禁止项
+│   ├── concepts/        # 四张分区视觉基准稿
 │   ├── variables.css    # CSS 自定义属性版 token
 │   ├── theme.css        # Tailwind v4 @theme 版 token
 │   └── tokens.json      # 结构化 token 数据
 ├── resume/              # 个人资料
 │   └── 陈文杰简历(1).pdf
 └── site/                # 博客站点（纯静态，无构建步骤）
-    ├── index.html       # 主页：Hero / 关于 / 技能 / 经历 / 作品集 / 项目档案 / 文章 / 个人生活 / 页脚
-    ├── css/style.css    # 全站样式（实现设计系统 token 与组件 + 动态层）
-    ├── js/main.js       # 动态层：滚动显现 / 星空 / 视差 / WebAudio 环境音乐
+    ├── index.html       # 主页：Hero / About / Skills / Journey / Work / Archive / Writing / Life / Contact
+    ├── css/style.css    # 全站样式（设计 token + 组件 + 动效层）
+    ├── js/main.js       # 交互层：GSAP 滚动编排 / 视差 / WebAudio 唱片机
+    ├── vendor/gsap/     # 本地 GSAP + ScrollTrigger（禁止 CDN 依赖）
+    ├── assets/anime/    # 首屏原创 anime 角色场景图
+    ├── assets/projects/ # 作品部署舱预览图
     ├── assets/life/     # "个人生活"板块照片（竞赛 / 旅行 / 日常）
     └── posts/           # 博客文章页
         └── multi-agent-langchain.html
@@ -74,26 +78,22 @@ python3 -m http.server 8000 --directory site
 
 ## 设计要点（对应 DESIGN.md）
 
-- **画布**：`#090909` 近黑底，全站无阴影，用 1px 低透明度白色发丝线分隔
-- **紫罗兰配给制**：`#af50ff` 仅出现三处 — Hero 地平线辉光、作品集主打卡封面、联系区邮箱描边；
-  其余封面与组件一律白色系，紫色"出现即重点"
-- **字体**（原字体的开源替代）：Inter（正文/标题）· JetBrains Mono（盖章式区块标题，0.2em 字距）· Lora Italic（Hero 意式衬线）
-- **签名组件**：登机牌 Hero 卡片（含 CSS 条形码）、航线连接的项目卡片网格、GPS 坐标页脚（广州 23.13° N）
+- **人物是气氛，履历是主角**：anime 角色只出现在首屏右侧；姓名、定位、作品入口保持最高对比度
+- **终端结构代替普通卡片**：锐角切口（16px）、1px 细线 HUD、任务节点、部署舱、记忆轨；无默认圆角卡片网格
+- **颜色像信号，不像灯带**：青色 = 交互与路径，洋红 = 当前状态与边缘，电黄 `#ffd426` 仅用于在线/实时标记
+- **布局节奏**：桌面内容宽 1320px + 左侧 80px 固定章节轨；Section 垂直节奏 132/118px（移动端 84/72px）
+- **零外部依赖**：系统字体栈分三层（压缩展示 / 几何无衬线 / 等宽状态字），GSAP 本地加载，不依赖任何 CDN
 
-## 动态层（V2）
+## 动效层
 
-- **滚动显现**：IntersectionObserver 驱动，盖章标题带"字距收拢"落印效果，卡片错峰入场
-- **Hero 动效**：文字阶梯式入场、机灯循环划过天际、随机星空闪烁、登机牌卡片鼠标视差倾斜
-- **黑胶唱片机**（导航栏右上角）：点击唱机展开曲目列表，四首公版古典钢琴曲全部由
-  WebAudio 音序器实时合成（零音频文件）——A1 致爱丽丝 / A2 月光奏鸣曲 / B1 命运交响曲 /
-  B2 D 大调卡农；播放时唱片旋转、唱臂落盘、均衡器跳动，点当前曲目暂停、点其他曲目换碟；
-  加载后尝试自动播放，被浏览器拦截时在首次用户交互（点击/按键/触摸）无缝开播
-- **个人生活板块**（#life）：全宽横向胶片带 + 拍立得相框 —— 暖白相框、随机微倾斜、
-  scroll-snap 吸附、鼠标拖拽滚动、两侧渐隐遮罩；照片默认轻微去饱和，悬停摆正抬起并恢复彩色；
-  右下 mono 计数器（01 / 10）+ 发丝线圆形箭头翻页
-- **作品集封面**：全部为手绘生成式 SVG（雷达扫掠、声纹波动、工作流数据流、终端光标闪烁等），
-  无外部图片依赖
-- **降级**：`prefers-reduced-motion` 下所有动画自动关闭
+- **Hero**：角色景深入场、指针视差、扫描线
+- **导航**：真实滚动进度条与章节状态高亮
+- **Skills / Journey**：行级显现、路径推进、当前任务脉冲（GSAP ScrollTrigger 编排）
+- **Work**：指针景深、预览放大、洋红边缘追踪
+- **Life / Contact**：胶片聚焦、计数滚动、联系能量线与磁性邮箱
+- **黑胶唱片机**（导航栏）：四首公版古典钢琴曲由 WebAudio 音序器实时合成（零音频文件）——
+  致爱丽丝 / 月光奏鸣曲 / 命运交响曲 / D 大调卡农；播放时唱片旋转、唱臂落盘、均衡器跳动
+- **降级**：`prefers-reduced-motion` 下所有连续动画、视差、自动轮播停止，内容立即全显
 
 ## 作品集收录
 
@@ -118,4 +118,5 @@ python3 -m http.server 8000 --directory site
 ## 备注
 
 - 站点仅公开邮箱作为联系方式；简历中的电话、出生日期等敏感信息未上站
+- 首屏角色为原创生成图像，不使用任何现成动漫 IP；真实姓名、项目与履历均由 HTML 呈现
 - 示例文章为占位内容，基于真实项目经历撰写，可自行替换
