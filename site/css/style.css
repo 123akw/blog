@@ -1548,6 +1548,19 @@ a { color: inherit; }
   will-change: transform;
 }
 
+/* RabbitTank 分体滤镜：左兔红右坦克蓝，中缝金线 */
+.hero-duotone {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(102deg, rgba(230, 0, 18, 0.5) 0 44%, transparent 47%),
+    linear-gradient(282deg, rgba(0, 117, 194, 0.55) 0 44%, transparent 47%),
+    linear-gradient(102deg, transparent 0 46.6%, rgba(255, 193, 46, 0.8) 46.6% 47.2%, transparent 47.2%);
+  mix-blend-mode: soft-light;
+}
+
 .hero-scan {
   position: absolute;
   z-index: 2;
@@ -1568,6 +1581,17 @@ a { color: inherit; }
   height: 34px;
   border-color: var(--build-blue);
   opacity: 0.8;
+}
+
+.hero-emblem {
+  position: absolute;
+  z-index: 3;
+  right: 4%;
+  bottom: 9%;
+  width: 168px;
+  height: auto;
+  opacity: 0.95;
+  filter: drop-shadow(0 4px 18px rgba(10, 10, 16, 0.85));
 }
 
 .bracket-a {
@@ -2713,6 +2737,11 @@ a { color: inherit; }
   .hero-art img {
     object-position: 69% 18%;
     transform: scale(1.14);
+  }
+  .hero-emblem {
+    width: 96px;
+    right: 12px;
+    bottom: 12px;
   }
 
   .hero::before {

@@ -8,6 +8,8 @@
 - 能力核对：本会话无图像生成工具 → 按任务书拍板退路，保留现有 Hero 角色图只换配色氛围；官方素材走联网获取，失败则自绘 SVG 致敬版。
 - QA 手段：本机已装 Google Chrome 150，用 headless 模式截图＋console 日志＋harness 页测溢出（不新增依赖）。
 - 最大风险：3025 行 CSS 里新旧主题交织，换色/清理误伤文章页仍在用的规则——清理放最后并以浏览器实测兜底。
+- 任务 1 完成（2d26725）：`--anime-*`→`--build-*` 共 142 处，青/洋红/电黄的 hex 与 rgba 字面量全部映射为红/蓝/金，海军蓝底转中性黑；配色按可读性微调——兔红亮化为 #ff2e4c、坦克蓝亮化为 #38a0ff（拍板基准 #e60012/#0075c2 留作 `-deep` 变体用于大面积填充）；design-system 三文件同步，theme.css 变量前缀统一为 `--build-`（避开 `--color-` 禁区）。验收 grep = 0。
+- 任务 2 完成：①无图像生成工具，按拍板退路保留 Hero 角色图，新增 `.hero-duotone` 红蓝分体滤镜（左兔红/右坦克蓝/中缝金线，soft-light 混合）让原图融入 Build 色调；②官方 logo 经 Wikipedia API 找到直链下载为 `site/assets/build/build-logo.png`（381×262，88KB，fandom 被 Cloudflare 拦截后换源成功），挂在 Hero 右下角徽章位，移动端缩至 96px；③装饰文案换装：CJ.EXE→BUILD.SYS（导航+页脚）、AGENT OS→BUILD DRIVER、INPUT/OUTPUT→RABBIT/TANK、BUILD/SHIP/ITERATE→BEST MATCH/BUILD UP、Player Profile→Rider Profile、Tech Loadout→Fullbottle Loadout、Mission Log→Experiment Log、Code Vault→Pandora Vault、SYSTEM ONLINE→胜利的法则已经确定了；作品卡 SVG 旧紫色点缀（#af50ff/#e1bdff）换为红/蓝。履历/项目/文章/生活照正文未动。验收 8/9/21/46 全过。
 
 - 目标：HR 在首屏 5 秒内识别“陈文杰 / AI Agent 开发 / 全栈能力”，全页形成原创 anime code-runner 记忆点。
 - 顺序：基线核对 → 四段视觉概念 → 设计系统 → 全页实现 → 动效 → 桌面/移动/减弱动画 QA。
