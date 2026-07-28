@@ -1,15 +1,17 @@
 :root {
-  --anime-void: #030712;
-  --anime-deep: #06101e;
-  --anime-panel: rgba(7, 18, 34, 0.82);
-  --anime-panel-solid: #071322;
-  --anime-cyan: #27f4ff;
-  --anime-cyan-soft: #88f9ff;
-  --anime-magenta: #ff3bd4;
-  --anime-yellow: #ffd426;
-  --anime-white: #f5f8ff;
-  --anime-muted: #8b9ab5;
-  --anime-line: rgba(102, 215, 255, 0.2);
+  --build-void: #0a0a10;
+  --build-deep: #12121c;
+  --build-panel: rgba(18, 18, 30, 0.82);
+  --build-panel-solid: #14141f;
+  --build-blue: #38a0ff;
+  --build-blue-soft: #8fd0ff;
+  --build-blue-deep: #0075c2;
+  --build-red: #ff2e4c;
+  --build-red-deep: #e60012;
+  --build-gold: #ffc12e;
+  --build-white: #f5f8ff;
+  --build-muted: #8b9ab5;
+  --build-line: rgba(96, 150, 230, 0.2);
 
   --font-display: "Arial Narrow", "Bahnschrift Condensed", "DIN Condensed", Impact, sans-serif;
   --font-ui: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;

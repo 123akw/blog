@@ -1,12 +1,14 @@
 @theme {
-  --color-void: #030712;
-  --color-deep: #06101e;
-  --color-panel: #071322;
-  --color-cyan: #27f4ff;
-  --color-magenta: #ff3bd4;
-  --color-live: #ffd426;
-  --color-text: #f5f8ff;
-  --color-muted: #8b9ab5;
+  --build-void: #0a0a10;
+  --build-deep: #12121c;
+  --build-panel: #14141f;
+  --build-blue: #38a0ff;
+  --build-blue-deep: #0075c2;
+  --build-red: #ff2e4c;
+  --build-red-deep: #e60012;
+  --build-gold: #ffc12e;
+  --build-text: #f5f8ff;
+  --build-muted: #8b9ab5;
 
   --font-display: "Arial Narrow", "Bahnschrift Condensed", "DIN Condensed", Impact, sans-serif;
   --font-ui: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
