@@ -1,5 +1,18 @@
 # 二次元程序员简历博客改版进度
 
+## 观感迭代 · 移动端菜单 / 网格修正 / 分享卡（2026-09-07）
+
+- 自检发现三处：①作品网格 `nth-child(9)` 的整幅两栏样式在插入 JARVIS / Cora 后落到了 OpenWebUI 头上，自己主导的企微机器人变成半宽卡；②≤900px 导航链接隐藏后没有任何菜单入口；③分享预览图 `og-cover.png` 仍是 7 月旧主题。
+- 网格：9 / 10 改 span 6，整幅两栏样式（含 cover 高度、900 与 640 断点规则）整体迁到 `nth-child(11)`，企微卡回到压轴整幅位；桌面实测 card11 grid-column = 1 / -1。
+- 移动端菜单：导航加汉堡键（切口方框、两条蓝线开合成红 X），全屏 `nav-sheet` 列 About / Skills / Journey / Work / Writing / Life / Contact + 在线简历 CTA，条目带章节序号与中文副标，逐条错峰滑入；`html.nav-open` 锁滚动；点链接 / Esc / 回到桌面宽度自动关闭；首页 + 四篇文章页同步。实测：390 视口开合状态、aria-expanded、overflow 锁、点 Work 后 hash=#portfolio 且菜单关闭、Esc 关闭均通过；桌面 toggle display none。
+- 踩坑：sheet 最初放在 `<nav>` 内部，而 `.nav` 带 `backdrop-filter`，它会成为 fixed 后代的包含块，sheet 高度塌成 0（截图只见 MENU 标题、Hero 透出）。改为 `</nav>` 之后的同级元素（z-index 99 低于 nav 100，X 键仍在上层），实测 sheet 高 782px、首条链接 opacity 1。
+- 入口补齐：Contact 加 GitHub 链接与在线简历并列；页脚加 GITHUB 与 ↑ TOP。
+- 性能：Hero 主图 `<link rel=preload fetchpriority=high>` + img `fetchpriority=high`。
+- 分享卡：用 Playwright 渲染 HTML 重绘 `assets/og-cover.png`（2400×1260）：红蓝分体金线、姓名 / 定位 / 四条主线、证件照切角框、16 齿线框齿轮、技术标签与域名。
+- README 截图：about / projects / writing / footer / post 五张换成当前版本（此前仍是 7 月旧主题）。css/js 版本 bump 20260907e。
+- QA（真机 GPU Chrome）：首页桌面 / 移动 console 0、溢出 0、隐藏 reveal 0；文章页移动端菜单可开、0 错误。
+- 未做 / 待裁决：未提交、未部署。
+
 ## 简历改版 · 明亮阳光风格 + 证件照 + 换号（2026-09-07）
 
 - 用户要求：电话改 13257589775；加入证件照；模板参考大厂简历、页面色调明亮阳光（上网搜参考）。按用户原话理解为**只改简历页**（在线版 + 导出 PDF），博客主站 Build 暗色主题不动。

@@ -22,6 +22,23 @@
     }, 1600);
   }
 
+  /* ---------- 移动端菜单：汉堡开合、点链接 / Esc / 回到桌面宽度自动关闭 ---------- */
+  const navToggle = document.getElementById('navToggle');
+  const navSheet = document.getElementById('navSheet');
+  if (navToggle && navSheet) {
+    const root = document.documentElement;
+    const setNav = (open) => {
+      root.classList.toggle('nav-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    };
+    navToggle.addEventListener('click', () => setNav(!root.classList.contains('nav-open')));
+    navSheet.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setNav(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+    const wide = matchMedia('(min-width: 901px)');
+    (wide.addEventListener || wide.addListener).call(wide, 'change', (e) => { if (e.matches) setNav(false); });
+  }
+
   /* ---------- 动效导演系统：GSAP 增强，原生 Observer 降级 ---------- */
   const revealEls = [...document.querySelectorAll('.reveal')];
   const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];

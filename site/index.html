@@ -23,7 +23,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a10">
-  <link rel="stylesheet" href="css/style.css?v=20260907d">
+  <link rel="preload" as="image" href="assets/anime/code-runner-hero.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=20260907e">
 </head>
 <body>
 
@@ -72,9 +73,21 @@
         </div>
       </div>
       <a class="btn-filled" href="mailto:1539598168@qq.com">CONTACT ↗</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navSheet" aria-label="打开菜单"><span></span><span></span></button>
     </div>
     <span class="nav-progress" aria-hidden="true"></span>
   </nav>
+  <div class="nav-sheet" id="navSheet" aria-label="移动端菜单">
+    <div class="nav-sheet-head">BUILD.SYS · MENU</div>
+    <a href="#about"><i>02</i>About<small>关于</small></a>
+    <a href="#skills"><i>03</i>Skills<small>技术栈</small></a>
+    <a href="#journey"><i>04</i>Journey<small>经历</small></a>
+    <a href="#portfolio"><i>05</i>Work<small>作品</small></a>
+    <a href="#writing"><i>05</i>Writing<small>文章</small></a>
+    <a href="#life"><i>06</i>Life<small>生活</small></a>
+    <a href="#contact"><i>//</i>Contact<small>联系</small></a>
+    <a class="nav-sheet-cta" href="resume/">在线简历 <small>· 含 PDF 下载</small></a>
+  </div>
 
   <aside class="chapter-rail" aria-label="页面章节">
     <a href="#top" data-index="01"><span>HOME</span></a>
@@ -88,7 +101,7 @@
   <!-- Hero · Build Lab -->
   <header class="hero" id="top">
     <div class="hero-art" aria-hidden="true">
-      <img src="assets/anime/code-runner-hero.jpg" alt="">
+      <img src="assets/anime/code-runner-hero.jpg" alt="" fetchpriority="high" decoding="async">
       <span class="hero-duotone"></span>
       <span class="hero-scan"></span>
       <span class="hero-bracket bracket-a"></span>
@@ -1017,7 +1030,7 @@
     <section class="contact-band" id="contact">
       <p class="contact-line reveal">有想法要一起落地？</p>
       <a class="contact-email reveal" data-delay="1" href="mailto:1539598168@qq.com">1539598168@qq.com</a>
-      <p class="contact-resume reveal" data-delay="2"><a href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历 PDF</a><a href="resume/">在线简历 ↗</a></p>
+      <p class="contact-resume reveal" data-delay="2"><a href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历 PDF</a><a href="resume/">在线简历 ↗</a><a href="https://github.com/123akw" target="_blank" rel="noopener">GitHub ↗</a></p>
       <p class="contact-status reveal" data-delay="2"><i></i> OPEN TO WORK · 胜利的法则已经确定了</p>
     </section>
   </main>
@@ -1034,6 +1047,8 @@
         <span id="coord">23.1291° N, 113.2644° E</span>
         <span>GUANGZHOU</span>
         <span class="heart">♥</span>
+        <a href="https://github.com/123akw" target="_blank" rel="noopener">GITHUB</a>
+        <a href="#top">↑ TOP</a>
       </div>
     </div>
   </footer>
@@ -1041,7 +1056,7 @@
   <!-- GSAP 3.13.0 本地化：避免招聘现场网络波动导致动效增强层加载失败 -->
   <script src="vendor/gsap/gsap.min.js"></script>
   <script src="vendor/gsap/ScrollTrigger.min.js"></script>
-  <script src="js/build-core.js?v=20260907d"></script>
-  <script src="js/main.js?v=20260907d"></script>
+  <script src="js/build-core.js?v=20260907e"></script>
+  <script src="js/main.js?v=20260907e"></script>
 </body>
 </html>

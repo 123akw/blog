@@ -2128,7 +2128,9 @@ a { color: inherit; }
 .pf-card:nth-child(6) { grid-column: span 4; }
 .pf-card:nth-child(7) { grid-column: span 4; }
 .pf-card:nth-child(8) { grid-column: span 4; }
-.pf-card:nth-child(9) { grid-column: 1 / -1; display: grid; grid-template-columns: 0.42fr 0.58fr; }
+.pf-card:nth-child(9),
+.pf-card:nth-child(10) { grid-column: span 6; }
+.pf-card:nth-child(11) { grid-column: 1 / -1; display: grid; grid-template-columns: 0.42fr 0.58fr; }
 
 .pf-cover {
   position: relative;
@@ -2151,7 +2153,7 @@ a { color: inherit; }
   border-bottom: 0;
 }
 
-.pf-card:nth-child(9) .pf-cover {
+.pf-card:nth-child(11) .pf-cover {
   height: auto;
   min-height: 260px;
   border-right: 1px solid rgba(56, 160, 255, 0.16);
@@ -2605,7 +2607,7 @@ a { color: inherit; }
   .pf-card { grid-column: span 6; }
   .pf-card:nth-child(n) { grid-column: span 6; }
   .pf-card.featured { grid-column: 1 / -1; }
-  .pf-card:nth-child(9) { grid-column: 1 / -1; }
+  .pf-card:nth-child(11) { grid-column: 1 / -1; }
 }
 
 @media (max-width: 900px) {
@@ -2671,8 +2673,8 @@ a { color: inherit; }
   .xp-row { grid-template-columns: 160px 1fr; }
   .pf-card.featured { grid-template-columns: 1fr; }
   .pf-card.featured .pf-cover { min-height: 340px; border-right: 0; border-bottom: 1px solid rgba(56, 160, 255, 0.14); }
-  .pf-card:nth-child(9) { display: block; }
-  .pf-card:nth-child(9) .pf-cover { min-height: 250px; border-right: 0; }
+  .pf-card:nth-child(11) { display: block; }
+  .pf-card:nth-child(11) .pf-cover { min-height: 250px; border-right: 0; }
 }
 
 @media (max-width: 640px) {
@@ -2782,7 +2784,7 @@ a { color: inherit; }
     margin-bottom: 14px;
   }
   .pf-card.featured .pf-cover,
-  .pf-card:nth-child(9) .pf-cover,
+  .pf-card:nth-child(11) .pf-cover,
   .pf-cover { min-height: 210px; height: 210px; }
   .pf-card.featured .pf-body { padding: 26px 22px 30px; }
   .pf-body { padding: 20px; }
@@ -3543,10 +3545,135 @@ body:not(.post-page) .contact-email {
 .article-body th { color: var(--build-blue); background: rgba(56, 160, 255, 0.06); font: 600 10px/1.4 var(--font-code); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
 .article-body td { color: #b7c2d6; }
 .article-body td:first-child { color: var(--build-white); }
-.pf-card:nth-child(10),
-.pf-card:nth-child(11) { grid-column: span 6; }
 .contact-resume a + a { margin-left: 12px; }
 
 /* About 头像：真实证件照，保留 Build 蓝边方框，去掉旧的灰度滤镜 */
 .avatar { background: var(--build-deep); }
 .avatar img { filter: saturate(0.9) contrast(1.06); }
+
+/* ==========================================================================
+   观感迭代 · 2026-09：移动端菜单 / 页脚回顶 / 联系区 GitHub
+   ========================================================================== */
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 36px;
+  margin-left: 6px;
+  border: 1px solid rgba(56, 160, 255, 0.4);
+  background: rgba(15, 15, 25, 0.78);
+  color: var(--build-white);
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.nav-toggle span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  background: var(--build-blue);
+  transition: transform 260ms cubic-bezier(.2,.7,.2,1), top 260ms ease, background 200ms ease;
+}
+.nav-toggle span:first-child { top: 12px; }
+.nav-toggle span:last-child { top: 21px; }
+.nav-open .nav-toggle span:first-child { top: 16px; transform: rotate(45deg); background: var(--build-red); }
+.nav-open .nav-toggle span:last-child { top: 16px; transform: rotate(-45deg); background: var(--build-red); }
+
+.nav-sheet {
+  position: fixed;
+  inset: 70px 0 0;
+  z-index: 99;
+  display: none;
+  flex-direction: column;
+  padding: 22px 20px 34px;
+  overflow-y: auto;
+  background:
+    linear-gradient(180deg, rgba(10, 10, 16, 0.98), rgba(10, 10, 16, 0.96)),
+    radial-gradient(circle at 80% 10%, rgba(255, 46, 76, 0.12), transparent 40%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 280ms cubic-bezier(.2,.7,.2,1);
+}
+.nav-open .nav-sheet { opacity: 1; transform: none; pointer-events: auto; }
+.nav-sheet-head {
+  margin-bottom: 8px;
+  color: var(--build-red);
+  font: 600 9px/1 var(--font-code);
+  letter-spacing: 0.2em;
+}
+.nav-sheet a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 16px 4px;
+  border-bottom: 1px solid rgba(56, 160, 255, 0.14);
+  color: var(--build-white);
+  font: 800 34px/1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translateX(-14px);
+  opacity: 0;
+  transition: transform 360ms cubic-bezier(.2,.7,.2,1), opacity 300ms ease, color 200ms ease;
+}
+.nav-sheet a small {
+  color: var(--build-blue);
+  font: 600 10px/1 var(--font-code);
+  letter-spacing: 0.14em;
+}
+.nav-sheet a i {
+  min-width: 26px;
+  color: var(--build-red);
+  font: 600 10px/1 var(--font-code);
+  font-style: normal;
+  letter-spacing: 0.1em;
+}
+.nav-sheet a:active { color: var(--build-blue); }
+.nav-open .nav-sheet a { transform: none; opacity: 1; }
+.nav-open .nav-sheet a:nth-child(2) { transition-delay: 40ms; }
+.nav-open .nav-sheet a:nth-child(3) { transition-delay: 80ms; }
+.nav-open .nav-sheet a:nth-child(4) { transition-delay: 120ms; }
+.nav-open .nav-sheet a:nth-child(5) { transition-delay: 160ms; }
+.nav-open .nav-sheet a:nth-child(6) { transition-delay: 200ms; }
+.nav-open .nav-sheet a:nth-child(7) { transition-delay: 240ms; }
+.nav-open .nav-sheet a:nth-child(8) { transition-delay: 280ms; }
+.nav-open .nav-sheet a:nth-child(9) { transition-delay: 320ms; }
+.nav-sheet .nav-sheet-cta {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--build-blue);
+  color: var(--build-void);
+  background: var(--build-blue);
+  font: 700 14px/1 var(--font-ui);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+}
+.nav-sheet .nav-sheet-cta small { color: rgba(10, 10, 16, 0.7); }
+html.nav-open { overflow: hidden; }
+
+@media (max-width: 900px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-sheet { display: flex; }
+}
+@media (max-width: 640px) {
+  .nav-sheet { inset: 62px 0 0; }
+  .nav-toggle { width: 42px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-sheet, .nav-sheet a, .nav-toggle span { transition: none; }
+}
+
+/* 联系区：GitHub 与在线简历并列；页脚：GitHub 与回顶 */
+.contact-resume { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.contact-resume a + a { margin-left: 0; }
+.footer-coord a {
+  color: var(--build-blue);
+  font: 600 9px/1 var(--font-code);
+  letter-spacing: 0.14em;
+  text-decoration: none;
+}
+.footer-coord a:hover { color: var(--build-red); }
