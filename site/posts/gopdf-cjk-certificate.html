@@ -5,10 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>gopdf 渲染中文证书的三个坑，以及为什么先写 32 行验证程序 — 陈文杰</title>
   <meta name="description" content="Go 服务用 gopdf 生成中文证书：字体加载失败不报错、Alpine 只有 .ttc、Noto CJK 是 CFF 轮廓。用 fonttools 在 Docker 构建期抽出 TTF，并在动业务代码前先用 32 行程序验证。">
+  <link rel="canonical" href="https://cwjblog.gkgeek-set.cn/posts/gopdf-cjk-certificate.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="陈文杰 · 个人主页">
+  <meta property="og:title" content="gopdf 渲染中文证书的三个坑，以及为什么先写 32 行验证程序">
+  <meta property="og:description" content="Go 服务用 gopdf 生成中文证书：字体加载失败不报错、Alpine 只有 .ttc、Noto CJK 是 CFF 轮廓。用 fonttools 在 Docker 构建期抽出 TTF，并在动业务代码前先用 32 行程序验证。">
+  <meta property="og:url" content="https://cwjblog.gkgeek-set.cn/posts/gopdf-cjk-certificate.html">
+  <meta property="og:image" content="https://cwjblog.gkgeek-set.cn/assets/og-cover.jpg">
+  <meta property="article:published_time" content="2026-08-20">
+  <meta property="article:author" content="陈文杰">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a10">
-  <link rel="stylesheet" href="../css/style.css?v=20260907e">
+  <link rel="stylesheet" href="../css/style.css?v=20260907f">
 </head>
 <body class="post-page">
 
@@ -123,8 +133,13 @@ _ = pdf.WritePdf("/work/fonttest.pdf")</code></pre>
       </p>
     </div>
 
+    <nav class="article-nav" aria-label="相邻文章">
+      <a href="edi-real-send-gates.html"><small>← 更早一篇 · 2026-07-20</small>Agent 碰到不可逆按钮：一次 EDI 误发送的复盘与三道硬闸</a>
+      <a href="customs-extraction-eval.html"><small>更新一篇 → · 2026-09-06</small>给报关单抽取做一次不自欺的评测：17 票逐格对拍，54% 到 67%</a>
+    </nav>
+
     <aside class="article-author">
-      <div class="aa-avatar" aria-hidden="true">文</div>
+      <div class="aa-avatar"><img src="../resume/photo.jpg" alt="陈文杰证件照" width="514" height="720" loading="lazy" decoding="async"></div>
       <div class="aa-body">
         <div class="aa-name">陈文杰 · Francis Jie</div>
         <p class="aa-desc">AI Agent 开发者 · 全栈实践者。Go、Python、前端与部署，从设计稿到生产环境独立打通。</p>
@@ -151,7 +166,7 @@ _ = pdf.WritePdf("/work/fonttest.pdf")</code></pre>
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20260907e"></script>
+  <script src="../js/main.js?v=20260907f"></script>
   <script>
     (function () {
       var bar = document.querySelector('.read-progress > span');

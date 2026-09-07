@@ -1,5 +1,17 @@
 # 二次元程序员简历博客改版进度
 
+## 精修 · 图片体积 / SEO / 文章导航 / 无障碍（2026-09-07）
+
+- 基线（Playwright 记录响应字节，本地）：首页首屏 755KB，滚完全页 4063KB，其中图片 3748KB。
+- 图片：本机 `cwebp` 把 Hero 主图（302→74KB）、Build 徽章 PNG（88→22KB）、9 张作品封面（3.09MB→0.81MB，q80）、21 张生活照（1.68MB→1.18MB，q70）转成 WebP；HTML 用 `<picture><source type=image/webp>` 包裹、JPG/PNG 原件保留作回退，CSS 加 `picture { display: contents }` 保证百分比尺寸不受包裹影响；Hero preload 改指向 webp 并带 type。服务器 nginx mime.types 已含 webp（ssh 只读核对）。分享卡由 1MB PNG 改为 1200×630 JPEG（162KB），避免微信 / 飞书抓取超限。
+- 结果：首屏 473KB（−37%），滚完全页 1476KB（−64%），实测 currentSrc 全部落到 .webp，Hero / 封面 / 生活照渲染尺寸不变。
+- SEO：首页加 schema.org Person JSON-LD（姓名、职位、公司、学校、GitHub、技能）；四篇文章补 canonical、og:type=article、标题 / 描述 / 图片、发布时间、twitter:card；新增 robots.txt（禁抓在线简历页）与 sitemap.xml（首页 + 4 篇，带 lastmod）。
+- 文章：文末加「更早一篇 / 更新一篇」相邻导航（按日期串联四篇，两端显示"没有了"），切角样式与作品卡一致，移动端单列。
+- 无障碍：首页加 Tab 可见的「跳到正文」跳转链接（金底黑字，实测 Tab 后出现在顶部 14px）。
+- 一致性：四篇文章文末作者卡头像由「文」字占位换成证件照（圆形裁切，54px），与 About 名片一致。
+- QA：首页桌面 / 移动 console 0、溢出 0、隐藏 reveal 0；两篇文章桌面 / 移动溢出 0、0 错误；robots / sitemap 200；JSON-LD 可解析。css/js 版本 bump 20260907f。
+- 未做 / 待裁决：未提交、未部署；生活照 WebP 收益仅 30%（原 JPG 已压得很紧），若嫌文件数多可回退只保留 JPG；宝塔 nginx 的 30 天缓存规则按扩展名匹配，可能未含 .webp（需改服务器配置，未动）。
+
 ## 观感迭代 · 移动端菜单 / 网格修正 / 分享卡（2026-09-07）
 
 - 自检发现三处：①作品网格 `nth-child(9)` 的整幅两栏样式在插入 JARVIS / Cora 后落到了 OpenWebUI 头上，自己主导的企微机器人变成半宽卡；②≤900px 导航链接隐藏后没有任何菜单入口；③分享预览图 `og-cover.png` 仍是 7 月旧主题。

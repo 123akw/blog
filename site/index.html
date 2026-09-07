@@ -12,21 +12,25 @@
   <meta property="og:title" content="陈文杰 Francis Jie — AI Agent 开发者 · 全栈实践者">
   <meta property="og:description" content="用 LangChain 编排智能体，用 Vue 构建界面，用 Python 连接一切 — 从前端到 AI Agent 的作品与实践。">
   <meta property="og:url" content="https://cwjblog.gkgeek-set.cn/">
-  <meta property="og:image" content="https://cwjblog.gkgeek-set.cn/assets/og-cover.png">
+  <meta property="og:image" content="https://cwjblog.gkgeek-set.cn/assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="陈文杰 Francis Jie — AI Agent 开发者 · 全栈实践者">
   <meta name="twitter:description" content="从前端到 AI Agent 的作品与实践。">
-  <meta name="twitter:image" content="https://cwjblog.gkgeek-set.cn/assets/og-cover.png">
+  <meta name="twitter:image" content="https://cwjblog.gkgeek-set.cn/assets/og-cover.jpg">
   <!-- 站点图标 -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a10">
-  <link rel="preload" as="image" href="assets/anime/code-runner-hero.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20260907e">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"陈文杰","alternateName":"Francis Jie","jobTitle":"AI Agent 开发工程师","url":"https://cwjblog.gkgeek-set.cn/","image":"https://cwjblog.gkgeek-set.cn/resume/photo.jpg","email":"mailto:1539598168@qq.com","sameAs":["https://github.com/123akw"],"worksFor":{"@type":"Organization","name":"广州惟一智能有限公司"},"alumniOf":{"@type":"CollegeOrUniversity","name":"广东理工学院"},"address":{"@type":"PostalAddress","addressLocality":"广州","addressCountry":"CN"},"knowsAbout":["LangChain","LangGraph","RAG","Playwright","Vue3","React","Tauri","FastAPI","Go","Docker"]}
+  </script>
+  <link rel="preload" as="image" href="assets/anime/code-runner-hero.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=20260907f">
 </head>
 <body>
+  <a class="skip-link" href="#about">跳到正文</a>
 
   <!-- Frosted Nav -->
   <nav class="nav" aria-label="主导航">
@@ -101,12 +105,12 @@
   <!-- Hero · Build Lab -->
   <header class="hero" id="top">
     <div class="hero-art" aria-hidden="true">
-      <img src="assets/anime/code-runner-hero.jpg" alt="" fetchpriority="high" decoding="async">
+      <picture><source srcset="assets/anime/code-runner-hero.webp" type="image/webp"><img src="assets/anime/code-runner-hero.jpg" alt="" fetchpriority="high" decoding="async"></picture>
       <span class="hero-duotone"></span>
       <span class="hero-scan"></span>
       <span class="hero-bracket bracket-a"></span>
       <span class="hero-bracket bracket-b"></span>
-      <img class="hero-emblem" src="assets/build/build-logo.png" alt="" width="381" height="262" loading="lazy" decoding="async">
+      <picture><source srcset="assets/build/build-logo.webp" type="image/webp"><img class="hero-emblem" src="assets/build/build-logo.png" alt="" width="381" height="262" decoding="async"></picture>
     </div>
     <!-- BUILD CORE · WebGL 粒子齿轮（js/build-core.js，reduced-motion / 无 WebGL 时自动移除） -->
     <canvas class="hero-core" aria-hidden="true"></canvas>
@@ -317,7 +321,7 @@
         <!-- 01 智慧港口可视化大屏（主打，横跨两列） -->
         <div class="pf-card featured reveal">
           <div class="pf-cover">
-            <img src="assets/projects/smart-port.jpg" alt="智慧港口系统的船舶调度、泊位状态与 AI 分析大屏" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/smart-port.webp" type="image/webp"><img src="assets/projects/smart-port.jpg" alt="智慧港口系统的船舶调度、泊位状态与 AI 分析大屏" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- 雷达 -->
               <g stroke="#f7f9fa" fill="none">
@@ -401,7 +405,7 @@
         <!-- 02 校园智能体平台 -->
         <div class="pf-card reveal" data-delay="1">
           <div class="pf-cover">
-            <img src="assets/projects/campus-agent.jpg" alt="校园智能体平台的课程规划对话、知识引用与日程界面" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/campus-agent.webp" type="image/webp"><img src="assets/projects/campus-agent.jpg" alt="校园智能体平台的课程规划对话、知识引用与日程界面" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" fill="none">
                 <rect x="60" y="50" width="180" height="64" rx="14" stroke-opacity="0.35"/>
@@ -434,7 +438,7 @@
         <!-- 03 Agent 工作流平台 -->
         <div class="pf-card reveal">
           <div class="pf-cover">
-            <img src="assets/projects/agent-workflow.jpg" alt="多智能体工作流平台的节点编排画布、配置面板与运行日志" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/agent-workflow.webp" type="image/webp"><img src="assets/projects/agent-workflow.jpg" alt="多智能体工作流平台的节点编排画布、配置面板与运行日志" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" stroke-opacity="0.35" fill="none">
                 <rect x="40" y="92" width="72" height="40" rx="9"/>
@@ -465,7 +469,7 @@
         <!-- 04 F5-TTS 语音克隆 -->
         <div class="pf-card reveal" data-delay="1">
           <div class="pf-cover">
-            <img src="assets/projects/f5-tts.jpg" alt="F5-TTS 语音克隆平台的音频波形、参数控制与 API 调试界面" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/f5-tts.webp" type="image/webp"><img src="assets/projects/f5-tts.jpg" alt="F5-TTS 语音克隆平台的音频波形、参数控制与 API 调试界面" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <line x1="40" y1="112" x2="360" y2="112" stroke="#f7f9fa" stroke-opacity="0.1" stroke-dasharray="2 5"/>
               <g fill="#f7f9fa" fill-opacity="0.5">
@@ -504,7 +508,7 @@
         <!-- 05 学习工作室首页 -->
         <div class="pf-card reveal" data-delay="2">
           <div class="pf-cover">
-            <img src="assets/projects/knowledge-studio.jpg" alt="学习工作室的学习路径、工程笔记、知识图谱与文档库界面" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/knowledge-studio.webp" type="image/webp"><img src="assets/projects/knowledge-studio.jpg" alt="学习工作室的学习路径、工程笔记、知识图谱与文档库界面" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" stroke-opacity="0.25" fill="none">
                 <polyline points="70,150 130,70 200,120 260,54 330,110"/>
@@ -534,7 +538,7 @@
         <!-- 06 飞书 Hermes 智能助手 -->
         <div class="pf-card reveal">
           <div class="pf-cover">
-            <img src="assets/projects/hermes-assistant.jpg" alt="Hermes 智能助手的任务分发、日报、日程与定时流程界面" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/hermes-assistant.webp" type="image/webp"><img src="assets/projects/hermes-assistant.jpg" alt="Hermes 智能助手的任务分发、日报、日程与定时流程界面" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" stroke-opacity="0.5" fill="none">
                 <path d="M92 150 L250 74 L188 128 L196 162 L214 138"/>
@@ -562,7 +566,7 @@
         <!-- 07 OpenWebUI 二开 -->
         <div class="pf-card reveal" data-delay="1">
           <div class="pf-cover">
-            <img src="assets/projects/openwebui.jpg" alt="OpenWebUI 二次开发的 AI 对话、代码制品、知识引用与扩展配置界面" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/openwebui.webp" type="image/webp"><img src="assets/projects/openwebui.jpg" alt="OpenWebUI 二次开发的 AI 对话、代码制品、知识引用与扩展配置界面" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <g stroke="#f7f9fa" stroke-opacity="0.3" fill="none">
                 <rect x="56" y="46" width="230" height="132" rx="10"/>
@@ -593,7 +597,7 @@
         <!-- 08 Mineradio 3D 音乐播放器 -->
         <div class="pf-card reveal" data-delay="2">
           <div class="pf-cover">
-            <img src="assets/projects/mineradio-3d.jpg" alt="Mineradio 的 3D 专辑架、唱片舞台、歌词与天气电台界面" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/mineradio-3d.webp" type="image/webp"><img src="assets/projects/mineradio-3d.jpg" alt="Mineradio 的 3D 专辑架、唱片舞台、歌词与天气电台界面" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- 3D 歌单架：透视排列的专辑卡 -->
               <g stroke="#f7f9fa" fill="none">
@@ -639,7 +643,7 @@
         <!-- 09 企业微信 AI 机器人 -->
         <div class="pf-card reveal">
           <div class="pf-cover">
-            <img src="assets/projects/wecom-ai-bot.jpg" alt="企业微信 AI 机器人的消息监控、回复预览、知识检索与 UI 树界面" loading="lazy" decoding="async" width="1672" height="941">
+            <picture><source srcset="assets/projects/wecom-ai-bot.webp" type="image/webp"><img src="assets/projects/wecom-ai-bot.jpg" alt="企业微信 AI 机器人的消息监控、回复预览、知识检索与 UI 树界面" loading="lazy" decoding="async" width="1672" height="941"></picture>
             <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <!-- Accessibility UI 树 -->
               <g stroke="#f7f9fa" stroke-opacity="0.3" fill="none">
@@ -828,7 +832,7 @@
         <div class="life-strip" id="lifeStrip">
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/ican-national-final.jpg" alt="2025 iCAN 大学生创新创业大赛 AI 挑战赛全国总决赛颁奖现场，与队友合影" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/ican-national-final.webp" type="image/webp"><img src="assets/life/ican-national-final.jpg" alt="2025 iCAN 大学生创新创业大赛 AI 挑战赛全国总决赛颁奖现场，与队友合影" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">AWARD · iCAN 2025</span>
               <span class="life-title">iCAN 全国总决赛 · 领奖夜</span>
@@ -837,7 +841,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/raicom-national-final.jpg" alt="2025 睿抗机器人开发者大赛 RAICOM 全国总决赛 AI 视觉应用赛项现场" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/raicom-national-final.webp" type="image/webp"><img src="assets/life/raicom-national-final.jpg" alt="2025 睿抗机器人开发者大赛 RAICOM 全国总决赛 AI 视觉应用赛项现场" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">RAICOM · FINAL</span>
               <span class="life-title">睿抗全国总决赛打卡</span>
@@ -846,7 +850,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/sztu-gate.jpg" alt="深圳技术大学校门" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/sztu-gate.webp" type="image/webp"><img src="assets/life/sztu-gate.jpg" alt="深圳技术大学校门" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">DEPART · SHENZHEN</span>
               <span class="life-title">出征 · 深圳技术大学</span>
@@ -855,7 +859,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/challenge-cup-team.jpg" alt="信息技术学院挑战杯院级决赛团队合影" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/challenge-cup-team.webp" type="image/webp"><img src="assets/life/challenge-cup-team.jpg" alt="信息技术学院挑战杯院级决赛团队合影" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">TEAM · 挑战杯</span>
               <span class="life-title">"挑战杯"院级决赛合影</span>
@@ -864,7 +868,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/stairwell-prep.jpg" alt="比赛前在楼梯间和队友最后一轮过稿" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/stairwell-prep.webp" type="image/webp"><img src="assets/life/stairwell-prep.jpg" alt="比赛前在楼梯间和队友最后一轮过稿" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">BACKSTAGE</span>
               <span class="life-title">路演前的楼梯间</span>
@@ -873,7 +877,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/team-formal-portrait.jpg" alt="团队白衬衫正装合影" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/team-formal-portrait.webp" type="image/webp"><img src="assets/life/team-formal-portrait.jpg" alt="团队白衬衫正装合影" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">TEAM · SUIT UP</span>
               <span class="life-title">全员正装日</span>
@@ -882,7 +886,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/info-tech-college-crew.jpg" alt="现代信息技术产业学院前的团队合影" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/info-tech-college-crew.webp" type="image/webp"><img src="assets/life/info-tech-college-crew.jpg" alt="现代信息技术产业学院前的团队合影" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">CREW · 学院</span>
               <span class="life-title">产业学院的兄弟们</span>
@@ -891,7 +895,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/workspace-buddy.jpg" alt="工位上与搭档的自拍" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/workspace-buddy.webp" type="image/webp"><img src="assets/life/workspace-buddy.jpg" alt="工位上与搭档的自拍" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">OFFICE DAYS</span>
               <span class="life-title">工位日常</span>
@@ -900,7 +904,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/dinner-cheers.jpg" alt="铁板牛排餐桌上三杯饮料碰杯" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/dinner-cheers.webp" type="image/webp"><img src="assets/life/dinner-cheers.jpg" alt="铁板牛排餐桌上三杯饮料碰杯" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">CHEERS</span>
               <span class="life-title">铁板牛排 · 碰杯</span>
@@ -909,7 +913,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/boarding-pass-chongqing.jpg" alt="广州白云机场飞往重庆的登机牌" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/boarding-pass-chongqing.webp" type="image/webp"><img src="assets/life/boarding-pass-chongqing.jpg" alt="广州白云机场飞往重庆的登机牌" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">BOARDING · CAN → CKG</span>
               <span class="life-title">飞往重庆的登机牌</span>
@@ -918,7 +922,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/flight-window.jpg" alt="与朋友在飞机上的自拍" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/flight-window.webp" type="image/webp"><img src="assets/life/flight-window.jpg" alt="与朋友在飞机上的自拍" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">IN FLIGHT</span>
               <span class="life-title">飞往下一站</span>
@@ -927,7 +931,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/sightseeing-shuttle.jpg" alt="景区观光车上与朋友的自拍" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/sightseeing-shuttle.webp" type="image/webp"><img src="assets/life/sightseeing-shuttle.jpg" alt="景区观光车上与朋友的自拍" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">ON THE ROAD</span>
               <span class="life-title">景区观光车</span>
@@ -936,7 +940,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/qinling-sunset.jpg" alt="夕阳下与朋友们在秦陵未解之谜景区自拍" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/qinling-sunset.webp" type="image/webp"><img src="assets/life/qinling-sunset.jpg" alt="夕阳下与朋友们在秦陵未解之谜景区自拍" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">XI'AN · SUNSET</span>
               <span class="life-title">夕阳下的"秦陵未解之谜"</span>
@@ -945,7 +949,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/huashan-night-gate.jpg" alt="夜爬华山，灯火通明的山门牌坊前自拍" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/huashan-night-gate.webp" type="image/webp"><img src="assets/life/huashan-night-gate.jpg" alt="夜爬华山，灯火通明的山门牌坊前自拍" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">MT. HUA · NIGHT</span>
               <span class="life-title">夜爬华山 · 山门</span>
@@ -954,7 +958,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/huashan-night-cat.jpg" alt="夜爬华山途中遇到的橘白猫" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/huashan-night-cat.webp" type="image/webp"><img src="assets/life/huashan-night-cat.jpg" alt="夜爬华山途中遇到的橘白猫" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">MT. HUA · CAT</span>
               <span class="life-title">华山守夜猫</span>
@@ -963,7 +967,7 @@
           </figure>
 
           <figure class="life-shot portrait">
-            <div class="life-photo"><img src="assets/life/huashan-stele.jpg" alt="华山论剑石碑" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/huashan-stele.webp" type="image/webp"><img src="assets/life/huashan-stele.jpg" alt="华山论剑石碑" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">MT. HUA</span>
               <span class="life-title">华山论剑</span>
@@ -972,7 +976,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/xiamen-gulangyu-gate.jpg" alt="厦门校门红灯笼下与朋友们的合影" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/xiamen-gulangyu-gate.webp" type="image/webp"><img src="assets/life/xiamen-gulangyu-gate.jpg" alt="厦门校门红灯笼下与朋友们的合影" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">XIAMEN</span>
               <span class="life-title">厦门 · 红灯笼下</span>
@@ -981,7 +985,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/riverside-selfie.jpg" alt="江边草坡上与朋友的自拍，远处是大桥和灯塔" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/riverside-selfie.webp" type="image/webp"><img src="assets/life/riverside-selfie.jpg" alt="江边草坡上与朋友的自拍，远处是大桥和灯塔" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">RIVERSIDE</span>
               <span class="life-title">江边的下午</span>
@@ -990,7 +994,7 @@
           </figure>
 
           <figure class="life-shot">
-            <div class="life-photo"><img src="assets/life/stone-wall-duo.jpg" alt="景区石墙金字前与朋友合影" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/stone-wall-duo.webp" type="image/webp"><img src="assets/life/stone-wall-duo.jpg" alt="景区石墙金字前与朋友合影" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">SUMMER TRIP</span>
               <span class="life-title">石墙金字前</span>
@@ -999,7 +1003,7 @@
           </figure>
 
           <figure class="life-shot portrait">
-            <div class="life-photo"><img src="assets/life/pipe-organ-recital.jpg" alt="教堂里的管风琴演奏会现场" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/pipe-organ-recital.webp" type="image/webp"><img src="assets/life/pipe-organ-recital.jpg" alt="教堂里的管风琴演奏会现场" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">PIPE ORGAN</span>
               <span class="life-title">管风琴演奏会</span>
@@ -1008,7 +1012,7 @@
           </figure>
 
           <figure class="life-shot portrait">
-            <div class="life-photo"><img src="assets/life/night-lamp.jpg" alt="深夜路灯下倚墙独照" loading="lazy"></div>
+            <div class="life-photo"><picture><source srcset="assets/life/night-lamp.webp" type="image/webp"><img src="assets/life/night-lamp.jpg" alt="深夜路灯下倚墙独照" loading="lazy"></picture></div>
             <figcaption>
               <span class="life-tag">MIDNIGHT WALK</span>
               <span class="life-title">深夜路灯下</span>
@@ -1056,7 +1060,7 @@
   <!-- GSAP 3.13.0 本地化：避免招聘现场网络波动导致动效增强层加载失败 -->
   <script src="vendor/gsap/gsap.min.js"></script>
   <script src="vendor/gsap/ScrollTrigger.min.js"></script>
-  <script src="js/build-core.js?v=20260907e"></script>
-  <script src="js/main.js?v=20260907e"></script>
+  <script src="js/build-core.js?v=20260907f"></script>
+  <script src="js/main.js?v=20260907f"></script>
 </body>
 </html>

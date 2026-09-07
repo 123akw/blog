@@ -130,6 +130,12 @@ python3 -m http.server 8000 --directory site
 2. 修改标题、日期与正文（正文区支持 `h2` 盖章小标 / `pre code` 代码块 / `blockquote` 衬线引言 / `ul ol` 列表 / `table` 表格 / `figure.flow` 流水线图）
 3. 在 `site/index.html` 的 `#writing` 区块新增一条 `.post-row` 并链接过去
 
+## 图片与 SEO 约定
+
+- 位图一律提供 WebP + 原格式回退：`cwebp -q 80 -m 6 in.jpg -o in.webp`（生活照用 q70），HTML 用 `<picture><source srcset="x.webp" type="image/webp"><img src="x.jpg"></picture>`，样式层已有 `picture { display: contents }`
+- 新文章需补 canonical / og:* / article:published_time，并在 `site/sitemap.xml` 加一条；文末的相邻文章导航按日期手动串联
+- 分享卡 `assets/og-cover.jpg` 为 1200×630 JPEG，由 Playwright 渲染的 HTML 截图生成
+
 ## 更新简历
 
 1. 改 `site/resume/index.html`（在线简历页，明亮阳光风格、A4 打印样式内置；证件照为 `site/resume/photo.jpg`；电话与出生日期用 `.print-only` 只出现在 PDF 里）
