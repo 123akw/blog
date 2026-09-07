@@ -20,6 +20,7 @@
   <meta name="twitter:description" content="从前端到 AI Agent 的作品与实践。">
   <meta name="twitter:image" content="https://cwjblog.gkgeek-set.cn/assets/og-cover.jpg">
   <!-- 站点图标 -->
+  <link rel="alternate" type="application/rss+xml" title="陈文杰 · 开发笔记" href="https://cwjblog.gkgeek-set.cn/feed.xml">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a10">
@@ -27,7 +28,7 @@
   {"@context":"https://schema.org","@type":"Person","name":"陈文杰","alternateName":"Francis Jie","jobTitle":"AI Agent 开发工程师","url":"https://cwjblog.gkgeek-set.cn/","image":"https://cwjblog.gkgeek-set.cn/resume/photo.jpg","email":"mailto:1539598168@qq.com","sameAs":["https://github.com/123akw"],"worksFor":{"@type":"Organization","name":"广州惟一智能有限公司"},"alumniOf":{"@type":"CollegeOrUniversity","name":"广东理工学院"},"address":{"@type":"PostalAddress","addressLocality":"广州","addressCountry":"CN"},"knowsAbout":["LangChain","LangGraph","RAG","Playwright","Vue3","React","Tauri","FastAPI","Go","Docker"]}
   </script>
   <link rel="preload" as="image" href="assets/anime/code-runner-hero.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20260907f">
+  <link rel="stylesheet" href="css/style.css?v=20260907g">
 </head>
 <body>
   <a class="skip-link" href="#about">跳到正文</a>
@@ -76,6 +77,7 @@
           </button>
         </div>
       </div>
+      <button class="nav-cmdk" type="button" aria-label="打开命令面板（⌘K）"><span>搜索 / 跳转</span><kbd>⌘K</kbd></button>
       <a class="btn-filled" href="mailto:1539598168@qq.com">CONTACT ↗</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navSheet" aria-label="打开菜单"><span></span><span></span></button>
     </div>
@@ -701,14 +703,14 @@
         <div class="feature-key"><span class="num">01</span>货代单证 AI 数字员工</div>
         <div class="feature-desc"><strong>Python / Playwright / FastAPI / LLM</strong> — 客户生产在用的截单、提单与出口报关录单流水线，多船司门户适配层；
         主导报关线与网页工作台，golden 逐格对拍评测 54% → 67%，本地 JSONL → 飞书的审计留痕，EDI 真实发送三道硬闸。
-          <div class="row-links"><span class="row-badge">2026 · 团队项目 · 客户生产在用</span></div>
+          <div class="row-links"><span class="row-badge">2026 · 团队项目 · 客户生产在用</span><a href="posts/customs-extraction-eval.html">评测复盘 →</a><a href="posts/edi-real-send-gates.html">EDI 硬闸复盘 →</a></div>
         </div>
       </div>
       <div class="feature-row reveal">
         <div class="feature-key"><span class="num">02</span>微善星河公益管理平台</div>
         <div class="feature-desc"><strong>Go / GORM / PostgreSQL / React 19</strong> — 校园公益与志愿服务管理：证书全状态机、事务行锁编号引擎、
         gopdf 中文证书渲染、OSS / 本地双路存储与 HMAC 下载令牌、现场扫码签到、统计看板与 Excel 导出。
-          <div class="row-links"><span class="row-badge">2026 · 团队项目 · 证书模块独立负责</span></div>
+          <div class="row-links"><span class="row-badge">2026 · 团队项目 · 证书模块独立负责</span><a href="posts/gopdf-cjk-certificate.html">中文证书三坑 →</a></div>
         </div>
       </div>
       <div class="feature-row reveal">
@@ -722,7 +724,7 @@
         <div class="feature-key"><span class="num">04</span>LLM 输出评测实验台</div>
         <div class="feature-desc"><strong>Python / codex CLI</strong> — "AI 复核 AI"四阶段实验（基线 → 复核 → 应用 → 打分）：整体复核修 1 破 0，
         折行专项复核修 1 破 4，重复 3 次一致率 53%；结论写进了文章。
-          <div class="row-links"><span class="row-badge">2026 · 实验</span></div>
+          <div class="row-links"><span class="row-badge">2026 · 实验</span><a href="posts/customs-extraction-eval.html">结论见文章 →</a></div>
         </div>
       </div>
       <div class="feature-row reveal">
@@ -1060,7 +1062,7 @@
   <!-- GSAP 3.13.0 本地化：避免招聘现场网络波动导致动效增强层加载失败 -->
   <script src="vendor/gsap/gsap.min.js"></script>
   <script src="vendor/gsap/ScrollTrigger.min.js"></script>
-  <script src="js/build-core.js?v=20260907f"></script>
-  <script src="js/main.js?v=20260907f"></script>
+  <script src="js/build-core.js?v=20260907g"></script>
+  <script src="js/main.js?v=20260907g"></script>
 </body>
 </html>

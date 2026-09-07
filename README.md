@@ -102,7 +102,7 @@ python3 -m http.server 8000 --directory site
 - **Work · 全息卡**：±7°/±9° 透视倾斜、跟随指针的辉光层、封面反向视差；同一套倾斜 + 辉光语言也用于 About 名片、奖项条目与文章行（`data-tilt`）
 - **Life · coverflow**：保留原生横向滚动 / 拖拽 / 吸附，按与中线的距离给每张照片 3D 姿态（两侧各转 30° 并沉入景深）
 - **Contact**：大字随滚动从底部深处仰起摊平、联系能量线与磁性邮箱
-- **页面过场**：首页 ⇄ 文章页同源跳转走 cross-document view transition 淡出淡入（不支持的浏览器直接跳转）
+- **命令面板**：⌘K / Ctrl+K / `/` 打开，搜索章节、文章、链接并键盘跳转；文章页右侧自动目录（≥1280px）随滚动高亮
 - **黑胶唱片机**（导航栏）：四首公版古典钢琴曲由 WebAudio 音序器实时合成（零音频文件）——
   致爱丽丝 / 月光奏鸣曲 / 命运交响曲 / D 大调卡农；播放时唱片旋转、唱臂落盘、均衡器跳动
 - **降级**：`prefers-reduced-motion` 下 WebGL 画布直接移除、满装瓶环静止、coverflow 退回平铺、所有连续动画与自动轮播停止，内容立即全显；
@@ -129,6 +129,12 @@ python3 -m http.server 8000 --directory site
 1. 复制 `site/posts/multi-agent-langchain.html` 为新文件
 2. 修改标题、日期与正文（正文区支持 `h2` 盖章小标 / `pre code` 代码块 / `blockquote` 衬线引言 / `ul ol` 列表 / `table` 表格 / `figure.flow` 流水线图）
 3. 在 `site/index.html` 的 `#writing` 区块新增一条 `.post-row` 并链接过去
+
+## 命令面板与目录
+
+- 面板条目在 `js/main.js` 的 `items` 数组里维护，新文章需同步加一条；文章页目录由正文 `h2` 自动生成，无需手动维护
+- 同源跳转不再使用 cross-document view transition：实测跳转后目标页帧循环停滞，已移除
+- `404.html` 已备好，服务器 nginx 站点配置需启用 `error_page 404 /404.html;`；`feed.xml` 为 RSS 2.0，新文章需追加一条
 
 ## 图片与 SEO 约定
 

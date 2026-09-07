@@ -19,6 +19,8 @@
   if (!gl) { canvas.remove(); return; }
 
   const small = matchMedia('(max-width: 900px)').matches;
+  /* 低端设备（内存 ≤4GB 或 ≤4 核）：描边更稀、像素比更低；运行中再按帧时长自适应降点 */
+  const lowEnd = (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
   const TAU = Math.PI * 2;
   const rnd = Math.random;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -35,7 +37,7 @@
   const pxRadius = Math.max(110, place.r * (canvas.clientHeight || innerHeight * 0.9));
 
   /* ---------- 几何 ---------- */
-  const SPACING = small ? 1.25 : 0.85;   // 描边相邻点的像素间距（越小线越实）
+  const SPACING = (small ? 1.25 : 0.85) * (lowEnd ? 1.4 : 1);   // 描边相邻点的像素间距（越小线越实）
   const H = 0.09;                        // 挤出厚度（以外圈半径 = 1 计）
   const GEARS = [
     { ri: 0.74, rb: 0.88, th: 0.12, teeth: 16, z: 0, ring: 0, swap: false },
@@ -238,7 +240,7 @@
   /* ---------- 视口 ---------- */
   let pr = 1, aspect = 1;
   const resize = () => {
-    pr = Math.min(devicePixelRatio || 1, 1.75);
+    pr = Math.min(devicePixelRatio || 1, lowEnd ? 1.25 : 1.75);
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     canvas.width = Math.round(w * pr);
@@ -273,6 +275,7 @@
   });
 
   let inView = true, raf = null, last = 0;
+  let drawCount = COUNT, slowFrames = 0;   // 帧时长看门狗：持续 >26ms 就砍掉约 45% 的点，最低保留 30%
   const start = performance.now();
   const heroHeight = () => hero.offsetHeight || innerHeight;
 
@@ -280,6 +283,8 @@
     raf = null;
     const dt = Math.min(48, now - (last || now));
     last = now;
+    if (last && dt > 26) slowFrames++; else slowFrames = Math.max(0, slowFrames - 2);
+    if (slowFrames > 45 && drawCount > COUNT * 0.3) { drawCount = Math.round(drawCount * 0.55); slowFrames = 0; }
     const t = (now - start) / 1000;
     state.assemble = Math.min(1, (now - start) / 2100);
     const prog = clamp(scrollY / (heroHeight() * 0.92), 0, 1);
@@ -301,7 +306,7 @@
     gl.uniform1f(U.uPR, pr);
     gl.uniform2f(U.uTilt, state.tiltX, state.tiltY);
     gl.uniform2f(U.uOffset, place.x * 2 - 1, 1 - place.y * 2);
-    gl.drawArrays(gl.POINTS, 0, COUNT);
+    gl.drawArrays(gl.POINTS, 0, drawCount);
 
     if (inView && !document.hidden && scrollY < heroHeight() + 120) schedule();
   };

@@ -39,6 +39,129 @@
     (wide.addEventListener || wide.addListener).call(wide, 'change', (e) => { if (e.matches) setNav(false); });
   }
 
+  /* ---------- 命令面板 ⌘K / Ctrl+K / "/"：搜索章节、文章、链接，↑↓ 选择，Enter 打开 ---------- */
+  (() => {
+    const isPost = document.body.classList.contains('post-page');
+    const home = isPost ? '../index.html' : '';
+    const root = isPost ? '../' : '';
+    const items = [
+      { g: '章节', t: 'About · 关于我', k: 'about 关于 简介 profile', h: home + '#about' },
+      { g: '章节', t: 'Skills · 技术栈', k: 'skills 技能 技术栈 loadout', h: home + '#skills' },
+      { g: '章节', t: 'Journey · 经历', k: 'journey 经历 实习 工作', h: home + '#journey' },
+      { g: '章节', t: 'Work · 已部署作品', k: 'work 作品 项目 portfolio', h: home + '#portfolio' },
+      { g: '章节', t: 'Archive · 项目档案与奖项', k: 'archive 档案 奖项 竞赛 证书', h: home + '#projects' },
+      { g: '章节', t: 'Writing · 文章', k: 'writing 文章 博客 blog', h: home + '#writing' },
+      { g: '章节', t: 'Life · 生活', k: 'life 生活 照片', h: home + '#life' },
+      { g: '章节', t: 'Contact · 联系', k: 'contact 联系 邮箱', h: home + '#contact' },
+      { g: '文章', t: '给报关单抽取做一次不自欺的评测：17 票逐格对拍，54% 到 67%', k: '评测 报关 抽取 eval golden llm 复核', h: root + 'posts/customs-extraction-eval.html' },
+      { g: '文章', t: 'gopdf 渲染中文证书的三个坑，以及为什么先写 32 行验证程序', k: 'go gopdf 字体 pdf docker 证书', h: root + 'posts/gopdf-cjk-certificate.html' },
+      { g: '文章', t: 'Agent 碰到不可逆按钮：一次 EDI 误发送的复盘与三道硬闸', k: 'agent edi 复盘 安全 硬闸 rpa', h: root + 'posts/edi-real-send-gates.html' },
+      { g: '文章', t: '用 LangChain + Flow 编排多智能体：论文写作流水线实录', k: 'langchain flow 多智能体 论文', h: root + 'posts/multi-agent-langchain.html' },
+      { g: '链接', t: '在线简历', k: 'resume cv 简历', h: root + 'resume/' },
+      { g: '链接', t: '下载简历 PDF', k: 'resume pdf 下载 简历', h: root + 'resume/陈文杰-简历.pdf', dl: '陈文杰-简历.pdf' },
+      { g: '链接', t: 'GitHub · 123akw', k: 'github 代码 开源', h: 'https://github.com/123akw', ext: true },
+      { g: '链接', t: 'J.A.R.V.I.S. 在线演示', k: 'jarvis 贾维斯 demo 演示', h: 'https://jws.gkgeek-set.cn', ext: true },
+      { g: '链接', t: 'Cora 语音输入法官网', k: 'cora 语音 输入法', h: 'https://coraai.com.cn', ext: true },
+      { g: '链接', t: '发邮件 · 1539598168@qq.com', k: 'email mail 邮件 联系', h: 'mailto:1539598168@qq.com' },
+      { g: '动作', t: '回到顶部', k: 'top 顶部', h: '#top', act: () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }) },
+    ];
+    const el = document.createElement('div');
+    el.className = 'cmdk';
+    el.hidden = true;
+    el.innerHTML = `
+      <div class="cmdk-box" role="dialog" aria-modal="true" aria-label="命令面板">
+        <div class="cmdk-head"><span class="cmdk-prompt">&gt;_</span><input class="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="搜索章节、文章、链接…" aria-label="搜索"><kbd>ESC</kbd></div>
+        <ul class="cmdk-list" role="listbox"></ul>
+        <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span>BUILD.SYS · COMMAND</span></div>
+      </div>`;
+    document.body.appendChild(el);
+    const input = el.querySelector('.cmdk-input');
+    const list = el.querySelector('.cmdk-list');
+    let shown = [], cursor = 0, lastFocus = null;
+
+    const render = () => {
+      const q = input.value.trim().toLowerCase();
+      shown = q ? items.filter((it) => (it.t + ' ' + it.k).toLowerCase().includes(q)) : items;
+      cursor = Math.min(cursor, Math.max(0, shown.length - 1));
+      let html = '', lastG = '';
+      shown.forEach((it, i) => {
+        if (it.g !== lastG) { html += `<li class="cmdk-group">${it.g}</li>`; lastG = it.g; }
+        html += `<li class="cmdk-item${i === cursor ? ' is-active' : ''}" role="option" aria-selected="${i === cursor}" data-i="${i}"><span>${it.t}</span><small>${it.ext ? '↗' : it.dl ? '↓' : '→'}</small></li>`;
+      });
+      list.innerHTML = html || '<li class="cmdk-empty">没有匹配项</li>';
+      list.querySelector('.is-active')?.scrollIntoView({ block: 'nearest' });
+    };
+    const open = () => {
+      lastFocus = document.activeElement;
+      el.hidden = false;
+      requestAnimationFrame(() => el.classList.add('is-open'));
+      input.value = ''; cursor = 0; render(); input.focus();
+      document.documentElement.classList.add('cmdk-open');
+    };
+    const close = () => {
+      el.classList.remove('is-open');
+      document.documentElement.classList.remove('cmdk-open');
+      setTimeout(() => { el.hidden = true; }, 160);
+      lastFocus?.focus?.();
+    };
+    const go = (it) => {
+      if (!it) return;
+      close();
+      if (it.act) { it.act(); return; }
+      if (it.ext) { window.open(it.h, '_blank', 'noopener'); return; }
+      if (it.dl) { const a = document.createElement('a'); a.href = it.h; a.download = it.dl; a.click(); return; }
+      location.href = it.h;
+    };
+    input.addEventListener('input', () => { cursor = 0; render(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); cursor = (cursor + 1) % Math.max(1, shown.length); render(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); cursor = (cursor - 1 + shown.length) % Math.max(1, shown.length); render(); }
+      else if (e.key === 'Enter') { e.preventDefault(); go(shown[cursor]); }
+    });
+    list.addEventListener('click', (e) => { const li = e.target.closest('.cmdk-item'); if (li) go(shown[Number(li.dataset.i)]); });
+    list.addEventListener('mousemove', (e) => { const li = e.target.closest('.cmdk-item'); if (li && Number(li.dataset.i) !== cursor) { cursor = Number(li.dataset.i); render(); } });
+    el.addEventListener('click', (e) => { if (e.target === el) close(); });
+    addEventListener('keydown', (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || document.activeElement?.isContentEditable;
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); el.hidden ? open() : close(); }
+      else if (e.key === '/' && !typing && el.hidden) { e.preventDefault(); open(); }
+      else if (e.key === 'Escape' && !el.hidden) { close(); }
+    });
+    document.querySelectorAll('.nav-cmdk').forEach((b) => b.addEventListener('click', open));
+  })();
+
+  /* ---------- 文章目录：≥1180px 右侧固定，随滚动高亮当前小节 ---------- */
+  (() => {
+    const body = document.querySelector('.post-page .article-body');
+    if (!body) return;
+    const heads = [...body.querySelectorAll('h2')];
+    if (heads.length < 3) return;
+    const toc = document.createElement('nav');
+    toc.className = 'article-toc';
+    toc.setAttribute('aria-label', '本文目录');
+    toc.innerHTML = '<div class="toc-head">// CONTENTS</div>' + heads.map((h, i) => {
+      if (!h.id) h.id = `sec-${i + 1}`;
+      return `<a href="#${h.id}">${h.textContent.replace(/^\d+\s*·\s*/, '')}</a>`;
+    }).join('');
+    document.body.appendChild(toc);
+    const links = [...toc.querySelectorAll('a')];
+    const setActive = (id) => links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === `#${id}`));
+    /* 当前小节 = 最后一个顶边越过视口 32% 线的标题；滚到页底时取最后一个 */
+    let tocFrame = null;
+    const track = () => {
+      tocFrame = null;
+      const line = innerHeight * 0.32;
+      let current = heads[0];
+      heads.forEach((h) => { if (h.getBoundingClientRect().top <= line) current = h; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = heads[heads.length - 1];
+      setActive(current.id);
+    };
+    const scheduleTrack = () => { if (!tocFrame) tocFrame = requestAnimationFrame(track); };
+    addEventListener('scroll', scheduleTrack, { passive: true });
+    addEventListener('resize', scheduleTrack, { passive: true });
+    track();
+  })();
+
   /* ---------- 动效导演系统：GSAP 增强，原生 Observer 降级 ---------- */
   const revealEls = [...document.querySelectorAll('.reveal')];
   const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];

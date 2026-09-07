@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>陈文杰 · 开发笔记</title>
+    <link>https://cwjblog.gkgeek-set.cn/</link>
+    <description>AI Agent 开发者 · 全栈实践者。Agent、RPA、评测与部署的实战记录。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 07 Sep 2026 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://cwjblog.gkgeek-set.cn/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>给报关单抽取做一次不自欺的评测：17 票逐格对拍，54% 到 67%</title>
+      <link>https://cwjblog.gkgeek-set.cn/posts/customs-extraction-eval.html</link>
+      <guid isPermaLink="true">https://cwjblog.gkgeek-set.cn/posts/customs-extraction-eval.html</guid>
+      <pubDate>Sun, 06 Sep 2026 10:00:00 +0800</pubDate>
+      <description>拿已申报的报关单当标准答案逐格对拍，先修测量工具再改抽取口径，一致率从 54% 提到 67%，全程零额外模型调用；顺带实测了「AI 复核 AI」的净收益。</description>
+    </item>
+    <item>
+      <title>gopdf 渲染中文证书的三个坑，以及为什么先写 32 行验证程序</title>
+      <link>https://cwjblog.gkgeek-set.cn/posts/gopdf-cjk-certificate.html</link>
+      <guid isPermaLink="true">https://cwjblog.gkgeek-set.cn/posts/gopdf-cjk-certificate.html</guid>
+      <pubDate>Thu, 20 Aug 2026 10:00:00 +0800</pubDate>
+      <description>字体加载失败不报错、Alpine 只有 .ttc、Noto CJK 是 CFF 轮廓；在 Docker 构建期抽出 TTF，并把最不确定的一层放到最前面验证。</description>
+    </item>
+    <item>
+      <title>Agent 碰到不可逆按钮：一次 EDI 误发送的复盘与三道硬闸</title>
+      <link>https://cwjblog.gkgeek-set.cn/posts/edi-real-send-gates.html</link>
+      <guid isPermaLink="true">https://cwjblog.gkgeek-set.cn/posts/edi-real-send-gates.html</guid>
+      <pubDate>Mon, 20 Jul 2026 10:00:00 +0800</pubDate>
+      <description>开发只读留底功能时一个测试单被真实递交给了船司。复盘根因，把人为约束改成代码硬闸，并把残留风险写在明面上。</description>
+    </item>
+    <item>
+      <title>用 LangChain + Flow 编排多智能体：论文写作流水线实录</title>
+      <link>https://cwjblog.gkgeek-set.cn/posts/multi-agent-langchain.html</link>
+      <guid isPermaLink="true">https://cwjblog.gkgeek-set.cn/posts/multi-agent-langchain.html</guid>
+      <pubDate>Thu, 02 Jul 2026 10:00:00 +0800</pubDate>
+      <description>把论文书写拆成检索、大纲、成稿、润色四个 Agent，编排比单个大 Prompt 可靠在哪里。</description>
+    </item>
+  </channel>
+</rss>

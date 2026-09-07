@@ -1,5 +1,18 @@
 # 二次元程序员简历博客改版进度
 
+## 对标同类站点 · 命令面板 / 文章目录 / RSS / 404 / 自适应画质（2026-09-07）
+
+- 调研（WebSearch + 可抓取页面；dev.to / hyperskill / showproof / sitesplaced 被网络策略拦截）：招聘向指南共识 = Hero 一句定位 + 3~5 个带结果与 live/source 链接的项目 + 真实技术写作 + 一步可达的联系；获奖站点的工艺信号 = 静态帧本身站得住、动效讲叙事而非堆效果、中端手机 60fps、reduced-motion 路径、WebGL 克制；反例 = 3D 首屏在中端安卓掉到 18fps、9MB 页面 6 秒才出图。Three.js 作品集常见交互 = 滚动驱动 3D、资源懒加载。
+- 对照本站已具备：定位式 Hero + 3D 签名 + reduced-motion 降级、11 个带链接的作品、4 篇复盘文章、照片 About、在线简历 + PDF、移动菜单、SEO 基础、全页 1.5MB。缺口落地如下。
+- 命令面板 ⌘K / Ctrl+K / "/"：19 条目（8 章节、4 文章、6 链接、回顶），子串过滤、↑↓/Enter/Esc、鼠标悬停同步、点遮罩关闭、导航加「搜索 / 跳转 ⌘K」按钮（≤900 隐藏）；首页与文章页共用，文章页链接自动加 `../`。**踩坑**：`.cmdk { display:flex }` 压过 `[hidden]` 的 UA 样式，透明遮罩把整页点击全吃掉（qa.py 点 NEXT 超时暴露），加 `.cmdk[hidden]{display:none}` 修复；elementFromPoint 复验命中 hero-copy。
+- 文章目录：≥1280px 右侧固定 TOC，由 h2 自动生成并补 id；当前小节 = 最后一个顶边越过视口 32% 线的标题（首版 IntersectionObserver 窄带方案会在标题滚过带外时失活，已改为滚动计算），页底取末节。
+- **移除 cross-document view transition**：实测（Chrome 149 headless）任何同源跳转后目标页 rAF 停在 1 帧、截图挂起，控制台曾报 "Transition was skipped"；去掉 `@view-transition` 后跳转 / 回退均恢复 33 帧/500ms。该问题自 2026-09-07 第二轮起已随线上，需尽快部署。
+- RSS：`feed.xml`（4 篇，RFC 822 日期），首页与文章页加 `rel=alternate`；`404.html`（Build 风格，站内绝对路径引用样式），nginx 启用需在站点 conf 加 `error_page 404 /404.html;`（宝塔 conf 里该行现为注释，未动服务器）。
+- Hero 自适应画质：`deviceMemory ≤4` 或 `hardwareConcurrency ≤4` 时描边间距 ×1.4、像素比上限 1.25；运行中帧时长 >26ms 持续约 45 帧就把绘制点数砍 45%，最低保留 30%。
+- 档案行加「评测复盘 / EDI 硬闸复盘 / 中文证书三坑」跨链到对应文章。css/js 版本 bump 20260907g。
+- QA：首页桌面 / 移动 console 0、溢出 0、隐藏 reveal 0；面板开合 / 过滤 / 回车跳转 / 按钮触发实测通过；TOC 桌面显示、移动隐藏；404 与 feed 200；跳转后帧循环正常。
+- 未做 / 待裁决：未提交、未部署（含 view-transition 修复，建议尽快上线）；nginx 404 一行需用户点头后 ssh 改；view transition 未在有界面的真机 Chrome 复验，按保守处理直接移除。
+
 ## 精修 · 图片体积 / SEO / 文章导航 / 无障碍（2026-09-07）
 
 - 基线（Playwright 记录响应字节，本地）：首页首屏 755KB，滚完全页 4063KB，其中图片 3748KB。
