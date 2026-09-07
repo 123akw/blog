@@ -1,5 +1,16 @@
 # 二次元程序员简历博客改版进度
 
+## 简历改版 · 明亮阳光风格 + 证件照 + 换号（2026-09-07）
+
+- 用户要求：电话改 13257589775；加入证件照；模板参考大厂简历、页面色调明亮阳光（上网搜参考）。按用户原话理解为**只改简历页**（在线版 + 导出 PDF），博客主站 Build 暗色主题不动。
+- 参考结论（超级简历 / 小林简历 / resume.io / enhancv 等）：单栏、标准节标题、照片放页眉、技能写具体、不写"精通"、两栏只用于纯技能列表。
+- 设计：暖琥珀 #f59e0b 作强调（节标题左侧竖条 + 五角星项目符 + 求职意向胶囊），天蓝 #0284c7 作角色胶囊与链接，页眉浅黄→浅蓝渐变带右上太阳光晕，证件照 26×36mm 圆角白边挂页眉右侧；页面外框暖色渐变。`-webkit-print-color-adjust: exact` 保证 PDF 保留色带。
+- 照片：微信临时目录的 1060×1484 PNG 用 sips 转成 514×720 JPEG（59KB）存 `site/resume/photo.jpg`，网页与 PDF 共用。
+- 电话与出生日期仍为 `.print-only` 仅进 PDF；首轮发现 `.contacts span` 的 inline-flex 特异性压过 `.print-only`，网页把电话显示出来了，改为 `.contacts .print-only` 双写后网页不显示、打印显示（Playwright 实测）。
+- QA：网页控制台 0 错误、照片 naturalWidth 514、移动端 390 溢出 0；PDF 由 Playwright print 媒体导出覆盖 `site/resume/陈文杰-简历.pdf`。
+- 追加（用户拍板「换」）：博客 About 区头像由「文」字占位换成同一张证件照（`resume/photo.jpg`），保留 Build 蓝边方框、去掉旧灰度滤镜；css/js 版本 bump 20260907d。
+- 未做 / 待裁决：未提交、未部署。
+
 ## 内容扩充 · 简历与作品集补全（2026-09-07）
 
 - 依据：三组只读盘点覆盖本机 20 余个仓库与 Documents / Desktop / Downloads；对照 `resume/陈文杰简历(1).pdf`（3 页，2026-06-25）。核心缺口——简历与站点都停在 2026-01 入职那刻，入职后 8 个月主体工作一条没写：Cora 语音输入法（voice-ime 主力，298 commits）、货代单证 AI 数字员工（msk-dock-worker，1603 commits 中本人 316，主导 webapp / customs / cloud_service / audit / eval）、企微询价机器人（weixin-bot，398 commits 独立）、微善星河公益平台（Go+React，证书 / 签到 / 统计模块）、J.A.R.V.I.S.（个人开源，142 commits，已部署 jws.gkgeek-set.cn）。

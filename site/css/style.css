@@ -3546,3 +3546,7 @@ body:not(.post-page) .contact-email {
 .pf-card:nth-child(10),
 .pf-card:nth-child(11) { grid-column: span 6; }
 .contact-resume a + a { margin-left: 12px; }
+
+/* About 头像：真实证件照，保留 Build 蓝边方框，去掉旧的灰度滤镜 */
+.avatar { background: var(--build-deep); }
+.avatar img { filter: saturate(0.9) contrast(1.06); }

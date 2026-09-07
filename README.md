@@ -132,7 +132,7 @@ python3 -m http.server 8000 --directory site
 
 ## 更新简历
 
-1. 改 `site/resume/index.html`（在线简历页，A4 打印样式内置；电话与出生日期用 `.print-only` 只出现在 PDF 里）
+1. 改 `site/resume/index.html`（在线简历页，明亮阳光风格、A4 打印样式内置；证件照为 `site/resume/photo.jpg`；电话与出生日期用 `.print-only` 只出现在 PDF 里）
 2. 用 Playwright 导出：`page.emulate_media(media='print')` 后 `page.pdf(format='A4', print_background=True)` 覆盖 `site/resume/陈文杰-简历.pdf`
 3. 原始简历源文件保留在仓库根 `resume/`，不参与站点发布
 
