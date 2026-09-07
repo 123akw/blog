@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gopdf 渲染中文证书的三个坑，以及为什么先写 32 行验证程序 — 陈文杰</title>
+  <meta name="description" content="Go 服务用 gopdf 生成中文证书：字体加载失败不报错、Alpine 只有 .ttc、Noto CJK 是 CFF 轮廓。用 fonttools 在 Docker 构建期抽出 TTF，并在动业务代码前先用 32 行程序验证。">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a10">
+  <link rel="stylesheet" href="../css/style.css?v=20260907c">
+</head>
+<body class="post-page">
+
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+
+  <nav class="nav" aria-label="主导航">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html" aria-label="返回首页"><span class="prompt-mark">&gt;_</span> BUILD<span class="dot">.SYS</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">ABOUT</a></li>
+        <li><a href="../index.html#skills">SKILLS</a></li>
+        <li><a href="../index.html#journey">JOURNEY</a></li>
+        <li><a href="../index.html#portfolio">WORK</a></li>
+        <li><a href="../index.html#writing">WRITING</a></li>
+      </ul>
+      <a class="btn-filled" href="mailto:1539598168@qq.com">CONTACT ↗</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <a class="back-link" href="../index.html#writing">← 返回文章列表</a>
+    <p class="article-kicker" style="margin-top:48px">Go Engineering</p>
+    <h1>gopdf 渲染中文证书的三个坑，以及为什么先写 32 行验证程序</h1>
+    <p class="article-meta">2026-08-20 · 约 7 分钟 · Go / PDF / Docker</p>
+
+    <div class="article-body">
+      <p>
+        校园公益平台要加一个证书模块：学生完成项目后，系统自动生成一张带编号的 PDF 证书，
+        走"生成 → 提交审核 → 审核 → 发布 → 撤回 → 重新生成"的全状态机。
+        后端是 Go，PDF 引擎选了 gopdf。开工前列风险，我把<strong>中文字体</strong>排在第一位，
+        事后证明它确实是第一位，而且比预想的更细。
+      </p>
+
+      <blockquote>底层方案能不能成立，要在写业务代码之前用最小程序验证；否则整套模块写完才发现，代价是一周。</blockquote>
+
+      <h2>01 · 坑一：字体没加载成功，它不报错</h2>
+      <p>
+        gopdf 不内置 CJK 字体。字体没加载对的时候，它不会 panic，而是安静地把中文渲染成方块——
+        接口照样返回 200，测试照样全绿。这类"静默失败"最危险，因为常规验收根本验不出来。
+        对策写在开工回执里：PDF 引擎一做完，立刻把文件下载下来用 <code>strings</code> 查嵌入的字体名，
+        确认是 CJK 字体而不是 Helvetica，不等到最后一起验。
+      </p>
+
+      <h2>02 · 坑二与坑三：.ttc 与 CFF</h2>
+      <p>
+        生产镜像基于 Alpine。能通过 apk 装到的两个中文字体，<code>font-noto-cjk</code> 与 <code>font-wqy-zenhei</code>，
+        <strong>都是 .ttc 集合文件</strong>，而 gopdf 只吃单个 .ttf。这是坑二。
+        坑三更隐蔽：Noto CJK 用的是 CFF/OTF 轮廓，gopdf 根本不支持，就算把它从集合里拆出来也没用。
+      </p>
+      <p>
+        最终方案：文泉驿正黑是 TrueType glyf 轮廓，实测 <code>'glyf' in font</code> 为 True。
+        在 Docker 构建期用 fonttools 从 <code>wqy-zenhei.ttc</code> 抽出第 0 号字体存成 .ttf，
+        单独做成一个 <code>font-builder</code> 阶段，运行镜像只复制那一个文件：
+      </p>
+      <pre><code>FROM alpine:3.20 AS font-builder
+RUN apk add --no-cache font-wqy-zenhei py3-fonttools \
+ &amp;&amp; python3 -c "from fontTools.ttLib import TTCollection; \
+    TTCollection('/usr/share/fonts/wqy-zenhei/wqy-zenhei.ttc') \
+      .fonts[0].save('/fonts/wqy-zenhei.ttf')"
+
+# 运行镜像
+COPY --from=font-builder /fonts/wqy-zenhei.ttf /app/fonts/wqy-zenhei.ttf</code></pre>
+      <p>
+        全程走 apk 镜像源，不依赖外网下载字体文件，构建在内网机器上也能复现。
+      </p>
+
+      <h2>03 · 为什么先写 32 行</h2>
+      <p>
+        以上三个坑，如果是在证书模块写完之后才碰到，意味着数据模型、状态机、11 个接口和两个前端页面
+        全部要等字体问题解决才能验收。所以我在动业务代码之前，单独开了一个目录，
+        用一个最小 Go 程序把"抽字体 → gopdf 渲染中文 → 转 PNG 看一眼"跑通：
+      </p>
+      <pre><code>pdf := gopdf.GoPdf{}
+pdf.Start(gopdf.Config{PageSize: *gopdf.PageSizeA4Landscape})
+pdf.AddPage()
+if err := pdf.AddTTFFont("cn", "/work/wqy-zenhei.ttf"); err != nil {
+    panic(err)
+}
+_ = pdf.SetFont("cn", "", 28)
+pdf.SetXY(80, 120)
+pdf.Cell(nil, "项目结项证书")
+_ = pdf.WritePdf("/work/fonttest.pdf")</code></pre>
+      <p>
+        32 行，半天时间，换来的是一行 Dockerfile 和一个确定的答案。
+        这不是什么高深方法，只是把<strong>最不确定的一层放到最前面验证</strong>，让后面的一周不用赌。
+      </p>
+
+      <h2>04 · 顺带发现的三件事</h2>
+      <ul>
+        <li><strong>存储要有退路</strong>。OSS 未配置时对象存储客户端返回 nil，原代码直接 503。改成双路存储：OSS 可用走 OSS，不可用落本地目录并挂持久卷；不挂卷的话每次重建容器，已发出证书的 PDF 全没了，数据库记录还在但下载 404。</li>
+        <li><strong>撤回后旧链接仍可用</strong>。学生在证书被撤回前拿到的下载链接，在令牌有效期内还能下载——等于没撤。修法是令牌里带上证书 ID，代理下载在读文件前重新查一次当前状态，实测旧链接从 200 变 403。</li>
+        <li><strong>并发不靠业务层判断兜底</strong>。批量发证的"已存在就跳过"天然有竞态：取号走事务行锁 <code>SELECT ... FOR UPDATE</code>，再在数据库加条件唯一索引让重复插入被挡下。实测并发调两次生成，证书数不翻倍、编号无重复。</li>
+      </ul>
+
+      <h2>05 · 收尾</h2>
+      <p>
+        验收表最后一行是"打开 PDF 看中文：无方块，编号与库中一致"。
+        它看起来是最朴素的一项，却是整个模块里最早被验证、也最不可能翻车的一项——
+        因为它是第一个被验证的。
+      </p>
+    </div>
+
+    <aside class="article-author">
+      <div class="aa-avatar" aria-hidden="true">文</div>
+      <div class="aa-body">
+        <div class="aa-name">陈文杰 · Francis Jie</div>
+        <p class="aa-desc">AI Agent 开发者 · 全栈实践者。Go、Python、前端与部署，从设计稿到生产环境独立打通。</p>
+        <div class="aa-links">
+          <a href="../resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历</a>
+          <a href="mailto:1539598168@qq.com">@ 邮件联系</a>
+          <a href="../index.html#writing">← 更多文章</a>
+        </div>
+      </div>
+    </aside>
+  </article>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="plus">&gt;_</span>
+        <span>BUILD.SYS · 陈文杰 / Agent Developer</span>
+      </div>
+      <div class="footer-coord">
+        <span>23.1291° N, 113.2644° E</span>
+        <span>GUANGZHOU</span>
+        <span class="heart">♥</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=20260907c"></script>
+  <script>
+    (function () {
+      var bar = document.querySelector('.read-progress > span');
+      if (!bar) return;
+      function upd() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0).toFixed(1) + '%';
+      }
+      addEventListener('scroll', upd, { passive: true });
+      addEventListener('resize', upd);
+      upd();
+    })();
+  </script>
+</body>
+</html>

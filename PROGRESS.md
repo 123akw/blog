@@ -1,5 +1,40 @@
 # 二次元程序员简历博客改版进度
 
+## 内容扩充 · 简历与作品集补全（2026-09-07）
+
+- 依据：三组只读盘点覆盖本机 20 余个仓库与 Documents / Desktop / Downloads；对照 `resume/陈文杰简历(1).pdf`（3 页，2026-06-25）。核心缺口——简历与站点都停在 2026-01 入职那刻，入职后 8 个月主体工作一条没写：Cora 语音输入法（voice-ime 主力，298 commits）、货代单证 AI 数字员工（msk-dock-worker，1603 commits 中本人 316，主导 webapp / customs / cloud_service / audit / eval）、企微询价机器人（weixin-bot，398 commits 独立）、微善星河公益平台（Go+React，证书 / 签到 / 统计模块）、J.A.R.V.I.S.（个人开源，142 commits，已部署 jws.gkgeek-set.cn）。
+- 收录口径：只写有 git 作者记录或本人文档佐证的内容；数字全部来自仓库文档（54%→67%、17 票 436/665、12/12、312 格修 1 破 0 等）。**未收录**：马士基 App 接口逆向（msk-app-swortf）、个人微信数据库解密（weixin-message-channel）——合规风险；clawd-on-desk / logan-rust / .hermes role_skills 为第三方克隆不算作品。全文脱敏：无客户名、无真实提单号、无凭据与内网 IP；业务系统与第三方平台不点名。
+- 首页：About 补现职与一年真实业务；Skills 五行重写（Agent / RPA 与文档 / 前端 / 后端 / 部署）+ 满装瓶换成 LangChain·Vue3·LangGraph·React·RAG·Tauri·Hermes·FastAPI·Playwright·Go·OpenCV·Docker + 跑马灯 16 项；Journey 现职行重写；Work 新增 J.A.R.V.I.S.（在线演示 + GitHub）与 Cora（官网）两卡（SVG 手绘封面 `assets/projects/jarvis.svg`、`cora-ime.svg`，网格加 nth-child(10/11) span 6），企微卡补 2026 演进；Archive 4 行 → 10 行（新增单证数字员工、微善星河、口岸 RPA 登录、LLM 评测实验台、知识库问答、AI 文旅 MVP、Codex Atelier）；证书 +2；Contact 加「在线简历」。
+- 文章 +3（均基于本机复盘 / 评测 / 进度文档改写并脱敏）：`customs-extraction-eval.html`（2026-09-06）、`gopdf-cjk-certificate.html`（2026-08-20）、`edi-real-send-gates.html`（2026-07-20）；文章样式补 ul/ol/table（表格移动端横向滚动）。
+- 简历：新建 `site/resume/index.html` 在线简历（A4 打印样式内置，电话 / 出生日期 `.print-only` 仅进 PDF），Playwright `emulate_media('print')` 导出 2 页 A4 覆盖 `site/resume/陈文杰-简历.pdf`；根目录 `resume/` 原件保留未动。内容：核心技能六组、惟一智能五条项目 bullet、两段实习、个人与校园项目六项、竞赛证书 10 条、社团。
+- QA（真机 GPU Chrome）：首页桌面 / 移动 console 0、溢出 0、隐藏 reveal 0、data-tilt 15；三篇新文章与简历页桌面 / 移动 console 0、溢出 0（简历页移动端首轮溢出 60px，根因 `.proj-head span` nowrap 命中长 tag，改 `>` 直选 + 移动端允许换行后归零）。
+- 未做 / 待裁决：未提交、未部署；简历 PDF 第 2 页下半留白（内容自然分页，可后续再加项目细节填满）；Cora 官网与 JARVIS 演示是否长期在线取决于用户自己的部署。
+
+## 3D 动态升级 · 第二轮迭代（2026-09-07）
+
+- Hero 齿轮重做：点云版在真机上仍偏"星云"，改为挤出线框齿轮——按累计弧长等距重采样描边（齿侧竖直段不漏点，间距桌面 0.85px / 移动 1.25px）、每齿 4 个拐点接前后描边的侧棱、稀疏盘面尘埃；加色混合（ONE, ONE）成霓虹线；新增 `aFade` 逐点透明度。真机 GPU（Chrome channel + Apple M5 Metal，DPR 2）实拍齿形、红蓝半区、内外双齿轮全部清晰可辨。
+- 新交互：首屏空白处 pointerdown 触发 BEST MATCH 脉冲（`uPulse` 外扩 11% + `spinKick` 加速，指数衰减）；链接 / 按钮 / 唱片机上按下不触发。
+- 摆位：桌面 `--core-x/y/r` = .72/.7/.39（齿尖不再擦到副标题末字）；移动端画布高 60%、.6/.58/.38 并加底部渐隐 mask，齿轮在姓名文字前溶解。
+- 全息倾斜语言推广：About 名片、8 条奖项、文章行加 `data-tilt`，共用作品卡的指针驱动倾斜 + `::before` 辉光；reduced-motion 下 transform none 并隐藏辉光。
+- Contact 大字：退出 reveal，改为 scrub 时间线（band 顶到视口 92% → 40%：rotateX 32° / z −320 / y 90 仰起摊平），页底实测摊平且 opacity 1。
+- Hero 左下角 SCROLL 提示（光点沿细线游走，≤640 隐藏）；`@view-transition { navigation: auto }` 首页 ⇄ 文章页淡出淡入，reduced-motion 下关闭；css/js 版本 bump 20260907b。
+- QA 改为 Playwright `channel='chrome'`（真机 GPU，无 swiftshader 噪声）：桌面 1440×900 / 移动 390×844 均 console 0 error / 0 warning、横向溢出 0、隐藏 reveal 0、`[data-tilt]` 10 个、奖项 hover 得到 3D 矩阵、coverflow NEXT×2 → 03。docs/screenshots/hero.png 换成新齿轮图。
+- 未做 / 待裁决：未提交、未部署；view transition 过场无法在 headless 中验证，属渐进增强。
+
+## 3D 动态升级 · 参考大厂模版（2026-09-07）
+
+- 目标：在 Build 主题不变的前提下，把前端动效整体升到"大厂模版"级 3D——Hero 有一个真正的 3D 对象、各区块用透视 / 滚动驱动 3D 讲层级；HR 5 秒读清姓名与定位的约束不变（文字不参与持续动画）。
+- 技术拍板：不引入 three.js（~600KB，服务器带宽小），Hero 3D 用原生 WebGL 手写着色器（`site/js/build-core.js`，约 9k 点精灵，零依赖），其余 3D 全部走 CSS 3D + GSAP transformPerspective；仍然零 CDN。
+- Hero · BUILD CORE：外圈 16 齿 / 内圈 10 齿反向咬合的粒子齿轮，按角度分兔红 / 坦克蓝、金色接缝；载入 2.1s 从散落聚合（BUILD UP），指针倾斜整组，滚动时加速并解体成粒子雨；画布 z=2（人物图与红蓝滤镜之上、扫描线与文案之下）；离开视口 / 标签隐藏即停渲染；reduced-motion 或无 WebGL 直接移除画布。摆位调了三轮：63° 大倾角会把环压成一团（否决），最终 38° 近正面、锚在人物躯干右下（`--core-x/y/r` = .7/.7/.4），近弧被 Hero 底边裁掉、远弧避开脸部；移动端 .6/.66/.4。
+- 章节 3D：盖章标题沿底边 rotateX −78° 翻起并收拢字距；普通 reveal 从 z −140 带 11° 俯角推到位；Hero 标题 / 终端卡从 z −240/−180 透视入场；角色图指针视差改为 3D 倾斜（±4°/±3° + scale 1.04）；登机卡倾斜 ±5° → ±9°。
+- Skills · 满装瓶 3D 环：12 枚技术瓶（红 = 智能体侧 6 / 蓝 = 工程侧 6）绕 Y 轴 R=280 环绕，backface 隐藏避免镜像文字，JS 按角度给亮度；匀速 33s/圈、拖动旋转、松手惯性回落；地面红蓝 conic 光环自转；仅在视口内运行。移动端 R=150 / 瓶 48×112，容器 358px 内不溢出。
+- Journey · 3D 甲板：每行一个 scrub 时间线（进入视口仰起 24° / z −240 → 中段摊平 → 顶部 30% 起俯下 −14° 并降到 0.42 透明度）；这些行退出 reveal 列表避免双重 transform。
+- Work · 全息卡：倾斜 ±7°/±9°，`::after` 跟随指针的 screen 混合辉光，封面按指针反向视差 16/12px；transition 120ms 保证跟手。
+- Life · coverflow：保留原生横向滚动 / 拖拽 / 吸附 / 自动轮播，焦点改为中线（padding-inline: 50% − 半张），JS 按与中线距离给每张 `translateZ(−120·d) rotateY(30°·d) scale`；reduced-motion 退回原左锚点平铺模式。
+- 文档：README 动效层 / 目录 / 零依赖说明、DESIGN.md 动效与禁止项（"3D 只出现在对象上，文字始终正面"）同步；docs/screenshots 的 hero / skills / journey / portfolio / life 换成新图；css/js 版本号 bump 20260907（首页 + 文章页）。
+- QA（Playwright chromium 149 + swiftshader 跑 WebGL）：桌面 1440×900 与移动 390×844 均 console 0 error / 0 warning（swiftshader 的 GL ReadPixels 性能提示为截图工具噪声，已排除）、横向溢出 0、慢滚 + ScrollTrigger.refresh 后隐藏 reveal 0、画布 is-live、coverflow 索引 NEXT×2 → 03；reduced-motion：画布移除、无 gsap-ready、地面动画 none、reveal 全显、溢出 0；拦截 getContext 的无 WebGL 分支：画布移除、无报错；文章页溢出 0 无报错。截图见 docs/screenshots。
+- 未做 / 待裁决：未提交、未部署（用户确认后 `git commit` + `./deploy.sh`）；真机 GPU 下齿轮亮度可能比 swiftshader 截图更实，若觉得抢文案可把 `.hero-core` 的 `--core-r` 调小或在 build-core.js 降 COUNT。
+
 ## 假面骑士 Build 主题改版 · 开工回执（2026-07-28）
 
 - 目标：全站换成兔子红×坦克蓝的假面骑士 Build（桐生战兔）主题＋全局样式治理；HR 5 秒内仍能读清「陈文杰 / AI Agent 开发」。

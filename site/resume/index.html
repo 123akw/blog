@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陈文杰 · 简历 — AI Agent 开发工程师</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <style>
+    :root {
+      --ink: #14151a; --muted: #5b6373; --line: #d9dde6; --red: #e60012; --blue: #0075c2; --gold: #b8860b;
+      --font: Inter, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      --mono: "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #eef0f4; }
+    body { color: var(--ink); font: 400 12.5px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+    .toolbar { max-width: 210mm; margin: 18px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 4px; font-size: 12px; color: var(--muted); }
+    .toolbar a { color: var(--blue); text-decoration: none; margin-left: 14px; font-weight: 600; }
+    .toolbar a:hover { text-decoration: underline; }
+    .sheet { width: 210mm; min-height: 297mm; margin: 12px auto 40px; padding: 14mm 15mm 14mm; background: #fff; box-shadow: 0 10px 40px rgba(20, 21, 26, 0.12); }
+    header { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+    h1 { font-size: 26px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.1; }
+    h1 small { display: inline-block; margin-left: 10px; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; }
+    .target { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--red); }
+    .contact { text-align: right; font-size: 11.5px; line-height: 1.7; color: var(--muted); font-family: var(--mono); }
+    .contact b { color: var(--ink); font-weight: 600; }
+    section { margin-top: 13px; }
+    h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--blue); text-transform: uppercase; }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .skills { display: grid; grid-template-columns: 92px 1fr; row-gap: 3px; column-gap: 10px; }
+    .skills dt { font-weight: 700; color: var(--ink); }
+    .skills dd { color: #2f3540; }
+    .job { margin-bottom: 9px; page-break-inside: avoid; }
+    .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .job-head b { font-size: 13.5px; font-weight: 800; }
+    .job-head span { color: var(--muted); font-size: 11.5px; font-family: var(--mono); white-space: nowrap; }
+    .job-role { margin: 1px 0 4px; font-size: 12px; font-weight: 600; color: var(--blue); }
+    ul { padding-left: 15px; }
+    li { margin: 2px 0; color: #2f3540; }
+    li b { color: var(--ink); font-weight: 700; }
+    .proj { margin-bottom: 7px; page-break-inside: avoid; }
+    .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .proj-head b { font-weight: 800; }
+    .proj-head > span { color: var(--muted); font-size: 11px; font-family: var(--mono); white-space: nowrap; }
+    .proj p { color: #2f3540; margin-top: 1px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+    .edu { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+    .edu b { font-weight: 800; }
+    .edu span { color: var(--muted); font-size: 11.5px; font-family: var(--mono); }
+    .awards { columns: 2; column-gap: 22px; }
+    .awards li { break-inside: avoid; }
+    .awards li b { color: var(--red); font-weight: 700; }
+    .tag { display: inline-block; padding: 1px 6px; margin-left: 6px; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font: 500 10px/1.5 var(--mono); vertical-align: 1px; white-space: normal; word-break: break-all; }
+    .print-only { display: none; }
+    footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--muted); font: 500 10.5px/1.5 var(--mono); }
+    @media (max-width: 800px) { .sheet { width: 100%; min-height: 0; margin: 8px 0 24px; padding: 20px 16px; box-shadow: none; overflow-wrap: anywhere; } header { grid-template-columns: 1fr; } .contact { text-align: left; } .two, .awards { columns: 1; grid-template-columns: 1fr; } .toolbar { padding: 0 14px; } .proj-head, .job-head, .edu { flex-wrap: wrap; } .proj-head > span, .job-head span, .edu span { white-space: normal; } }
+    @media print {
+      html { background: #fff; }
+      .toolbar { display: none; }
+      .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+      a { color: inherit; text-decoration: none; }
+      @page { size: A4; margin: 12mm 13mm; }
+      .print-only { display: inline; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>在线简历 · 更新于 2026-09</span>
+    <span><a href="../index.html">← 返回主页</a><a href="陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载 PDF</a><a href="javascript:print()">🖨 打印</a></span>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <div>
+        <h1>陈文杰 <small>FRANCIS JIE</small></h1>
+        <div class="target">求职意向：AI Agent 开发 / AI 应用开发工程师（可 2027 届校招 · 可实习转正）</div>
+        <div style="margin-top:6px;color:var(--muted)">广东理工学院 · 计算机科学与技术（大数据工程）本科 · 2023.09 – 2027.06 · 广州<span class="print-only"> · 2005.06 生</span></div>
+      </div>
+      <div class="contact">
+        <b>1539598168@qq.com</b><br>
+        <span class="print-only"><b>135 3847 8736</b><br></span>
+        cwjblog.gkgeek-set.cn<br>
+        github.com/123akw
+      </div>
+    </header>
+
+    <section>
+      <h2>核心技能</h2>
+      <dl class="skills">
+        <dt>Agent 开发</dt><dd>LangChain / LangGraph / Hermes / Claude Code Skills；多智能体编排、RAG、工具调用与 Prompt 工程；给 LLM 输出建评测（golden 逐格对拍、复核净收益实验、审计留痕），业务规则 spec 化</dd>
+        <dt>RPA 与文档</dt><dd>Playwright 多门户自动化；PDF / Excel / Word 解析（PyMuPDF、openpyxl、python-docx）；LibreOffice 容器中文渲染；OpenCV 滑块缺口识别；macOS Accessibility 读屏与按键投递</dd>
+        <dt>前端</dt><dd>Vue3 / React 19 / TypeScript / Tauri 2 / Electron / Three.js；Element Plus、Vant、Pinia；从 Figma 设计稿到上线的一体化流程</dd>
+        <dt>后端与数据</dt><dd>Python（FastAPI / Flask）、Go（GORM + PostgreSQL）、Bun/TS、Node.js；MySQL 三范式建模，索引、事务与锁，事务行锁 + 唯一索引兜并发；SSE 流式；爬虫与定时任务</dd>
+        <dt>部署运维</dt><dd>Docker 多阶段构建、Nginx 反向代理、launchd、宝塔、内网穿透；多实例隔离部署；飞书多维表审计对接；云服务器日常运维</dd>
+        <dt>工具链</dt><dd>Git、Apifox、Cursor、Claude Code、Codex、Figma；机器学习基础（Scikit-learn / OpenCV）</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>工作经历</h2>
+      <div class="job">
+        <div class="job-head"><b>广州惟一智能有限公司</b><span>2026.01 – 至今</span></div>
+        <div class="job-role">AI 应用开发工程师</div>
+        <ul>
+          <li><b>货代单证 AI 数字员工</b>（团队核心开发，贡献度第二）：Playwright 驱动多船司 / 口岸门户的截单、提单与出口报关录单流水线。主导报关录单线、网页工作台（FastAPI + Alpine.js）与云端服务；建立 golden 逐格对拍评测，报关字段一致率 <b>54% → 67%</b>，改代码后用历史结果离线复算、零额外模型调用；设计本地 JSONL → 飞书的审计留痕链路；为 EDI 真实发送设计三道代码硬闸（非测试前缀 / 逐票放行 / 人在回路）。客户生产在用。</li>
+          <li><b>企业微信 AI 询价机器人</b>（独立负责）：macOS Accessibility 读屏 + 按键投递，以本人身份自动应答货代询价；插件化三轴架构（Channel / SkillPack / Integration），词表门控 + LLM 判闸，询价生命周期与 SLA，人工接管与状态恢复；为两家公司做独立实例隔离部署（实例级 .env 叠加，状态 / 日志 / 成本自动分离）。</li>
+          <li><b>Cora 语音输入法</b>（团队主力开发）：Android（Kotlin IME + sherpa-onnx）与桌面端（Tauri 2 + Rust + React），本地 ASR + 云端 LLM 润色；负责润色 Prompt 与 RAG 词典链路、桌面 warm-mic 预热流与 ASR 降级、自动更新与 macOS 焦点探测。Android 已发布。</li>
+          <li><b>微善星河校园公益管理平台</b>（Go + React，贡献度第二）：独立负责证书模块全状态机（生成 → 审核 → 发布 → 撤回 → 重新生成）、编号引擎（事务行锁 + 条件唯一索引）、gopdf 中文证书渲染（Docker 构建期抽取 TTF）、OSS / 本地双路存储与 HMAC 短时下载令牌、现场扫码签到、统计看板与 Excel 导出。</li>
+          <li><b>LangChain 智能体平台</b>：以 Flow 编排论文写作、英语阅读、智能成图的多 Agent 工作流；<b>口岸平台 RPA 登录</b>：OpenCV 双算法共识识别滑块缺口 + 拟人拖动轨迹，实测校准偏移，通过率 12/12。</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><b>广州云海科技有限公司</b><span>2025.09 – 2025.12</span></div>
+        <div class="job-role">全栈实习生 · AI 船舶分析平台（portmanagement.gkgeek.cn）</div>
+        <ul>
+          <li>用 Figma 独立完成前端页面设计；设计 MySQL 数据库表（船时 / 桥时 / 航线多表索引），三范式主表关联子表；用 JavaScript 实现船舶动态评分算法。</li>
+          <li>用 LangChain + Chroma 搭建港口本地知识库与对话模型，模拟港口人工客服并分析船舶停靠数据；Vue3 + Three.js 实现 3D 龙门吊展示层。</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-head"><b>肇庆云虫科技有限公司</b><span>2025.07 – 2025.09</span></div>
+        <div class="job-role">Python 后端实习生</div>
+        <ul>
+          <li>用 python-qt 搭建机器视觉标注平台并打包为桌面工具（公司内部日常在用），配套 Agent 工作流实时反馈日志异常；用多线程缓存清除解决视觉模块内存占用导致的卡顿。</li>
+          <li>独立搭建支持 cron 表达式的爬虫任务托管平台（Figma 设计到部署）；基于 FastAPI 构建电池管理系统，实时抓取并映射电池数据。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>个人与校园项目</h2>
+      <div class="proj">
+        <div class="proj-head"><b>J.A.R.V.I.S. 私人 AI 管家 <span class="tag">github.com/123akw/jarvis · jws.gkgeek-set.cn</span></b><span>2026.08 · 个人开源</span></div>
+        <p>LangGraph + FastAPI（SSE）+ Electron：持久记忆与夜间蒸馏、Heartbeat 主动唤醒、语音唤醒「贾维斯」与通话、会议纪要（麦克风 + 系统回环双路转写、说话人分离、自动邮件）、多租户隔离与每用户加密 Key、SKILL.md 技能热加载、微信桥。已私有部署。</p>
+      </div>
+      <div class="proj">
+        <div class="proj-head"><b>企业知识库问答工作台</b><span>2026.06 · 个人</span></div>
+        <p>Next.js + LanceDB 本地向量库：SSE 流式回答、引用来源与相似度、Agent Trace，无 API Key 时降级为本地哈希向量；覆盖加载 / 空 / 错误全状态。</p>
+      </div>
+      <div class="two">
+        <div class="proj">
+          <div class="proj-head"><b>智能环保回收箱</b><span>2025.10 – 2026.01 · 总负责人</span></div>
+          <p>uniapp + Flask + IoT，宝塔部署并暴露公网 IP 对接硬件实时收数；搭建前后端框架与 git 分支流程并负责代码审核。<b>2025 挑战杯省二等奖</b>。</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head"><b>校园高科学院小程序</b><span>2025.06 – 至今 · 总负责人</span></div>
+          <p>前端页面与数据库表设计，指导成员前后端联调，对接校领导需求，基于若依后台运维。<b>4000+ 注册，日活约 126</b>。</p>
+        </div>
+      </div>
+      <div class="two">
+        <div class="proj">
+          <div class="proj-head"><b>Mineradio 3D 音乐播放器</b><span>2026.06 · Electron 二开</span></div>
+          <p>沉浸式桌面播放器，负责 macOS 适配与 dmg 打包、QQ 音乐授权接入。github.com/123akw/music-3D</p>
+        </div>
+        <div class="proj">
+          <div class="proj-head"><b>OpenWebUI 二次开发</b><span>2025 · 开源贡献</span></div>
+          <p>基于 OpenWebUI 做企业内部对话前端定制与功能扩展。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>教育 · 竞赛 · 证书</h2>
+      <div class="edu"><b>广东理工学院 · 计算机科学与技术（大数据工程）· 本科</b><span>2023.09 – 2027.06</span></div>
+      <ul class="awards">
+        <li>睿抗机器人开发者大赛 本科组 <b>国赛二等奖</b></li>
+        <li>全国 ICAN AI 应用开发挑战赛 <b>国赛二等奖</b></li>
+        <li>全国信息素养大赛 Python 赛道 <b>国赛二等奖</b></li>
+        <li>第七届传智杯 <b>国赛优秀奖</b></li>
+        <li>粤港澳大湾区 IT 挑战赛 <b>省赛二等奖</b></li>
+        <li>蓝桥杯 Python 赛道 <b>省二等奖</b></li>
+        <li>网络信息挑战赛 省三等奖 · 计算机设计大赛 省三等奖</li>
+        <li>数据库系统工程师 <b>中级证书</b></li>
+        <li>全国计算机一级 人工智能大模型与基础 证书</li>
+        <li>ICAN 智能体搭建 中级证书 · CCF 官方验题志愿者</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>校园经历</h2>
+      <div class="edu"><b>高科极客 · 会长</b><span>2025.03 – 至今</span></div>
+      <ul>
+        <li>带领团队开展项目 8 项，共获国家级奖项 4 项、省级 8 项、校级 50 余项；主导「编程接力赛」「代码猜词语」等团队活动。</li>
+        <li>为成员提供一对一技术帮扶与代码审查，定位疑难 bug，支撑成员技术成长与项目推进。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>陈文杰 · AI AGENT DEVELOPER</span>
+      <span>在线版：cwjblog.gkgeek-set.cn/resume/ · 2026-09</span>
+    </footer>
+  </main>
+</body>
+</html>

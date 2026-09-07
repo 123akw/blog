@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941" role="img" aria-label="Cora 语音输入法界面示意">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d16"/><stop offset="1" stop-color="#1a1220"/></linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2e4c"/><stop offset="0.5" stop-color="#ffc12e"/><stop offset="1" stop-color="#38a0ff"/></linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#8090af" stroke-opacity="0.08"/></pattern>
+    <style>
+      .mono{font-family:"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace}
+      .ui{font-family:Inter,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+    </style>
+  </defs>
+  <rect width="1672" height="941" fill="url(#bg)"/>
+  <rect width="1672" height="941" fill="url(#grid)"/>
+
+  <text x="80" y="90" class="mono" font-size="22" fill="#ff2e4c" letter-spacing="6">CORA</text>
+  <text x="170" y="90" class="mono" font-size="12" fill="#6f7e97" letter-spacing="3">VOICE IME · LOCAL ASR + CLOUD POLISH</text>
+  <text x="1592" y="90" text-anchor="end" class="mono" font-size="12" fill="#8fd0ff" letter-spacing="3">ANDROID · WINDOWS · MACOS</text>
+
+  <!-- desktop editor window -->
+  <rect x="80" y="140" width="1040" height="620" fill="#0a0a12" stroke="#38a0ff" stroke-opacity="0.35"/>
+  <rect x="80" y="140" width="1040" height="40" fill="#14141f"/>
+  <circle cx="106" cy="160" r="6" fill="#ff2e4c"/><circle cx="128" cy="160" r="6" fill="#ffc12e"/><circle cx="150" cy="160" r="6" fill="#38a0ff"/>
+  <text x="600" y="166" text-anchor="middle" class="mono" font-size="12" fill="#6f7e97" letter-spacing="2">NOTES.MD — FOCUSED FIELD DETECTED (AX)</text>
+  <g class="ui" font-size="22" fill="#c5d0e4">
+    <text x="120" y="240">今天和团队过了单证流水线的评测口径，</text>
+    <text x="120" y="282">决定先修答案解析器再谈模型准确率。</text>
+    <text x="120" y="360" fill="#8b9ab5" font-size="20">▍</text>
+  </g>
+
+  <!-- raw vs polished -->
+  <rect x="120" y="440" width="960" height="120" fill="#14141f" stroke="#ff2e4c" stroke-opacity="0.5"/>
+  <text x="144" y="472" class="mono" font-size="12" fill="#ff2e4c" letter-spacing="2">ASR RAW · paraformer · 170 ms</text>
+  <text x="144" y="516" class="ui" font-size="19" fill="#9dabc0">嗯 那个 明天上午十点 跟 客户 过一下 报关 那个 录单 的 流程 呃 记得 带 样本</text>
+  <path d="M600 560 L600 600" stroke="#ffc12e" stroke-width="2"/><path d="M590 590 L600 604 L610 590" fill="none" stroke="#ffc12e" stroke-width="2"/>
+  <rect x="120" y="612" width="960" height="120" fill="#0f1a2c" stroke="#38a0ff" stroke-opacity="0.6"/>
+  <text x="144" y="644" class="mono" font-size="12" fill="#38a0ff" letter-spacing="2">LLM POLISH · RAG 词典命中「报关录单」</text>
+  <text x="144" y="690" class="ui" font-size="21" fill="#f5f8ff">明天上午十点跟客户过一下报关录单的流程，记得带样本。</text>
+
+  <!-- phone -->
+  <rect x="1220" y="140" width="360" height="700" rx="36" fill="#0a0a12" stroke="#38a0ff" stroke-opacity="0.5" stroke-width="2"/>
+  <rect x="1330" y="160" width="140" height="18" rx="9" fill="#14141f"/>
+  <g class="ui" font-size="17" fill="#c5d0e4">
+    <rect x="1250" y="220" width="300" height="60" rx="18" fill="#14141f"/><text x="1276" y="257">老师，报告我今晚发您</text>
+    <rect x="1290" y="300" width="260" height="60" rx="18" fill="#38a0ff" fill-opacity="0.2"/><text x="1314" y="337" fill="#f5f8ff">好，附带评测表格。</text>
+  </g>
+  <!-- keyboard area with waveform -->
+  <rect x="1236" y="560" width="328" height="260" rx="20" fill="#14141f"/>
+  <g stroke="url(#wave)" stroke-width="6" stroke-linecap="round">
+    <line x1="1290" y1="690" x2="1290" y2="690"/><line x1="1312" y1="672" x2="1312" y2="708"/><line x1="1334" y1="650" x2="1334" y2="730"/>
+    <line x1="1356" y1="662" x2="1356" y2="718"/><line x1="1378" y1="640" x2="1378" y2="740"/><line x1="1400" y1="655" x2="1400" y2="725"/>
+    <line x1="1422" y1="668" x2="1422" y2="712"/><line x1="1444" y1="646" x2="1444" y2="734"/><line x1="1466" y1="676" x2="1466" y2="704"/>
+    <line x1="1488" y1="660" x2="1488" y2="720"/><line x1="1510" y1="684" x2="1510" y2="696"/>
+  </g>
+  <text x="1400" y="790" text-anchor="middle" class="mono" font-size="11" fill="#8fd0ff" letter-spacing="3">HOLD TO TALK · SHERPA-ONNX</text>
+
+  <text x="80" y="860" class="mono" font-size="12" fill="#6f7e97" letter-spacing="2">TAURI 2 + RUST + REACT · KOTLIN IME · WARM-MIC · ASR FALLBACK · AUTO-UPDATE</text>
+</svg>

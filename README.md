@@ -57,13 +57,18 @@ blog/
 └── site/                # 博客站点（纯静态，无构建步骤）
     ├── index.html       # 主页：Hero / About / Skills / Journey / Work / Archive / Writing / Life / Contact
     ├── css/style.css    # 全站样式（设计 token + 组件 + 动效层）
-    ├── js/main.js       # 交互层：GSAP 滚动编排 / 视差 / WebAudio 唱片机
+    ├── js/main.js       # 交互层：GSAP 3D 透视编排 / 满装瓶环 / coverflow / 视差 / WebAudio 唱片机
+    ├── js/build-core.js # Hero 3D 粒子齿轮：原生 WebGL 着色器，零依赖（不引入 three.js）
     ├── vendor/gsap/     # 本地 GSAP + ScrollTrigger（禁止 CDN 依赖）
+    ├── resume/          # index.html 在线简历（可打印）+ 由它导出的 陈文杰-简历.pdf
     ├── assets/anime/    # 首屏原创 anime 角色场景图
     ├── assets/projects/ # 作品部署舱预览图
     ├── assets/life/     # "个人生活"板块照片（竞赛 / 旅行 / 日常）
     └── posts/           # 博客文章页
-        └── multi-agent-langchain.html
+        ├── customs-extraction-eval.html   # 报关单抽取评测：17 票逐格对拍，54% → 67%
+        ├── gopdf-cjk-certificate.html     # gopdf 渲染中文证书的三个坑
+        ├── edi-real-send-gates.html       # Agent 碰到不可逆按钮：EDI 误发送复盘与三道硬闸
+        └── multi-agent-langchain.html     # LangChain + Flow 多智能体论文流水线
 ```
 
 ## 本地预览
@@ -82,24 +87,34 @@ python3 -m http.server 8000 --directory site
 - **终端结构代替普通卡片**：锐角切口（16px）、1px 细线 HUD、任务节点、部署舱、记忆轨；无默认圆角卡片网格
 - **颜色像信号，不像灯带**：青色 = 交互与路径，洋红 = 当前状态与边缘，电黄 `#ffd426` 仅用于在线/实时标记
 - **布局节奏**：桌面内容宽 1320px + 左侧 80px 固定章节轨；Section 垂直节奏 132/118px（移动端 84/72px）
-- **零外部依赖**：系统字体栈分三层（压缩展示 / 几何无衬线 / 等宽状态字），GSAP 本地加载，不依赖任何 CDN
+- **零外部依赖**：系统字体栈分三层（压缩展示 / 几何无衬线 / 等宽状态字），GSAP 本地加载，不依赖任何 CDN；Hero 3D 用原生 WebGL 手写着色器，没有引入 three.js
 
-## 动效层
+## 动效层（3D 版 · 2026-09）
 
-- **Hero**：角色景深入场、指针视差、扫描线
+- **Hero · BUILD CORE**：原生 WebGL 挤出线框齿轮——外圈 16 齿 / 内圈 10 齿反向咬合（角速度比 16:10），
+  由等弧长采样的描边点 + 齿角侧棱 + 稀疏盘面尘埃构成，兔红 × 坦克蓝各半、金色接缝，加色混合成霓虹线；
+  载入时从散落状态"BUILD UP"聚合成型，指针倾斜整组齿轮，在首屏空白处按下触发一次"BEST MATCH"脉冲（外扩 + 加速），
+  向下滚动时齿轮加速并解体成粒子雨；标题与终端卡从画面深处带透视推入，角色图随指针做 3D 倾斜视差；左下角滚动提示
 - **导航**：真实滚动进度条与章节状态高亮
-- **Skills / Journey**：行级显现、路径推进、当前任务脉冲（GSAP ScrollTrigger 编排）
-- **Work**：指针景深、预览放大、洋红边缘追踪
-- **Life / Contact**：胶片聚焦、计数滚动、联系能量线与磁性邮箱
+- **章节显现**：盖章标题沿底边翻起（rotateX −78° → 0）并收拢字距；正文块从景深处（z −140）带俯角推到位
+- **Skills · 满装瓶环**：12 枚技术瓶绕 Y 轴 3D 环绕（红 = 智能体侧，蓝 = 工程侧），匀速自转、拖动旋转、松手惯性回落
+- **Journey · 3D 甲板**：每行随滚动从下方深处仰起、经过视口中段摊平、离开顶部时俯下沉入（ScrollTrigger scrub）
+- **Work · 全息卡**：±7°/±9° 透视倾斜、跟随指针的辉光层、封面反向视差；同一套倾斜 + 辉光语言也用于 About 名片、奖项条目与文章行（`data-tilt`）
+- **Life · coverflow**：保留原生横向滚动 / 拖拽 / 吸附，按与中线的距离给每张照片 3D 姿态（两侧各转 30° 并沉入景深）
+- **Contact**：大字随滚动从底部深处仰起摊平、联系能量线与磁性邮箱
+- **页面过场**：首页 ⇄ 文章页同源跳转走 cross-document view transition 淡出淡入（不支持的浏览器直接跳转）
 - **黑胶唱片机**（导航栏）：四首公版古典钢琴曲由 WebAudio 音序器实时合成（零音频文件）——
   致爱丽丝 / 月光奏鸣曲 / 命运交响曲 / D 大调卡农；播放时唱片旋转、唱臂落盘、均衡器跳动
-- **降级**：`prefers-reduced-motion` 下所有连续动画、视差、自动轮播停止，内容立即全显
+- **降级**：`prefers-reduced-motion` 下 WebGL 画布直接移除、满装瓶环静止、coverflow 退回平铺、所有连续动画与自动轮播停止，内容立即全显；
+  无 WebGL 的浏览器同样自动移除画布，其余 3D 层不受影响
 
 ## 作品集收录
 
 | 作品 | 地址 |
 |------|------|
 | 智慧港口可视化大屏（四屏汇总 + Agent 分析大盘） | http://ship-agent.gkgeek-set.cn |
+| J.A.R.V.I.S. 私人 AI 管家（个人开源，LangGraph + FastAPI + Electron） | https://jws.gkgeek-set.cn · https://github.com/123akw/jarvis |
+| Cora 语音输入法（团队项目，主力开发；Tauri 2 + Kotlin IME） | https://coraai.com.cn |
 | 校园智能体平台（体验号 admin@example.com / admin123） | http://8.136.7.249:3030/ |
 | Agent 工作流搭建平台（自建） | http://8.136.7.249:7860/flows |
 | F5-TTS 智能克隆语音后端 | http://47.98.183.90:30008 （文档 /docs） |
@@ -112,11 +127,18 @@ python3 -m http.server 8000 --directory site
 ## 添加新文章
 
 1. 复制 `site/posts/multi-agent-langchain.html` 为新文件
-2. 修改标题、日期与正文（正文区支持 `h2` 盖章小标 / `pre code` 代码块 / `blockquote` 衬线引言）
+2. 修改标题、日期与正文（正文区支持 `h2` 盖章小标 / `pre code` 代码块 / `blockquote` 衬线引言 / `ul ol` 列表 / `table` 表格 / `figure.flow` 流水线图）
 3. 在 `site/index.html` 的 `#writing` 区块新增一条 `.post-row` 并链接过去
+
+## 更新简历
+
+1. 改 `site/resume/index.html`（在线简历页，A4 打印样式内置；电话与出生日期用 `.print-only` 只出现在 PDF 里）
+2. 用 Playwright 导出：`page.emulate_media(media='print')` 后 `page.pdf(format='A4', print_background=True)` 覆盖 `site/resume/陈文杰-简历.pdf`
+3. 原始简历源文件保留在仓库根 `resume/`，不参与站点发布
 
 ## 备注
 
-- 站点仅公开邮箱作为联系方式；简历中的电话、出生日期等敏感信息未上站
+- 站点页面仅公开邮箱作为联系方式；电话、出生日期只出现在可下载的简历 PDF 里
+- 站点与文章不出现客户名称、真实提单号、凭据与内网地址；涉及第三方平台逆向的个人实验不收录
 - 首屏角色为原创生成图像，不使用任何现成动漫 IP；真实姓名、项目与履历均由 HTML 呈现
 - 示例文章为占位内容，基于真实项目经历撰写，可自行替换

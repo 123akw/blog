@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent 碰到不可逆按钮：一次 EDI 误发送的复盘与三道硬闸 — 陈文杰</title>
+  <meta name="description" content="开发只读留底功能时，一个测试单被真实递交给了船司。复盘根因，把人为约束改成代码硬闸：非测试前缀、逐票环境变量放行、人在回路确认。">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0a0a10">
+  <link rel="stylesheet" href="../css/style.css?v=20260907c">
+</head>
+<body class="post-page">
+
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+
+  <nav class="nav" aria-label="主导航">
+    <div class="nav-inner">
+      <a class="nav-brand" href="../index.html" aria-label="返回首页"><span class="prompt-mark">&gt;_</span> BUILD<span class="dot">.SYS</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">ABOUT</a></li>
+        <li><a href="../index.html#skills">SKILLS</a></li>
+        <li><a href="../index.html#journey">JOURNEY</a></li>
+        <li><a href="../index.html#portfolio">WORK</a></li>
+        <li><a href="../index.html#writing">WRITING</a></li>
+      </ul>
+      <a class="btn-filled" href="mailto:1539598168@qq.com">CONTACT ↗</a>
+    </div>
+  </nav>
+
+  <article class="article">
+    <a class="back-link" href="../index.html#writing">← 返回文章列表</a>
+    <p class="article-kicker" style="margin-top:48px">Agent Safety</p>
+    <h1>Agent 碰到不可逆按钮：一次 EDI 误发送的复盘与三道硬闸</h1>
+    <p class="article-meta">2026-07-20 · 约 9 分钟 · Agent 安全 / RPA / 货代单证</p>
+
+    <div class="article-body">
+      <p>
+        做货代单证数字员工的第二周，我在开发一个纯"只读"的功能：把业务系统里生成的 EDI 报文抓下来留底，
+        方便事后对账。功能本身不该发出任何东西。结果那天中午，船司的报文系统给我们回了三封
+        <code>S/I ACKNOWLEDGEMENT</code>——一个带测试前缀的提单号，被真实递交进了船司系统。
+      </p>
+
+      <blockquote>不可逆操作的安全，不能靠"记得别点"。它得写进代码，而且缺一个条件就直接崩掉。</blockquote>
+
+      <h2>01 · 发生了什么</h2>
+      <p>
+        业务系统的「数据交换 → EDI 导出」弹窗里有一个按钮，文字是<strong>「生成」</strong>。
+        在主船司模板下，这个模板带着 <code>sendonly=true</code>，按钮的实际行为是<strong>发送</strong>：
+        点下去不弹确认，直接跳到"xxx.xml 发送成功"，报文已经进了船司。
+        为了做留底功能，我反复进入过这个弹窗探查模板；后来一次授权测试里，
+        一段一次性脚本点了 <code>#generate</code>，用的却是 <code>AI</code> 前缀的测试单。
+      </p>
+      <p>
+        更难受的是时间线里还有一封更早半小时的回执，触发源没能百分之百追溯。
+        无论它来自哪次交互，结论是一样的：<strong>只要进了"发送可点"的弹窗，就有被触发的风险。</strong>
+      </p>
+
+      <h2>02 · 复盘出的三层原因</h2>
+      <p>
+        第一层是<strong>命名陷阱</strong>：「生成」名不副实，看起来像只出报文，实际是递交。
+        第二层是<strong>没有确认环节</strong>：可逆性为零、可能产生改单费，却连一个"确定要发送吗"都没有。
+        第三层最关键：<strong>没有代码级护栏</strong>。所有安全都靠"人记得别点"，而人在反复探查同一个弹窗时，
+        注意力是会耗尽的。
+      </p>
+
+      <h2>03 · 先立规矩，然后发现规矩会被现实推翻</h2>
+      <p>
+        复盘当天定了五条发送前提：逐票书面放行、永不发测试单、人工在场、接受计费、
+        以及"发送只能走一次性脚本，绝不写进任何 skill"。听起来很安全。
+        第二天需求就变了：留底之后确实需要一个稳定的发送能力，一次性脚本每次手写既慢又更容易出错。
+        于是"绝不写进 skill"这条被推翻——发送代码进了 skill。
+      </p>
+      <p>
+        这时候安全不能再靠约定，只能靠代码。我把前四条前提的精神改写成了<strong>多重硬闸</strong>：
+        每一道闸独立判断，任一不满足就 <code>raise</code> 终止，连报文都不会生成。
+      </p>
+
+      <h2>04 · 三道硬闸</h2>
+      <figure class="flow" aria-label="EDI 真实发送的三道硬闸">
+        <div class="flow-track">
+          <div class="flow-node">
+            <span class="flow-idx">G1</span>
+            <span class="flow-name">非测试前缀</span>
+            <span class="flow-out">AI 开头直接拒绝</span>
+          </div>
+          <span class="flow-link" aria-hidden="true"></span>
+          <div class="flow-node">
+            <span class="flow-idx">G2</span>
+            <span class="flow-name">逐票放行</span>
+            <span class="flow-out">环境变量精确等于提单号</span>
+          </div>
+          <span class="flow-link" aria-hidden="true"></span>
+          <div class="flow-node is-final">
+            <span class="flow-idx">G4</span>
+            <span class="flow-name">人在回路</span>
+            <span class="flow-out">打印全文后人工敲入提单号</span>
+          </div>
+        </div>
+        <figcaption>三道闸缺一即终止；发送后自动写出确认回执，而不是发送前让人手动建放行文件</figcaption>
+      </figure>
+      <pre><code>def real_send(bl_no: str, xml: str) -> None:
+    # G1：测试单永远发不出去
+    if bl_no.startswith("AI"):
+        raise RuntimeError("refuse: test prefix")
+    # G2：逐票放行，泛化授权不算数
+    if os.environ.get("EDI_REAL_SEND") != bl_no:
+        raise RuntimeError("refuse: EDI_REAL_SEND must equal this BL")
+    # G4：把完整报文打给人看，人敲入提单号才继续
+    print(xml)
+    if input("type the BL number to confirm: ").strip() != bl_no:
+        raise RuntimeError("refuse: not confirmed")
+    click_generate()          # 只有走到这一行才会触发发送
+    write_receipt(bl_no)      # 发送后自动落盘的确认回执</code></pre>
+      <p>
+        细心的话会发现编号跳过了 G3。它原本是"人手动预放一个放行文件"，上线一天就废掉了：
+        实际流程里没人会中途去建一个文件，这种闸只会被绕开。
+        取而代之的是 G4 的交互确认，而放行文件改成<strong>发送后自动写出的回执</strong>——留痕而不是设卡。
+      </p>
+
+      <h2>05 · 残留风险要写在明面上</h2>
+      <p>
+        G4 是唯一的人闸。它有一个明确的盲区：在无人值守的 Agent 环境里，
+        "请输入提单号确认"这句话会被 Agent 自己回答。所以这套发送能力被限定为<strong>只能在用户始终在回路的交互场景使用</strong>，
+        严禁接进任何自动流程；skill 的默认行为仍然是只读留底，<code>sent</code> 与 <code>clicked_generate</code> 恒为 false。
+        这一条被写进了项目记忆，而不是只存在于某个人的脑子里。
+      </p>
+
+      <h2>06 · 我学到的</h2>
+      <p>
+        一是<strong>"不写发送代码"不如"发送代码有闸"</strong>：能力总会被需要，藏起来只会让它以更糙的形式出现。
+        二是<strong>测试数据必须和真实系统物理隔离</strong>：前缀校验只有一行，却是所有闸里最便宜、最有效的一道。
+        三是<strong>复盘要写残留风险</strong>：说清楚哪些场景还是不安全，比宣称"已经彻底解决"更有用。
+        那三封回执后来被人工撤销了。而这三道闸，到现在还在每一次真实发送前拦着。
+      </p>
+    </div>
+
+    <aside class="article-author">
+      <div class="aa-avatar" aria-hidden="true">文</div>
+      <div class="aa-body">
+        <div class="aa-name">陈文杰 · Francis Jie</div>
+        <p class="aa-desc">AI Agent 开发者 · 全栈实践者。把 Agent、RPA 和评测放进真实的货代单证业务里。</p>
+        <div class="aa-links">
+          <a href="../resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历</a>
+          <a href="mailto:1539598168@qq.com">@ 邮件联系</a>
+          <a href="../index.html#writing">← 更多文章</a>
+        </div>
+      </div>
+    </aside>
+  </article>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="plus">&gt;_</span>
+        <span>BUILD.SYS · 陈文杰 / Agent Developer</span>
+      </div>
+      <div class="footer-coord">
+        <span>23.1291° N, 113.2644° E</span>
+        <span>GUANGZHOU</span>
+        <span class="heart">♥</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=20260907c"></script>
+  <script>
+    (function () {
+      var bar = document.querySelector('.read-progress > span');
+      if (!bar) return;
+      function upd() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0).toFixed(1) + '%';
+      }
+      addEventListener('scroll', upd, { passive: true });
+      addEventListener('resize', upd);
+      upd();
+    })();
+  </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>陈文杰 Francis Jie — Agent 开发者 · 个人博客</title>
-  <meta name="description" content="陈文杰 Francis Jie — AI Agent 开发者 · 全栈实践者。用 LangChain 编排智能体，用 Vue 构建界面，用 Python 连接一切。作品、技术栈与实践笔记。">
+  <meta name="description" content="陈文杰 Francis Jie — AI Agent 开发者 · 全栈实践者。货代单证 AI 数字员工、企业微信询价机器人、Cora 语音输入法、J.A.R.V.I.S. 私人管家；作品、技术栈与实践笔记。">
   <link rel="canonical" href="https://cwjblog.gkgeek-set.cn/">
   <!-- 分享预览卡 Open Graph / Twitter -->
   <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a10">
-  <link rel="stylesheet" href="css/style.css?v=20260728">
+  <link rel="stylesheet" href="css/style.css?v=20260907c">
 </head>
 <body>
 
@@ -95,6 +95,8 @@
       <span class="hero-bracket bracket-b"></span>
       <img class="hero-emblem" src="assets/build/build-logo.png" alt="" width="381" height="262" loading="lazy" decoding="async">
     </div>
+    <!-- BUILD CORE · WebGL 粒子齿轮（js/build-core.js，reduced-motion / 无 WebGL 时自动移除） -->
+    <canvas class="hero-core" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <div class="hero-copy">
         <h1 class="hero-name">陈文杰</h1>
@@ -120,21 +122,23 @@
           <div class="pass-heading"><span class="nowrap">BEST MATCH /</span><span class="nowrap">BUILD UP</span></div>
           <div class="pass-meta">
             USER&nbsp;&nbsp;FRANCIS JIE / 陈文杰<br>
-            CORE&nbsp;&nbsp;LANGCHAIN / LANGGRAPH / RAG<br>
-            STACK&nbsp;&nbsp;VUE3 / FASTAPI / MYSQL<br>
+            CORE&nbsp;&nbsp;LANGCHAIN / LANGGRAPH / PLAYWRIGHT<br>
+            STACK&nbsp;&nbsp;VUE3 / TAURI / FASTAPI / GO<br>
             STATUS&nbsp;&nbsp;<b>ONLINE</b>
           </div>
         </div>
         <div class="pass-barcode" aria-hidden="true"></div>
       </aside>
+
+      <a class="hero-scroll" href="#about" aria-label="向下滚动到关于"><span>SCROLL</span><i aria-hidden="true"></i></a>
     </div>
   </header>
 
   <!-- 技术栈跑马灯 -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>LANGCHAIN</span><span>LANGGRAPH</span><span>MULTI-AGENT</span><span>RAG</span><span>VUE3</span><span>THREE.JS</span><span>FASTAPI</span><span>MYSQL</span><span>NGINX</span><span>OPENCV</span><span>PROMPT&nbsp;ENGINEERING</span><span>F5-TTS</span>
-      <span>LANGCHAIN</span><span>LANGGRAPH</span><span>MULTI-AGENT</span><span>RAG</span><span>VUE3</span><span>THREE.JS</span><span>FASTAPI</span><span>MYSQL</span><span>NGINX</span><span>OPENCV</span><span>PROMPT&nbsp;ENGINEERING</span><span>F5-TTS</span>
+      <span>LANGCHAIN</span><span>LANGGRAPH</span><span>MULTI-AGENT</span><span>RAG</span><span>PLAYWRIGHT</span><span>VUE3</span><span>REACT</span><span>TAURI</span><span>FASTAPI</span><span>GO</span><span>POSTGRESQL</span><span>DOCKER</span><span>NGINX</span><span>OPENCV</span><span>THREE.JS</span><span>PROMPT&nbsp;ENGINEERING</span>
+      <span>LANGCHAIN</span><span>LANGGRAPH</span><span>MULTI-AGENT</span><span>RAG</span><span>PLAYWRIGHT</span><span>VUE3</span><span>REACT</span><span>TAURI</span><span>FASTAPI</span><span>GO</span><span>POSTGRESQL</span><span>DOCKER</span><span>NGINX</span><span>OPENCV</span><span>THREE.JS</span><span>PROMPT&nbsp;ENGINEERING</span>
     </div>
   </div>
 
@@ -147,18 +151,18 @@
       <div class="about-grid">
         <div class="reveal">
           <p class="about-lede">
-            广东理工学院计算机科学与技术在读，现任高科极客会长。
+            广东理工学院计算机科学与技术在读，现任高科极客会长，2026 年起在广州惟一智能做 AI 应用开发。
             我相信最好的学习方式是<em>把想法直接部署到生产环境</em>。
           </p>
           <p class="about-body">
-            从 python-qt 机器视觉标注平台，到日均活跃 126 人的校园小程序，再到基于
-            LangChain 的多智能体编排系统 —— 三段实习和两个校园项目让我完整走过了
-            "需求 → 设计 → 开发 → 部署 → 运维" 的全流程。带领团队斩获国家级奖项四项、
+            从机器视觉标注平台、日活 126 人的校园小程序，到客户生产在用的货代单证 AI 数字员工、
+            企业微信询价机器人和 Cora 语音输入法 —— 三段实习、两个校园项目和一年真实业务让我完整走过了
+            "需求 → 设计 → 开发 → 评测 → 部署 → 运维" 的全流程。带领团队斩获国家级奖项四项、
             省级八项，但我更享受的是替队友修 bug 的那些深夜。
           </p>
         </div>
         <div class="reveal" data-delay="1">
-          <div class="profile-chip">
+          <div class="profile-chip" data-tilt>
             <div class="avatar" aria-hidden="true">文</div>
             <!-- 换成真实照片：<div class="avatar"><img src="img/me.jpg" alt="陈文杰"></div> -->
             <div class="profile-meta">
@@ -169,8 +173,8 @@
         <dl class="about-facts">
           <div class="fact"><dt>Base</dt><dd>广东 · 广州</dd></div>
           <div class="fact"><dt>教育</dt><dd>广东理工学院 2023–2027</dd></div>
-          <div class="fact"><dt>方向</dt><dd>AI Agent / 全栈</dd></div>
-          <div class="fact"><dt>现职</dt><dd>AI 应用开发工程师（实习）</dd></div>
+          <div class="fact"><dt>方向</dt><dd>AI Agent / RPA / 全栈</dd></div>
+          <div class="fact"><dt>现职</dt><dd>AI 应用开发工程师 · 广州惟一智能</dd></div>
           <div class="fact"><dt>社团</dt><dd>高科极客 · 会长</dd></div>
         </dl>
         </div>
@@ -184,36 +188,59 @@
 
       <p class="skills-intro reveal">
         我的技术栈围绕一条主线组织：<strong>让智能体真正落地到生产环境</strong>。
-        上层用 <strong>LangChain / LangGraph</strong> 编排多智能体与 RAG，中间用
-        <strong>Vue3 / FastAPI</strong> 把能力封装成可交互的产品，底层用
-        <strong>MySQL / Linux / Nginx</strong> 支撑部署与运维——从一张 Figma 设计稿，
-        到公网上跑着的服务，整条链路我都能独立打通。下面按五个方向展开：
+        上层用 <strong>LangChain / LangGraph / Hermes</strong> 编排多智能体与 RAG，并给 LLM 输出建评测；
+        中间用 <strong>Playwright</strong> 把 Agent 接进真实业务系统，用 <strong>Vue3 / React / Tauri</strong>
+        把能力封装成产品；底层用 <strong>FastAPI / Go / Docker / Nginx</strong> 支撑部署与运维——从一张
+        Figma 设计稿，到客户每天在用的服务，整条链路我都能独立打通。下面按五个方向展开：
       </p>
+
+      <!-- 满装瓶 3D 环：红 = 智能体侧，蓝 = 工程侧；拖动旋转，js/main.js 驱动 -->
+      <div class="loadout reveal" aria-label="核心技术栈：12 枚满装瓶 3D 环绕展示">
+        <div class="loadout-stage">
+          <span class="loadout-floor" aria-hidden="true"></span>
+          <div class="loadout-core" aria-hidden="true">Best Match<small>RABBIT × TANK</small></div>
+          <div class="loadout-ring" id="loadoutRing">
+            <span class="bottle rabbit" style="--i:0">LangChain</span>
+            <span class="bottle tank" style="--i:1">Vue3</span>
+            <span class="bottle rabbit" style="--i:2">LangGraph</span>
+            <span class="bottle tank" style="--i:3">React</span>
+            <span class="bottle rabbit" style="--i:4">RAG</span>
+            <span class="bottle tank" style="--i:5">Tauri</span>
+            <span class="bottle rabbit" style="--i:6">Hermes</span>
+            <span class="bottle tank" style="--i:7">FastAPI</span>
+            <span class="bottle rabbit" style="--i:8">Playwright</span>
+            <span class="bottle tank" style="--i:9">Go</span>
+            <span class="bottle rabbit" style="--i:10">OpenCV</span>
+            <span class="bottle tank" style="--i:11">Docker</span>
+          </div>
+        </div>
+        <p class="loadout-hint">拖动旋转 · DRAG TO SPIN</p>
+      </div>
 
       <div class="feature-row reveal">
         <div class="feature-key"><span class="num">01</span>Agent 开发</div>
-        <p class="feature-desc"><strong>LangChain / LangGraph / Coze / Dify</strong> — 多智能体编排、RAG 知识库（Chroma）、
-        Prompt 工程与工作流搭建。做过港口智能客服、企业微信助手、论文写作多 Agent 流水线。</p>
+        <p class="feature-desc"><strong>LangChain / LangGraph / Hermes / Claude Code Skills</strong> — 多智能体编排、RAG、工具调用与 Prompt 工程；
+        给 LLM 输出建评测：golden 逐格对拍、复核净收益实验、审计留痕。做过货代单证数字员工、企微询价机器人、论文写作流水线、J.A.R.V.I.S. 私人管家。</p>
       </div>
       <div class="feature-row reveal">
-        <div class="feature-key"><span class="num">02</span>前端工程</div>
-        <p class="feature-desc"><strong>Vue3 / React / uniapp / TypeScript</strong> — 从 Figma 设计稿到上线的一体化流程，
-        Element Plus、Vant、Pinia、axios，以及用 Three.js 做过 3D 龙门吊模型展示。</p>
+        <div class="feature-key"><span class="num">02</span>RPA 与文档处理</div>
+        <p class="feature-desc"><strong>Playwright / PyMuPDF / openpyxl / OpenCV / macOS Accessibility</strong> — 多船司与口岸门户自动化，
+        PDF / Excel / Word 解析，LibreOffice 容器中文渲染，滑块验证码缺口识别与拟人轨迹，企业微信读屏与按键投递。</p>
       </div>
       <div class="feature-row reveal">
-        <div class="feature-key"><span class="num">03</span>后端与数据</div>
-        <p class="feature-desc"><strong>Python (Flask / FastAPI) / Node.js (Express)</strong> — 三范式 MySQL 表设计，
-        索引、事务与锁机制，爬虫（requests / XPath / BeautifulSoup）与定时任务托管。</p>
+        <div class="feature-key"><span class="num">03</span>前端工程</div>
+        <p class="feature-desc"><strong>Vue3 / React 19 / TypeScript / Tauri 2 / Electron / Three.js</strong> — 从 Figma 设计稿到上线的一体化流程，
+        Element Plus、Vant、Pinia；做过 Cora 桌面端、单证网页工作台、3D 龙门吊展示、Mineradio macOS 适配。</p>
       </div>
       <div class="feature-row reveal">
-        <div class="feature-key"><span class="num">04</span>机器学习</div>
-        <p class="feature-desc"><strong>Scikit-learn / OpenCV</strong> — 机器视觉标注平台、本地大模型训练流程，
-        能独立搭建数据采集到模型应用的一体化程序。</p>
+        <div class="feature-key"><span class="num">04</span>后端与数据</div>
+        <p class="feature-desc"><strong>Python (FastAPI / Flask) / Go (GORM + PostgreSQL) / Bun / Node.js</strong> — 三范式 MySQL 建模，
+        索引、事务与锁；事务行锁 + 条件唯一索引兜并发，SSE 流式，爬虫（requests / XPath）与定时任务托管。</p>
       </div>
       <div class="feature-row reveal">
         <div class="feature-key"><span class="num">05</span>部署运维</div>
-        <p class="feature-desc"><strong>Linux / Nginx / 宝塔</strong> — 完整的网站部署链路：反向代理、公网 IP
-        对接硬件、云服务器日常运维。工具链：Git、Apifox、Cursor、Claude Code、Figma。</p>
+        <p class="feature-desc"><strong>Docker 多阶段构建 / Nginx / launchd / 宝塔 / 内网穿透</strong> — 多实例隔离部署、飞书多维表审计对接、
+        公网 IP 对接硬件、云服务器日常运维。工具链：Git、Apifox、Cursor、Claude Code、Codex、Figma。</p>
       </div>
     </section>
 
@@ -229,9 +256,11 @@
           <div>
             <div class="xp-title">AI 应用开发工程师</div>
             <div class="xp-org">广州惟一智能有限公司</div>
-            <p class="xp-desc">用 LangChain 搭建智能体平台框架，以 Flow 编排论文书写、英语阅读、智能成图的多
-            Agent 工作流；负责语音助手的 Prompt 工程与 RAG 润色链路；基于 Hermes 框架构建企业微信智能助手，
-            集任务分发、日报管理、日程安排、聊天总结于一体的多 Skill 定时流程。</p>
+            <p class="xp-desc">货代单证 AI 数字员工（团队贡献度第二）：Playwright 驱动多船司门户的截单 / 提单 / 报关录单流水线，
+            主导报关线、网页工作台与云端服务，建 golden 逐格对拍评测把报关字段一致率从 54% 提到 67%，设计 EDI 真实发送三道硬闸与飞书审计留痕；
+            独立负责企业微信询价机器人（macOS Accessibility 读屏，插件化架构，双公司实例隔离部署）；
+            Cora 语音输入法主力开发（Tauri 2 + Kotlin IME，本地 ASR + 云端润色）；微善星河公益平台证书 / 签到 / 统计模块（Go + React）；
+            以及 LangChain 论文写作多 Agent 流水线与 Hermes 企微助手。</p>
           </div>
         </div>
         <div class="xp-row reveal">
@@ -318,6 +347,41 @@
             <div class="pf-links">
               <a href="http://ship-agent.gkgeek-set.cn" target="_blank" rel="noopener">进入系统 →</a>
               <a href="http://portmanagement.gkgeek.cn/" target="_blank" rel="noopener">船舶分析平台</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 J.A.R.V.I.S. 私人 AI 管家（个人开源，已私有部署） -->
+        <div class="pf-card reveal" data-delay="1">
+          <div class="pf-cover">
+            <img src="assets/projects/jarvis.svg" alt="J.A.R.V.I.S. 私人 AI 管家的对话、日程与语音悬浮球界面示意" loading="lazy" decoding="async" width="1672" height="941">
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">LangGraph · FastAPI SSE · Electron</div>
+            <h3 class="pf-title">J.A.R.V.I.S. 私人 AI 管家</h3>
+            <p class="pf-desc">记得住、叫得到、能行动：持久记忆与夜间蒸馏、Heartbeat 主动唤醒、语音唤醒「贾维斯」与通话、
+            会议纪要双路转写 + 说话人分离、多租户隔离与每用户加密 Key、SKILL.md 技能热加载、微信桥。</p>
+            <p class="pf-cred">个人开源 · 非商用 · 演示入口不承诺持续在线</p>
+            <div class="pf-links">
+              <a href="https://jws.gkgeek-set.cn" target="_blank" rel="noopener">在线演示 →</a>
+              <a href="https://github.com/123akw/jarvis" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 Cora 语音输入法（团队项目，主力开发） -->
+        <div class="pf-card reveal">
+          <div class="pf-cover">
+            <img src="assets/projects/cora-ime.svg" alt="Cora 语音输入法的桌面端识别、LLM 润色与手机端按住说话界面示意" loading="lazy" decoding="async" width="1672" height="941">
+          </div>
+          <div class="pf-body">
+            <div class="pf-tag">Tauri 2 · Kotlin IME · sherpa-onnx</div>
+            <h3 class="pf-title">Cora 语音输入法</h3>
+            <p class="pf-desc">本地 ASR + 云端 LLM 润色的语音输入法，Android 已发布、Windows 内测、macOS 开发中。
+            我负责润色 Prompt 与 RAG 词典链路、桌面端 warm-mic 预热流与 ASR 降级、自动更新与 macOS 焦点探测。</p>
+            <p class="pf-cred">团队项目 · 主力开发者</p>
+            <div class="pf-links">
+              <a href="https://coraai.com.cn" target="_blank" rel="noopener">产品官网 →</a>
             </div>
           </div>
         </div>
@@ -601,7 +665,8 @@
             <div class="pf-tag">Python · macOS Accessibility</div>
             <h3 class="pf-title">企业微信 AI 自动回复机器人</h3>
             <p class="pf-desc">基于 macOS 原生 Accessibility API 读取企微 UI 树感知新消息，DeepSeek 驱动
-            私聊 / 群聊自动回复，内置 BM25 知识库检索与工具调用 —— 零注入、纯本地、后台运行不抢焦点。</p>
+            私聊 / 群聊自动回复，内置 BM25 知识库检索与工具调用 —— 零注入、纯本地、后台运行不抢焦点。
+            2026 年演进为货代询价助手：插件化三轴架构、词表门控 + LLM 判闸、询价生命周期与 SLA、人工接管，两家公司独立实例隔离部署。</p>
             <div class="pf-links">
               <a href="https://github.com/123akw/weixin" target="_blank" rel="noopener">GitHub →</a>
             </div>
@@ -617,43 +682,87 @@
       <p class="stamp-caption reveal">项目档案 · 实习与竞赛交付</p>
 
       <div class="feature-row reveal">
-        <div class="feature-key"><span class="num">01</span>智能环保回收箱</div>
+        <div class="feature-key"><span class="num">01</span>货代单证 AI 数字员工</div>
+        <div class="feature-desc"><strong>Python / Playwright / FastAPI / LLM</strong> — 客户生产在用的截单、提单与出口报关录单流水线，多船司门户适配层；
+        主导报关线与网页工作台，golden 逐格对拍评测 54% → 67%，本地 JSONL → 飞书的审计留痕，EDI 真实发送三道硬闸。
+          <div class="row-links"><span class="row-badge">2026 · 团队项目 · 客户生产在用</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">02</span>微善星河公益管理平台</div>
+        <div class="feature-desc"><strong>Go / GORM / PostgreSQL / React 19</strong> — 校园公益与志愿服务管理：证书全状态机、事务行锁编号引擎、
+        gopdf 中文证书渲染、OSS / 本地双路存储与 HMAC 下载令牌、现场扫码签到、统计看板与 Excel 导出。
+          <div class="row-links"><span class="row-badge">2026 · 团队项目 · 证书模块独立负责</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">03</span>口岸平台 RPA 登录</div>
+        <div class="feature-desc"><strong>Python / Playwright / OpenCV</strong> — 滑块验证码缺口识别（轮廓匹配 + 暗区匹配双算法取共识）与拟人拖动轨迹，
+        偏移量实测校准，可靠性测试通过率 12/12；已并入生产流水线。
+          <div class="row-links"><span class="row-badge">2026 · 独立交付</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">04</span>LLM 输出评测实验台</div>
+        <div class="feature-desc"><strong>Python / codex CLI</strong> — "AI 复核 AI"四阶段实验（基线 → 复核 → 应用 → 打分）：整体复核修 1 破 0，
+        折行专项复核修 1 破 4，重复 3 次一致率 53%；结论写进了文章。
+          <div class="row-links"><span class="row-badge">2026 · 实验</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">05</span>企业知识库问答工作台</div>
+        <div class="feature-desc"><strong>Next.js / LanceDB / SSE</strong> — 本地向量库 RAG 问答：流式回答、引用来源与相似度、Agent Trace，
+        无 API Key 时降级为本地哈希向量，覆盖加载 / 空 / 错误全状态。
+          <div class="row-links"><span class="row-badge">2026 · 个人项目</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">06</span>AI 文旅推荐 MVP</div>
+        <div class="feature-desc"><strong>React / Vite</strong> — 偏好问答 → 三条推荐路线 → AI 微调（更小众 / 一日内 / 加美食）；
+        配调研报告、设计系统与 Figma 交付三份文档，从调研到落地完整走一遍。
+          <div class="row-links"><span class="row-badge">2026 · 个人项目</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">07</span>Codex Atelier</div>
+        <div class="feature-desc"><strong>Node.js / macOS launchd</strong> — Codex 桌面版外观 DIY 工具：壁纸、玻璃材质、模糊、强调色、圆角实时生效，
+        4 套内置主题 + 用户预设 JSON 导入导出，launchd 常驻自愈。
+          <div class="row-links"><span class="row-badge">2026 · 个人工具</span></div>
+        </div>
+      </div>
+      <div class="feature-row reveal">
+        <div class="feature-key"><span class="num">08</span>智能环保回收箱</div>
         <div class="feature-desc"><strong>uniapp / Flask / IoT</strong> — 软硬件一体的小程序项目，
         云服务器暴露公网 IP 对接硬件、实时收取传感数据；为团队搭建前后端框架与 git 分支流程并负责代码审核。
           <div class="row-links"><span class="row-badge">2025 挑战杯 · 省二等奖</span></div>
         </div>
       </div>
       <div class="feature-row reveal">
-        <div class="feature-key"><span class="num">02</span>爬虫任务托管平台</div>
-        <div class="feature-desc"><strong>Python / cron / Figma</strong> — 支持 cron 表达式定时调度的爬虫托管平台，
-        从页面设计到部署独立完成。
+        <div class="feature-key"><span class="num">09</span>爬虫任务托管平台 · 电池管理系统</div>
+        <div class="feature-desc"><strong>Python / cron / FastAPI</strong> — 支持 cron 表达式定时调度的爬虫托管平台，从页面设计到部署独立完成；
+        联动的电池管理系统实时抓取并映射电池数据，为业务侧提供持续更新的数据面板。
           <div class="row-links"><span class="row-badge">实习期独立交付</span></div>
         </div>
       </div>
       <div class="feature-row reveal">
-        <div class="feature-key"><span class="num">03</span>机器视觉标注平台</div>
+        <div class="feature-key"><span class="num">10</span>机器视觉标注平台</div>
         <div class="feature-desc"><strong>python-qt / OpenCV</strong> — 供数据标注与模型训练使用的桌面平台，
         可打包 exe 分发；配套 Agent 工作流实时反馈日志异常。
           <div class="row-links"><span class="row-badge">公司内部日常在用</span></div>
         </div>
       </div>
-      <div class="feature-row reveal">
-        <div class="feature-key"><span class="num">04</span>电池管理系统</div>
-        <div class="feature-desc"><strong>FastAPI / 爬虫</strong> — 后台实时抓取并映射电池数据，
-        与爬虫托管平台联动，为业务侧提供持续更新的数据面板。
-          <div class="row-links"><span class="row-badge">实习期交付</span></div>
-        </div>
-      </div>
 
       <div class="awards reveal">
-        <div class="award"><span>睿抗机器人开发者大赛 · 本科组</span><b>国赛二等奖</b></div>
-        <div class="award"><span>全国 ICAN AI 应用开发挑战赛</span><b>国赛二等奖</b></div>
-        <div class="award"><span>全国信息素养大赛 · Python 赛道</span><b>国赛二等奖</b></div>
-        <div class="award"><span>粤港澳大湾区 IT 挑战赛</span><b>省赛二等奖</b></div>
-        <div class="award"><span>蓝桥杯 · Python 赛道</span><b>省二等奖</b></div>
-        <div class="award"><span>第七届传智杯</span><b>国赛优秀奖</b></div>
-        <div class="award"><span>数据库系统工程师</span><b>中级证书</b></div>
-        <div class="award"><span>CCF 官方验题</span><b>志愿者</b></div>
+        <div class="award" data-tilt><span>睿抗机器人开发者大赛 · 本科组</span><b>国赛二等奖</b></div>
+        <div class="award" data-tilt><span>全国 ICAN AI 应用开发挑战赛</span><b>国赛二等奖</b></div>
+        <div class="award" data-tilt><span>全国信息素养大赛 · Python 赛道</span><b>国赛二等奖</b></div>
+        <div class="award" data-tilt><span>粤港澳大湾区 IT 挑战赛</span><b>省赛二等奖</b></div>
+        <div class="award" data-tilt><span>蓝桥杯 · Python 赛道</span><b>省二等奖</b></div>
+        <div class="award" data-tilt><span>第七届传智杯</span><b>国赛优秀奖</b></div>
+        <div class="award" data-tilt><span>数据库系统工程师</span><b>中级证书</b></div>
+        <div class="award" data-tilt><span>全国计算机一级 · 人工智能大模型与基础</span><b>证书</b></div>
+        <div class="award" data-tilt><span>ICAN 智能体搭建</span><b>中级证书</b></div>
+        <div class="award" data-tilt><span>CCF 官方验题</span><b>志愿者</b></div>
       </div>
     </section>
 
@@ -663,7 +772,31 @@
       <p class="stamp-caption reveal">开发笔记 · 最新文章</p>
 
       <div class="post-list">
-        <a class="post-row reveal" href="posts/multi-agent-langchain.html">
+        <a class="post-row reveal" href="posts/customs-extraction-eval.html" data-tilt>
+          <span class="post-date">2026-09-06</span>
+          <span>
+            <span class="post-title">给报关单抽取做一次不自欺的评测：17 票逐格对拍，54% 到 67%</span>
+            <p class="post-excerpt">先修尺子再谈模型：答案解析器 20 票全错、六条带样本量的口径、零额外模型调用，以及"AI 复核 AI"修 1 破 4 的实测。</p>
+          </span>
+          <span class="post-arrow">→</span>
+        </a>
+        <a class="post-row reveal" href="posts/gopdf-cjk-certificate.html" data-tilt>
+          <span class="post-date">2026-08-20</span>
+          <span>
+            <span class="post-title">gopdf 渲染中文证书的三个坑，以及为什么先写 32 行验证程序</span>
+            <p class="post-excerpt">字体加载失败不报错、Alpine 只有 .ttc、Noto CJK 是 CFF 轮廓；在 Docker 构建期抽出 TTF，并把最不确定的一层放到最前面验证。</p>
+          </span>
+          <span class="post-arrow">→</span>
+        </a>
+        <a class="post-row reveal" href="posts/edi-real-send-gates.html" data-tilt>
+          <span class="post-date">2026-07-20</span>
+          <span>
+            <span class="post-title">Agent 碰到不可逆按钮：一次 EDI 误发送的复盘与三道硬闸</span>
+            <p class="post-excerpt">开发只读留底功能时一个测试单被真实递交给了船司。复盘根因，把人为约束改成代码硬闸，并把残留风险写在明面上。</p>
+          </span>
+          <span class="post-arrow">→</span>
+        </a>
+        <a class="post-row reveal" href="posts/multi-agent-langchain.html" data-tilt>
           <span class="post-date">2026-07-02</span>
           <span>
             <span class="post-title">用 LangChain + Flow 编排多智能体：论文写作流水线实录</span>
@@ -885,7 +1018,7 @@
     <section class="contact-band" id="contact">
       <p class="contact-line reveal">有想法要一起落地？</p>
       <a class="contact-email reveal" data-delay="1" href="mailto:1539598168@qq.com">1539598168@qq.com</a>
-      <p class="contact-resume reveal" data-delay="2"><a href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历 PDF</a></p>
+      <p class="contact-resume reveal" data-delay="2"><a href="resume/陈文杰-简历.pdf" download="陈文杰-简历.pdf">⬇ 下载简历 PDF</a><a href="resume/">在线简历 ↗</a></p>
       <p class="contact-status reveal" data-delay="2"><i></i> OPEN TO WORK · 胜利的法则已经确定了</p>
     </section>
   </main>
@@ -909,6 +1042,7 @@
   <!-- GSAP 3.13.0 本地化：避免招聘现场网络波动导致动效增强层加载失败 -->
   <script src="vendor/gsap/gsap.min.js"></script>
   <script src="vendor/gsap/ScrollTrigger.min.js"></script>
-  <script src="js/main.js?v=20260728"></script>
+  <script src="js/build-core.js?v=20260907c"></script>
+  <script src="js/main.js?v=20260907c"></script>
 </body>
 </html>

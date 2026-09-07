@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941" role="img" aria-label="J.A.R.V.I.S. 私人 AI 管家界面示意">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0d16"/><stop offset="1" stop-color="#141426"/></linearGradient>
+    <radialGradient id="orb" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#8fd0ff"/><stop offset="0.45" stop-color="#38a0ff"/><stop offset="1" stop-color="#0b2a55"/></radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#38a0ff" stop-opacity="0.55"/><stop offset="1" stop-color="#38a0ff" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#8090af" stroke-opacity="0.08"/></pattern>
+    <style>
+      .mono{font-family:"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace}
+      .ui{font-family:Inter,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+    </style>
+  </defs>
+  <rect width="1672" height="941" fill="url(#bg)"/>
+  <rect width="1672" height="941" fill="url(#grid)"/>
+
+  <!-- sidebar -->
+  <rect x="0" y="0" width="330" height="941" fill="#0a0a12" stroke="#38a0ff" stroke-opacity="0.18"/>
+  <text x="40" y="70" class="mono" font-size="20" fill="#ff2e4c" letter-spacing="4">J.A.R.V.I.S.</text>
+  <text x="40" y="100" class="mono" font-size="12" fill="#6f7e97" letter-spacing="3">PRIVATE AI BUTLER</text>
+  <g class="ui" font-size="17" fill="#c5d0e4">
+    <rect x="28" y="140" width="274" height="46" fill="#38a0ff" fill-opacity="0.12" stroke="#38a0ff" stroke-opacity="0.5"/>
+    <text x="48" y="170">对话</text>
+    <text x="48" y="228">今日日程 <tspan fill="#ffc12e">3</tspan></text>
+    <text x="48" y="286">待办 <tspan fill="#ffc12e">5</tspan></text>
+    <text x="48" y="344">记忆与人设</text>
+    <text x="48" y="402">会议纪要</text>
+    <text x="48" y="460">技能 · skills/</text>
+  </g>
+  <g class="mono" font-size="11" fill="#6f7e97" letter-spacing="2">
+    <text x="40" y="560">MEMORY</text>
+    <rect x="40" y="576" width="250" height="4" fill="#14141f"/><rect x="40" y="576" width="188" height="4" fill="#38a0ff"/>
+    <text x="40" y="616">HEARTBEAT · 30 MIN</text>
+    <circle cx="46" cy="642" r="5" fill="#ffc12e"/><text x="62" y="647">ACTIVE</text>
+    <text x="40" y="700">WAKE WORD</text>
+    <text x="40" y="722" fill="#f5f8ff" font-size="14">「贾维斯」</text>
+    <text x="40" y="880">MULTI-TENANT · ENCRYPTED KEYS</text>
+  </g>
+
+  <!-- chat area -->
+  <g class="ui" font-size="19">
+    <rect x="400" y="120" width="620" height="92" fill="#14141f" stroke="#38a0ff" stroke-opacity="0.35"/>
+    <text x="428" y="158" fill="#8b9ab5" font-size="12" class="mono" letter-spacing="2">YOU · 09:12</text>
+    <text x="428" y="192" fill="#f5f8ff">明天下午和导师的会议帮我记一下，会后把纪要发我邮箱。</text>
+
+    <rect x="470" y="250" width="1000" height="212" fill="#0f1a2c" stroke="#38a0ff" stroke-opacity="0.55"/>
+    <text x="498" y="288" fill="#38a0ff" font-size="12" class="mono" letter-spacing="2">JARVIS · TOOLS: 日程 ✓ 32ms · 记忆 ✓ 18ms</text>
+    <text x="498" y="326" fill="#f5f8ff">已记入明天 14:00 的日程，并会在到点前 10 分钟通过微信和桌面提醒你。</text>
+    <text x="498" y="362" fill="#f5f8ff">会议开始后说「监控会议」，我会双路转写并区分你与对方的发言，</text>
+    <text x="498" y="398" fill="#f5f8ff">会后自动整理成纪要发到你的邮箱。</text>
+    <text x="498" y="440" fill="#8b9ab5" font-size="14">来源：日程台 · 长期记忆「导师」· 上次会议 2026-08-19</text>
+
+    <rect x="400" y="500" width="720" height="92" fill="#14141f" stroke="#38a0ff" stroke-opacity="0.35"/>
+    <text x="428" y="538" fill="#8b9ab5" font-size="12" class="mono" letter-spacing="2">YOU · 09:13</text>
+    <text x="428" y="572" fill="#f5f8ff">顺便查一下 LangGraph 最新版本的 checkpoint 变化。</text>
+  </g>
+
+  <!-- input bar -->
+  <rect x="400" y="820" width="1120" height="70" fill="#0a0a12" stroke="#38a0ff" stroke-opacity="0.4"/>
+  <text x="430" y="864" class="ui" font-size="18" fill="#6f7e97">和贾维斯说点什么… 📎 语音 📞</text>
+  <rect x="1400" y="832" width="100" height="46" fill="#38a0ff"/><text x="1424" y="862" class="mono" font-size="13" fill="#0a0a10" letter-spacing="2">SEND</text>
+
+  <!-- floating orb -->
+  <circle cx="1400" cy="640" r="170" fill="url(#glow)"/>
+  <circle cx="1400" cy="640" r="92" fill="url(#orb)"/>
+  <circle cx="1400" cy="640" r="106" fill="none" stroke="#8fd0ff" stroke-opacity="0.6" stroke-dasharray="6 10"/>
+  <g stroke="#f5f8ff" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <line x1="1356" y1="640" x2="1356" y2="640"/><line x1="1372" y1="622" x2="1372" y2="658"/><line x1="1388" y1="608" x2="1388" y2="672"/>
+    <line x1="1404" y1="616" x2="1404" y2="664"/><line x1="1420" y1="600" x2="1420" y2="680"/><line x1="1436" y1="626" x2="1436" y2="654"/>
+  </g>
+  <text x="1400" y="790" text-anchor="middle" class="mono" font-size="12" fill="#8fd0ff" letter-spacing="3">LISTENING · VAD LOCAL</text>
+
+  <!-- top meta -->
+  <text x="400" y="70" class="mono" font-size="12" fill="#6f7e97" letter-spacing="3">LANGGRAPH · FASTAPI SSE · ELECTRON · WECHAT BRIDGE</text>
+  <text x="1632" y="70" text-anchor="end" class="mono" font-size="12" fill="#ffc12e" letter-spacing="3">● ONLINE</text>
+</svg>

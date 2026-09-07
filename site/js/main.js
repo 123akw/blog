@@ -1,4 +1,4 @@
-/* 陈文杰.dev — 动态层：滚动显现 / 星空 / 视差 / 环境音乐 */
+/* 陈文杰.dev — 动态层：3D 透视显现 / Journey 滚动甲板 / 满装瓶环 / coverflow / 视差 / 环境音乐（Hero WebGL 见 build-core.js） */
 (() => {
   'use strict';
 
@@ -31,6 +31,7 @@
   const xp = document.querySelector('.xp');
   const xpProgress = document.querySelector('.xp-progress');
   const xpRows = [...document.querySelectorAll('.xp-row')];
+  const contactLine = document.querySelector('.contact-line');
 
   const setActiveNav = (id) => {
     const chapterId = id === 'projects' || id === 'writing' ? 'portfolio' : id === 'contact' ? 'life' : id;
@@ -56,12 +57,12 @@
     const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTimeline
       .fromTo('.hero-art img', { autoAlpha: 0, scale: 1.1 }, { autoAlpha: 1, scale: 1.03, duration: 1.15, ease: 'power2.out' }, 0)
-      .fromTo('.hero-name', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.58 }, 0.08)
-      .fromTo('.hero-role', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.54 }, 0.16)
+      .fromTo('.hero-name', { autoAlpha: 0, y: 34, z: -240, rotateX: 24, transformPerspective: 900, transformOrigin: '0% 100%' }, { autoAlpha: 1, y: 0, z: 0, rotateX: 0, duration: 0.86, clearProps: 'transform' }, 0.08)
+      .fromTo('.hero-role', { autoAlpha: 0, y: 26, rotateX: 12, transformPerspective: 900 }, { autoAlpha: 1, y: 0, rotateX: 0, duration: 0.62, clearProps: 'transform' }, 0.18)
       .fromTo('.hero-sub', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.46 }, 0.24)
       .fromTo('.hero-actions', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.32)
       .fromTo('.hero-status', { autoAlpha: 0, x: -16 }, { autoAlpha: 1, x: 0, duration: 0.45 }, 0.4)
-      .fromTo('.pass-card', { autoAlpha: 0, y: 28, rotateX: -3 }, { autoAlpha: 1, y: 0, rotateX: 0, duration: 0.72 }, 0.22);
+      .fromTo('.pass-card', { autoAlpha: 0, y: 44, z: -180, rotateX: -14, rotateY: 12, transformPerspective: 1000 }, { autoAlpha: 1, y: 0, z: 0, rotateX: 0, rotateY: 0, duration: 0.95 }, 0.26);
 
     gsap.to('.hero-art img', {
       yPercent: 5,
@@ -75,16 +76,23 @@
       },
     });
 
+    /* 透视显现：普通元素从画面深处（z -140）带 11° 俯角推到位；盖章标题沿底边翻起（rotateX -78° → 0）并收拢字距 */
+    const deckRows = new Set([...(xp && xpProgress ? xpRows : []), ...(contactLine ? [contactLine] : [])]);
     revealEls.forEach((el) => {
+      if (deckRows.has(el)) { el.classList.add('in'); return; } // Journey 行与 Contact 大字由滚动 3D 甲板接管
       const delay = Number(el.dataset.delay || 0) * 0.06;
-      const from = { autoAlpha: 0, y: 24 };
-      if (el.classList.contains('stamp')) from.letterSpacing = '0.42em';
+      const isStamp = el.classList.contains('stamp');
+      const from = isStamp
+        ? { autoAlpha: 0, y: 16, rotateX: -78, transformPerspective: 900, transformOrigin: '50% 100%', letterSpacing: '0.42em' }
+        : { autoAlpha: 0, y: 40, z: -140, rotateX: 11, transformPerspective: 1000, transformOrigin: '50% 0%' };
       const to = {
         autoAlpha: 1,
         y: 0,
-        duration: 0.72,
+        z: 0,
+        rotateX: 0,
+        duration: isStamp ? 0.95 : 0.85,
         delay,
-        ease: 'power3.out',
+        ease: isStamp ? 'power4.out' : 'power3.out',
         clearProps: 'opacity,visibility,transform,letterSpacing',
         onStart: () => el.classList.add('in'),
         scrollTrigger: {
@@ -93,7 +101,7 @@
           once: true,
         },
       };
-      if (el.classList.contains('stamp')) to.letterSpacing = '0.2em';
+      if (isStamp) to.letterSpacing = '0.2em';
       gsap.fromTo(el, from, to);
     });
 
@@ -141,7 +149,24 @@
           end: 'bottom 50%',
           onToggle: (self) => row.classList.toggle('route-active', self.isActive),
         });
+        /* 3D 甲板：每行随滚动从下方深处仰起、经过视口中段摊平、离开顶部时再俯下沉入 */
+        gsap.timeline({
+          scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 0.55 },
+        })
+          .fromTo(row,
+            { rotateX: 24, z: -240, y: 72, autoAlpha: 0.12, transformPerspective: 1100, transformOrigin: '18% 50%' },
+            { rotateX: 0, z: 0, y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 0)
+          .to(row, { rotateX: -14, z: -150, y: -26, autoAlpha: 0.42, duration: 0.3, ease: 'power2.in' }, 0.7);
       });
+    }
+    /* Contact 大字：随滚动从底部深处仰起摊平 */
+    if (contactLine) {
+      gsap.fromTo(contactLine,
+        { rotateX: 32, z: -320, y: 90, autoAlpha: 0.1, transformPerspective: 1100, transformOrigin: '0% 100%' },
+        {
+          rotateX: 0, z: 0, y: 0, autoAlpha: 1, ease: 'power2.out',
+          scrollTrigger: { trigger: '.contact-band', start: 'top 92%', end: 'top 40%', scrub: 0.5 },
+        });
     }
   } else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -194,7 +219,7 @@
         heroFrame = requestAnimationFrame(() => {
           const x = event.clientX / innerWidth - 0.5;
           const y = event.clientY / innerHeight - 0.5;
-          heroArt.style.transform = `translate3d(${(x * -10).toFixed(2)}px, ${(y * -7).toFixed(2)}px, 0)`;
+          heroArt.style.transform = `perspective(1400px) rotateY(${(x * 4).toFixed(2)}deg) rotateX(${(y * -3).toFixed(2)}deg) translate3d(${(x * -12).toFixed(2)}px, ${(y * -8).toFixed(2)}px, 0) scale(1.04)`;
           heroFrame = null;
         });
       }, { passive: true });
@@ -219,10 +244,10 @@
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
         if (rotatePass) {
-          rotatePass.x(x * 5);
-          rotatePass.y(-y * 5);
+          rotatePass.x(x * 9);
+          rotatePass.y(-y * 9);
         } else {
-          pass.style.transform = `perspective(900px) rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
+          pass.style.transform = `perspective(900px) rotateY(${(x * 9).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg)`;
         }
         passFrame = null;
       });
@@ -264,9 +289,9 @@
     });
   }
 
-  /* ---------- 作品集：轻量景深反馈，避免频繁布局计算 ---------- */
+  /* ---------- 全息倾斜：作品卡 + data-tilt（About 名片 / 奖项 / 文章行），指针驱动 CSS 变量 ---------- */
   if (hoverable && !reduceMotion) {
-    document.querySelectorAll('.pf-card').forEach((card) => {
+    document.querySelectorAll('.pf-card, [data-tilt]').forEach((card) => {
       let cardFrame = null;
       card.addEventListener('pointermove', (e) => {
         if (cardFrame) return;
@@ -274,10 +299,12 @@
           const r = card.getBoundingClientRect();
           const x = (e.clientX - r.left) / r.width;
           const y = (e.clientY - r.top) / r.height;
-          card.style.setProperty('--card-rx', `${((0.5 - y) * 2.2).toFixed(2)}deg`);
-          card.style.setProperty('--card-ry', `${((x - 0.5) * 2.8).toFixed(2)}deg`);
+          card.style.setProperty('--card-rx', `${((0.5 - y) * 7).toFixed(2)}deg`);
+          card.style.setProperty('--card-ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
           card.style.setProperty('--cover-x', `${(x * 100).toFixed(1)}%`);
           card.style.setProperty('--cover-y', `${(y * 100).toFixed(1)}%`);
+          card.style.setProperty('--par-x', `${((0.5 - x) * 16).toFixed(1)}px`);
+          card.style.setProperty('--par-y', `${((0.5 - y) * 12).toFixed(1)}px`);
           cardFrame = null;
         });
       });
@@ -286,8 +313,80 @@
         card.style.removeProperty('--card-ry');
         card.style.removeProperty('--cover-x');
         card.style.removeProperty('--cover-y');
+        card.style.removeProperty('--par-x');
+        card.style.removeProperty('--par-y');
       });
     });
+  }
+
+  /* ---------- Skills：满装瓶 3D 环（匀速自转，拖动旋转，松手后惯性回落到匀速） ---------- */
+  const ring = document.getElementById('loadoutRing');
+  if (ring && !reduceMotion) {
+    const stage = ring.parentElement;
+    const bottles = [...ring.children];
+    const step = 360 / bottles.length;
+    const IDLE = 0.011; // deg/ms ≈ 33s 一圈
+    let angle = -step / 2, vel = IDLE, drag = null, ringRaf = null, ringLast = 0, ringVisible = false;
+    const paint = () => {
+      ring.style.transform = `rotateX(-9deg) rotateY(${angle.toFixed(2)}deg)`;
+      bottles.forEach((b, i) => {
+        const a = ((i * step + angle) % 360 + 360) % 360;
+        const f = (Math.cos(a * Math.PI / 180) + 1) / 2; // 正面 1 → 背面 0
+        b.style.opacity = (0.3 + 0.7 * f).toFixed(3);
+      });
+    };
+    const ringFrame = (now) => {
+      ringRaf = null;
+      const dt = Math.min(48, now - (ringLast || now));
+      ringLast = now;
+      if (!drag) {
+        angle += vel * dt;
+        vel += (IDLE - vel) * 0.03;
+      }
+      paint();
+      if (ringVisible && !document.hidden) ringRaf = requestAnimationFrame(ringFrame);
+    };
+    const wake = () => {
+      if (ringRaf) return;
+      ringLast = 0;
+      ringRaf = requestAnimationFrame(ringFrame);
+    };
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      drag = { x: e.clientX, t: e.timeStamp };
+      stage.classList.add('dragging');
+      stage.setPointerCapture?.(e.pointerId);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      const dt = Math.max(1, e.timeStamp - drag.t);
+      angle += dx * 0.38;
+      vel = (dx * 0.38) / dt;
+      drag = { x: e.clientX, t: e.timeStamp };
+      paint();
+    });
+    const release = () => {
+      if (!drag) return;
+      drag = null;
+      stage.classList.remove('dragging');
+      vel = Math.max(-0.9, Math.min(0.9, vel));
+      wake();
+    };
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('lostpointercapture', release);
+    paint();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((ents) => {
+        ringVisible = ents.some((en) => en.isIntersecting);
+        if (ringVisible) wake();
+      }, { threshold: 0.05 }).observe(stage);
+    } else {
+      ringVisible = true;
+      wake();
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && ringVisible) wake(); });
   }
 
   /* ---------- 个人生活：横向胶片带 ---------- */
@@ -299,17 +398,37 @@
     const nextButton = document.getElementById('lifeNext');
     let activeIndex = 0;
 
+    /* coverflow 模式：焦点在中线；reduced-motion 下退回左锚点平铺模式 */
+    const flow3d = !reduceMotion;
+    if (flow3d) strip.classList.add('is-3d');
+    const anchorOf = (s) => (flow3d ? s.offsetLeft + s.offsetWidth / 2 : s.offsetLeft);
+    const anchorLine = () => (flow3d ? strip.scrollLeft + strip.clientWidth / 2 : strip.scrollLeft + shots[0].offsetLeft);
+
     const current = () => {
       if (strip.scrollLeft <= 2) return 0;
       if (strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2) return shots.length - 1;
-      /* 胶片的焦点靠左展示；用左侧锚点判断，桌面宽视口也能逐张前进。 */
-      const anchor = strip.scrollLeft + shots[0].offsetLeft;
+      const anchor = anchorLine();
       let best = 0, bestDist = Infinity;
       shots.forEach((s, i) => {
-        const d = Math.abs(s.offsetLeft - anchor);
+        const d = Math.abs(anchorOf(s) - anchor);
         if (d < bestDist) { bestDist = d; best = i; }
       });
       return best;
+    };
+
+    /* 按每张与中线的距离给 3D 姿态：中间摊平，两侧向中心转 30°/格并沉入景深；原生滚动/拖拽/吸附全部保留 */
+    const layout3d = () => {
+      if (!flow3d) return;
+      const mid = strip.scrollLeft + strip.clientWidth / 2;
+      const unit = shots[0].offsetWidth + 20;
+      shots.forEach((s) => {
+        const d = Math.max(-2.8, Math.min(2.8, (s.offsetLeft + s.offsetWidth / 2 - mid) / unit));
+        const ad = Math.abs(d);
+        const near = Math.min(ad, 1);
+        s.style.transform = `translateZ(${(-ad * 120).toFixed(1)}px) rotateY(${(d * 30).toFixed(2)}deg) scale(${(1 - near * 0.05).toFixed(3)})`;
+        s.style.opacity = (ad < 0.35 ? 1 : Math.max(0.3, 1 - (ad - 0.35) * 0.42)).toFixed(3);
+        s.style.zIndex = String(12 - Math.round(ad * 3));
+      });
     };
     const updateCount = () => {
       /* 滚到尽头时直接显示末张（末张可能无法完全居中） */
@@ -326,20 +445,23 @@
       if (lifeFrame) return;
       lifeFrame = requestAnimationFrame(() => {
         updateCount();
+        layout3d();
         lifeFrame = null;
       });
     };
     strip.addEventListener('scroll', scheduleLifeUpdate, { passive: true });
+    addEventListener('resize', scheduleLifeUpdate, { passive: true });
     updateCount();
+    layout3d();
 
     const goto = (i) => {
       const targetIndex = Math.max(0, Math.min(shots.length - 1, i));
       const s = shots[targetIndex];
       activeIndex = targetIndex;
       strip.scrollTo({
-        left: targetIndex === shots.length - 1
-          ? strip.scrollWidth - strip.clientWidth
-          : s.offsetLeft - shots[0].offsetLeft,
+        left: flow3d
+          ? s.offsetLeft + s.offsetWidth / 2 - strip.clientWidth / 2
+          : (targetIndex === shots.length - 1 ? strip.scrollWidth - strip.clientWidth : s.offsetLeft - shots[0].offsetLeft),
         behavior: reduceMotion ? 'auto' : 'smooth',
       });
     };

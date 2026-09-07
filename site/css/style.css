@@ -3189,3 +3189,360 @@ body:not(.post-page) .contact-email {
   transition: color 0.25s ease;
 }
 .aa-links a:hover { color: var(--build-gold); }
+
+/* ==========================================================================
+   3D MOTION LAYER · 2026-09
+   Hero WebGL 粒子齿轮核心 / 盖章翻转与透视显现 / Journey 3D 甲板 /
+   Work 全息倾斜卡 / Skills 满装瓶 3D 环 / Life 滚动驱动 coverflow。
+   全部随 prefers-reduced-motion 关闭；WebGL 不可用时画布自行移除。
+   ========================================================================== */
+
+/* Hero · WebGL 粒子齿轮画布：位于人物图与红蓝滤镜之上、扫描线与文案之下 */
+.hero-core {
+  --core-x: 0.72;
+  --core-y: 0.7;
+  --core-r: 0.39;
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 0 80px;
+  width: calc(100% - 80px);
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.hero-core.is-live { opacity: 1; }
+
+.hero-art { will-change: transform; }
+
+/* Skills · 满装瓶 3D 环：12 枚技术瓶绕 Y 轴环绕，红=智能体侧，蓝=工程侧；拖动可旋转 */
+.loadout {
+  position: relative;
+  margin: 0 0 56px;
+}
+
+.loadout-stage {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  perspective: 1200px;
+  perspective-origin: 50% 38%;
+}
+
+.loadout-floor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 640px;
+  margin: -320px 0 0 -320px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 160, 255, 0.22);
+  background: conic-gradient(from 0deg, rgba(255, 46, 76, 0.5), transparent 30%, transparent 50%, rgba(56, 160, 255, 0.5) 80%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle, transparent 0 62%, #000 63% 100%);
+  mask-image: radial-gradient(circle, transparent 0 62%, #000 63% 100%);
+  pointer-events: none;
+  transform: translateY(64px) rotateX(76deg) rotate(0deg);
+  animation: floorSpin 22s linear infinite;
+}
+
+@keyframes floorSpin {
+  to { transform: translateY(64px) rotateX(76deg) rotate(360deg); }
+}
+
+.loadout-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -54%);
+  text-align: center;
+  color: rgba(245, 248, 255, 0.14);
+  font: 800 clamp(34px, 4vw, 56px)/0.92 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.loadout-core small {
+  display: block;
+  margin-top: 12px;
+  color: var(--build-blue);
+  font: 600 9px/1 var(--font-code);
+  letter-spacing: 0.22em;
+  opacity: 0.85;
+}
+
+.loadout-stage {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.loadout-stage.dragging { cursor: grabbing; }
+
+.loadout-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-9deg);
+}
+
+.bottle {
+  --tone-rgb: 56, 160, 255;
+  position: absolute;
+  left: -30px;
+  top: -70px;
+  width: 60px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 14px;
+  color: var(--build-white);
+  border: 1px solid rgba(var(--tone-rgb), 0.55);
+  background:
+    linear-gradient(180deg, rgba(var(--tone-rgb), 0.26), rgba(var(--tone-rgb), 0.05) 42%, rgba(10, 10, 16, 0.9));
+  box-shadow: inset 0 0 22px rgba(var(--tone-rgb), 0.14);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  font: 700 10px/1 var(--font-code);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  transform: rotateY(calc(var(--i) * 30deg)) translateZ(280px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
+}
+
+.bottle.rabbit { --tone-rgb: 255, 46, 76; }
+
+.bottle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+  background: linear-gradient(90deg, rgba(var(--tone-rgb), 0.95), rgba(var(--tone-rgb), 0.5));
+  box-shadow: 0 0 16px rgba(var(--tone-rgb), 0.6);
+}
+
+.bottle::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  bottom: 12px;
+  width: 1px;
+  height: 44px;
+  opacity: 0.8;
+  background: repeating-linear-gradient(180deg, rgba(var(--tone-rgb), 0.7) 0 1px, transparent 1px 6px);
+}
+
+.loadout-hint {
+  margin: 8px 0 0;
+  color: #6f7e97;
+  font: 500 9px/1 var(--font-code);
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+
+/* Work · 全息倾斜卡：更大的透视倾角 + 跟随指针的辉光 + 封面反向视差 */
+.motion-ready .pf-card {
+  transition: border-color 220ms ease, transform 120ms linear, box-shadow 220ms ease;
+}
+
+.pf-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(520px circle at var(--cover-x, 50%) var(--cover-y, 40%), rgba(255, 255, 255, 0.13), rgba(56, 160, 255, 0.07) 28%, transparent 62%);
+  mix-blend-mode: screen;
+  transition: opacity 260ms ease;
+}
+
+.pf-card:hover::after { opacity: 1; }
+
+.pf-card:hover {
+  transform: perspective(900px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg)) translateY(-5px) scale(1.012);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45), 0 0 34px rgba(56, 160, 255, 0.1);
+}
+
+.pf-cover img {
+  transition: transform 260ms cubic-bezier(.2, .7, .2, 1), filter 300ms ease;
+}
+
+.pf-card:hover .pf-cover img {
+  transform: translate3d(var(--par-x, 0px), var(--par-y, 0px), 0) scale(1.08);
+}
+
+/* Life · 滚动驱动 coverflow：原生横向滚动保留，JS 按与中线的距离给每张照片 3D 姿态 */
+.life-strip.is-3d {
+  perspective: 1300px;
+  perspective-origin: 50% 42%;
+  padding-inline: calc(50% - 170px);
+  scroll-padding-inline: 0;
+}
+
+.life-strip.is-3d .life-shot {
+  scroll-snap-align: center;
+  transition: opacity 240ms ease, filter 320ms ease;
+  will-change: transform;
+}
+
+/* Journey · GSAP 滚动 3D 甲板会接管 .xp-row 的 transform，这里只补透视提示 */
+.gsap-ready .xp-row { will-change: transform, opacity; }
+
+@media (max-width: 900px) {
+  .hero-core {
+    inset: 0;
+    width: 100%;
+    --core-x: 0.64;
+    --core-y: 0.62;
+    --core-r: 0.36;
+  }
+  .loadout-stage { height: 340px; }
+  .bottle { transform: rotateY(calc(var(--i) * 30deg)) translateZ(200px); }
+  .loadout-floor { width: 480px; height: 480px; margin: -240px 0 0 -240px; }
+}
+
+@media (max-width: 640px) {
+  .hero-core {
+    inset: 62px 0 0;
+    height: 60%;
+    --core-x: 0.6;
+    --core-y: 0.58;
+    --core-r: 0.38;
+    /* 齿轮在姓名文字前先溶解：画布底部渐隐 */
+    -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 96%);
+    mask-image: linear-gradient(to bottom, #000 52%, transparent 96%);
+  }
+  .loadout { margin-bottom: 40px; }
+  .loadout-stage { height: 300px; }
+  .bottle {
+    left: -24px;
+    top: -56px;
+    width: 48px;
+    height: 112px;
+    font-size: 9px;
+    transform: rotateY(calc(var(--i) * 30deg)) translateZ(150px);
+  }
+  .loadout-floor { width: 360px; height: 360px; margin: -180px 0 0 -180px; transform: translateY(48px) rotateX(76deg) rotate(0deg); }
+  .loadout-core { font-size: 28px; }
+  .life-strip.is-3d { padding-inline: calc(50% - 140px); }
+}
+
+/* 全息倾斜语言推广：About 名片 / 奖项 / 文章行（JS 用 --card-rx/--card-ry/--cover-x/--cover-y 驱动） */
+[data-tilt] {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--card-rx, 0deg)) rotateY(var(--card-ry, 0deg));
+  transition: transform 120ms linear, border-color 220ms ease, box-shadow 220ms ease, padding 220ms ease, background-color 220ms ease;
+}
+
+[data-tilt]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--cover-x, 50%) var(--cover-y, 50%), rgba(255, 255, 255, 0.12), rgba(56, 160, 255, 0.06) 30%, transparent 62%);
+  mix-blend-mode: screen;
+  transition: opacity 240ms ease;
+}
+
+[data-tilt]:hover::before { opacity: 1; }
+[data-tilt]:hover { box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35); }
+
+/* Hero · 滚动提示 */
+.hero-scroll {
+  position: absolute;
+  left: 0;
+  bottom: 34px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #77859d;
+  font: 600 8px/1 var(--font-code);
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.hero-scroll:hover { color: var(--build-blue); }
+
+.hero-scroll i {
+  position: relative;
+  width: 48px;
+  height: 1px;
+  overflow: hidden;
+  background: rgba(56, 160, 255, 0.28);
+}
+
+.hero-scroll i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 1px;
+  background: var(--build-blue);
+  box-shadow: 0 0 8px var(--build-blue);
+  animation: scrollCue 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollCue {
+  from { transform: translateX(-16px); }
+  to { transform: translateX(52px); }
+}
+
+/* 页面间过场：首页 ⇄ 文章页同源跳转时淡出淡入（支持 cross-document view transition 的浏览器生效） */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 240ms ease-out both vtOut; }
+::view-transition-new(root) { animation: 320ms ease-in both vtIn; }
+@keyframes vtOut { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes vtIn { from { opacity: 0; transform: translateY(12px); } }
+
+@media (max-width: 640px) {
+  .hero-scroll { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-core { display: none; }
+  .loadout-floor { animation: none; }
+  .pf-card::after,
+  [data-tilt]::before { display: none; }
+  .pf-cover img { transition: none; }
+  [data-tilt] { transform: none !important; }
+  .hero-scroll i::after { animation: none; }
+  @view-transition { navigation: none; }
+}
+
+/* ==========================================================================
+   内容扩充 · 2026-09：文章列表与表格 / 作品网格新增两卡 / 在线简历入口
+   ========================================================================== */
+.article-body ul,
+.article-body ol { margin: 14px 0 20px; padding-left: 22px; color: #b7c2d6; }
+.article-body li { margin: 7px 0; line-height: 1.8; }
+.article-body li strong { color: var(--build-white); }
+.article-body table { display: block; width: 100%; margin: 18px 0 22px; overflow-x: auto; border-collapse: collapse; font-size: 13px; }
+.article-body th,
+.article-body td { padding: 9px 12px; border: 1px solid rgba(56, 160, 255, 0.18); text-align: left; vertical-align: top; }
+.article-body th { color: var(--build-blue); background: rgba(56, 160, 255, 0.06); font: 600 10px/1.4 var(--font-code); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.article-body td { color: #b7c2d6; }
+.article-body td:first-child { color: var(--build-white); }
+.pf-card:nth-child(10),
+.pf-card:nth-child(11) { grid-column: span 6; }
+.contact-resume a + a { margin-left: 12px; }
