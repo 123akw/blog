@@ -7,7 +7,7 @@
 - 目录链接色 #6f7e97→#8393ad；favicon.ico（32px PNG-in-ICO）作为 SVG 图标的回退；`navigator.connection.saveData` 开启时不加载 WebGL。
 - Journey 3D 甲板：离场俯角 −14°→−10°、透明度 0.42→0.62、起点 0.7→0.78；≤900px 不做离场，避免手机上正在读的行变暗。
 - Lighthouse（桌面）：首页 100 / 100 / 100 / 100，文章页 100 / 100 / 100 / 100，简历页 100 / 100 / 100 / 66（仅 noindex 扣分）。qa.py 桌面 / 移动 console 0、溢出 0。
-- 已提交部署（d9af6a8 / 9e54d44）。服务器：用户点头后在站点 conf 加了 `webp|avif|svg|ico|woff2|pdf` 30 天缓存、`.html` no-cache、`location = /` 直出 index 并 no-cache；curl 实测 webp / svg / woff2 / ico 均 max-age=2592000，html 与根路径 no-cache，css/js 12h 与 jpg 30d 不变。
+- 已提交部署（d9af6a8 / 9e54d44）。服务器：用户点头后在站点 conf 加了两段规则——`webp|avif|svg|ico|woff2|pdf` 30 天缓存、`.html` no-cache；curl 实测 webp / svg / woff2 / ico 均 max-age=2592000，html 与根路径 `/` 均 no-cache（根路径经 index 内部重定向已带上，未另加 `location = /`），css/js 12h 与 jpg 30d 不变。
 
 ## 性能与可读性 · Lighthouse 驱动（2026-09-08）
 
