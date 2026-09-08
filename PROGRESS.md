@@ -1,5 +1,17 @@
 # 二次元程序员简历博客改版进度
 
+## 性能与可读性 · Lighthouse 驱动（2026-09-08）
+
+- 基线（本地 http.server，Lighthouse 13 via npx，Chrome 152）：桌面 98 / 95 / 100 / 100，移动 91 / 95。扣分项：页脚文字对比度 4.45:1、三处可见文本与 aria-label 不一致（品牌、⌘K 按钮、SCROLL）、About 头像用 514×720 原图渲染 72px、Build 徽章过大、CSS/JS 未压缩（阻塞渲染 390ms）、WebGL 几何在脚本加载时同步生成抬高首次输入延迟（桌面 220ms、移动 650ms）。
+- 可读性：设计规范禁止"不可读微字"，但 CSS 里有 17 处 ≤8px。追加覆盖块把全部标签抬到 ≥9px（登机卡 9.5、封面 LIVE 9、瓶标 / 生活标签 9.5、状态行 10.5），正文 +1px（作品 13.5、技能 / 经历 14、生活 12、文章摘要 13、奖项 12）；页脚文字改 #8a9ab4；整页加 3.5% 透明度 SVG 噪点（≤640 与 reduced-motion 关闭）。
+- 资源：新增 160×160 头像 `resume/photo-avatar.webp`（1.9KB，替代 58KB 原图）与 336px 徽章 `build-logo-336.webp`，均走 `<picture>`；文章作者卡同步。
+- 压缩：新增 `tools/build.sh`（npx csso-cli + terser）产出 style.min.css（104→73KB）、main.min.js（21KB）、build-core.min.js（8KB），HTML 全部改引 .min，`deploy.sh` 在 rsync 前自动调用；源文件仍是唯一维护入口。
+- 主线程：build-core 初始化改为 `requestIdleCallback`（超时 500ms）后执行；等弧长采样 STEPS 4800→1600（每齿 100 步，齿形不变，真机 GPU 截图复核），小屏尘埃 / 盘面点数再降。
+- 无障碍：品牌与 ⌘K 按钮改用 title，SCROLL 链接去掉冲突 aria-label；label-content-name-mismatch 清零。
+- 结果：桌面 100 / 100 / 100 / 100（LCP 0.6s、TBT 50ms）；移动 92 / 100 / 100 / 100（LCP 3.1s、TBT 140ms、Max FID 650→140ms、Speed Index 4.4→2.9s，模拟 Moto G 4x 降频）。qa.py 桌面 / 移动 console 0、溢出 0、隐藏 reveal 0。
+- 剩余不可消项：GSAP 两文件约 50KB 未用代码（库本身）、旧主题遗留 CSS 约 16–24KB（承重底座，不宜盲删）、本地 server 无 gzip / 缓存头（生产 gzip 已开）。生产缓存头实测：css/js 12h、jpg/png 30d，**webp / svg / html 无 Cache-Control**（宝塔 expires 规则按扩展名匹配未含 webp/svg），可在站点 conf 加一条 `location ~ .*\.(webp|avif|svg|woff2|pdf)$ { expires 30d; }`。
+- 未做 / 待裁决：未提交、未部署；nginx 缓存规则需用户点头。
+
 ## 对标同类站点 · 命令面板 / 文章目录 / RSS / 404 / 自适应画质（2026-09-07）
 
 - 调研（WebSearch + 可抓取页面；dev.to / hyperskill / showproof / sitesplaced 被网络策略拦截）：招聘向指南共识 = Hero 一句定位 + 3~5 个带结果与 live/source 链接的项目 + 真实技术写作 + 一步可达的联系；获奖站点的工艺信号 = 静态帧本身站得住、动效讲叙事而非堆效果、中端手机 60fps、reduced-motion 路径、WebGL 克制；反例 = 3D 首屏在中端安卓掉到 18fps、9MB 页面 6 秒才出图。Three.js 作品集常见交互 = 滚动驱动 3D、资源懒加载。

@@ -3839,3 +3839,58 @@ html.cmdk-open { overflow: hidden; }
 .page-404 .line { margin-top: 18px; color: var(--build-red); font: 600 11px/1 var(--font-code); letter-spacing: 0.22em; }
 .page-404 p { max-width: 520px; margin: 18px auto 0; color: #9dabc0; font-size: 15px; line-height: 1.8; }
 .page-404 .actions { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* ==========================================================================
+   可读性与对比度 · 2026-09-08：微字下限 9px、正文 +1px、页脚对比度、细颗粒质感
+   ========================================================================== */
+.pass-label { font-size: 10px; }
+.pass-route small { font-size: 9px; }
+.pass-meta { font-size: 9.5px; line-height: 1.8; }
+.pass-card::before { font-size: 9px; }
+.profile-chip::after { font-size: 9px; }
+.pf-cover::after { font-size: 9px; }
+.pf-tag { font-size: 9.5px; }
+.pf-links a,
+.row-links a { font-size: 10px; }
+.row-badge { font-size: 9.5px; }
+.life-tag { font-size: 9.5px; }
+.life-shot.is-active::after { font-size: 9px; }
+.hero-status,
+.contact-status { font-size: 10.5px; }
+.stamp-caption { font-size: 10.5px; }
+.hero-scroll { font-size: 9px; }
+.nav-sheet a i,
+.nav-sheet a small { font-size: 10px; }
+.loadout-hint,
+.loadout-core small { font-size: 9.5px; }
+.xp-date, .xp-org { font-size: 10.5px; }
+.post-date { font-size: 10px; }
+.pf-desc { font-size: 13.5px; }
+.feature-desc { font-size: 14px; }
+.xp-desc { font-size: 14px; }
+.life-desc { font-size: 12px; }
+.post-excerpt { font-size: 13px; }
+.award { font-size: 12px; }
+.award b { font-size: 10px; }
+.footer-left,
+.footer-coord,
+.footer-left span,
+.footer-coord span { color: #8a9ab4; }
+.footer-coord a { font-size: 10px; }
+@media (max-width: 640px) {
+  .hero-status, .contact-status { font-size: 9.5px; }
+  .pass-meta { font-size: 9px; line-height: 1.7; }
+  .stamp-caption { font-size: 9.5px; }
+}
+/* 细颗粒：整页 3.5% 透明度的噪点，给纯黑底一点介质感；固定定位、不参与交互 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+}
+@media (prefers-reduced-motion: reduce), (max-width: 640px) { body::after { display: none; } }

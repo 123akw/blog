@@ -28,7 +28,7 @@
   {"@context":"https://schema.org","@type":"Person","name":"陈文杰","alternateName":"Francis Jie","jobTitle":"AI Agent 开发工程师","url":"https://cwjblog.gkgeek-set.cn/","image":"https://cwjblog.gkgeek-set.cn/resume/photo.jpg","email":"mailto:1539598168@qq.com","sameAs":["https://github.com/123akw"],"worksFor":{"@type":"Organization","name":"广州惟一智能有限公司"},"alumniOf":{"@type":"CollegeOrUniversity","name":"广东理工学院"},"address":{"@type":"PostalAddress","addressLocality":"广州","addressCountry":"CN"},"knowsAbout":["LangChain","LangGraph","RAG","Playwright","Vue3","React","Tauri","FastAPI","Go","Docker"]}
   </script>
   <link rel="preload" as="image" href="assets/anime/code-runner-hero.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="css/style.css?v=20260907g">
+  <link rel="stylesheet" href="css/style.min.css?v=20260908">
 </head>
 <body>
   <a class="skip-link" href="#about">跳到正文</a>
@@ -36,7 +36,7 @@
   <!-- Frosted Nav -->
   <nav class="nav" aria-label="主导航">
     <div class="nav-inner">
-      <a class="nav-brand" href="#top" aria-label="返回首页"><span class="prompt-mark">&gt;_</span> BUILD<span class="dot">.SYS</span></a>
+      <a class="nav-brand" href="#top" title="返回首页"><span class="prompt-mark">&gt;_</span> BUILD<span class="dot">.SYS</span></a>
       <ul class="nav-links">
         <li><a href="#about">ABOUT</a></li>
         <li><a href="#skills">SKILLS</a></li>
@@ -77,7 +77,7 @@
           </button>
         </div>
       </div>
-      <button class="nav-cmdk" type="button" aria-label="打开命令面板（⌘K）"><span>搜索 / 跳转</span><kbd>⌘K</kbd></button>
+      <button class="nav-cmdk" type="button" title="命令面板：⌘K / Ctrl+K / 斜杠"><span>搜索 / 跳转</span><kbd>⌘K</kbd></button>
       <a class="btn-filled" href="mailto:1539598168@qq.com">CONTACT ↗</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navSheet" aria-label="打开菜单"><span></span><span></span></button>
     </div>
@@ -112,7 +112,7 @@
       <span class="hero-scan"></span>
       <span class="hero-bracket bracket-a"></span>
       <span class="hero-bracket bracket-b"></span>
-      <picture><source srcset="assets/build/build-logo.webp" type="image/webp"><img class="hero-emblem" src="assets/build/build-logo.png" alt="" width="381" height="262" decoding="async"></picture>
+      <picture><source srcset="assets/build/build-logo-336.webp" type="image/webp"><img class="hero-emblem" src="assets/build/build-logo.png" alt="" width="381" height="262" decoding="async"></picture>
     </div>
     <!-- BUILD CORE · WebGL 粒子齿轮（js/build-core.js，reduced-motion / 无 WebGL 时自动移除） -->
     <canvas class="hero-core" aria-hidden="true"></canvas>
@@ -149,7 +149,7 @@
         <div class="pass-barcode" aria-hidden="true"></div>
       </aside>
 
-      <a class="hero-scroll" href="#about" aria-label="向下滚动到关于"><span>SCROLL</span><i aria-hidden="true"></i></a>
+      <a class="hero-scroll" href="#about" title="向下滚动到关于"><span>SCROLL</span><i aria-hidden="true"></i></a>
     </div>
   </header>
 
@@ -182,7 +182,7 @@
         </div>
         <div class="reveal" data-delay="1">
           <div class="profile-chip" data-tilt>
-            <div class="avatar"><img src="resume/photo.jpg" alt="陈文杰证件照" width="514" height="720" loading="lazy" decoding="async"></div>
+            <div class="avatar"><picture><source srcset="resume/photo-avatar.webp" type="image/webp"><img src="resume/photo.jpg" alt="陈文杰证件照" width="160" height="160" loading="lazy" decoding="async"></picture></div>
             <div class="profile-meta">
               <div class="name">陈文杰 · Francis Jie</div>
               <div class="sub">GUANGZHOU · 23.13° N</div>
@@ -1062,7 +1062,7 @@
   <!-- GSAP 3.13.0 本地化：避免招聘现场网络波动导致动效增强层加载失败 -->
   <script src="vendor/gsap/gsap.min.js"></script>
   <script src="vendor/gsap/ScrollTrigger.min.js"></script>
-  <script src="js/build-core.js?v=20260907g"></script>
-  <script src="js/main.js?v=20260907g"></script>
+  <script src="js/build-core.min.js?v=20260908"></script>
+  <script src="js/main.min.js?v=20260908"></script>
 </body>
 </html>

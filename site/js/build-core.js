@@ -6,6 +6,8 @@
 (() => {
   'use strict';
 
+  /* 几何生成约 18k 点，放到首帧之后的空闲时段执行，避免抬高首次输入延迟 */
+  const init = () => {
   const canvas = document.querySelector('.hero-core');
   if (!canvas) return;
   const hero = canvas.closest('.hero') || document.body;
@@ -61,7 +63,7 @@
 
   /* 等弧长采样闭合路径：先细分求累计弧长，再按像素间距重采样，齿侧竖直段不会漏点 */
   const samplePath = (radiusAt, g, z, size, fade) => {
-    const STEPS = 4800;
+    const STEPS = 1600;   // 每齿 100 步足以还原齿形，比 4800 省 2/3 的三角函数与弧长累加
     const th = new Float32Array(STEPS + 1), cum = new Float32Array(STEPS + 1);
     let px = radiusAt(0), py = 0, len = 0;
     for (let i = 1; i <= STEPS; i++) {
@@ -102,7 +104,7 @@
       });
     }
     /* 盘面尘埃：稀疏、细、暗，给面一点"玻璃"质感 */
-    const fillN = Math.round((small ? 420 : 1100) * (g.ring === 0 ? 1 : 0.45));
+    const fillN = Math.round((small ? 300 : 1100) * (g.ring === 0 ? 1 : 0.45));
     for (let k = 0; k < fillN; k++) {
       const a = rnd() * TAU;
       const ro = outer(a);
@@ -111,7 +113,7 @@
     }
   });
   /* 外层尘埃球壳：随指针视差拉出景深 */
-  const dustN = small ? 260 : 560;
+  const dustN = small ? 180 : 560;
   for (let k = 0; k < dustN; k++) {
     const theta = rnd() * TAU;
     const phi = Math.acos(2 * rnd() - 1);
@@ -324,4 +326,7 @@
 
   canvas.classList.add('is-live');
   schedule();
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(init, { timeout: 500 });
+  else setTimeout(init, 80);
 })();

@@ -19,7 +19,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0a0a10">
-  <link rel="stylesheet" href="../css/style.css?v=20260907g">
+  <link rel="stylesheet" href="../css/style.min.css?v=20260908">
 </head>
 <body class="post-page">
 
@@ -27,7 +27,7 @@
 
   <nav class="nav" aria-label="主导航">
     <div class="nav-inner">
-      <a class="nav-brand" href="../index.html" aria-label="返回首页"><span class="prompt-mark">&gt;_</span> BUILD<span class="dot">.SYS</span></a>
+      <a class="nav-brand" href="../index.html" title="返回首页"><span class="prompt-mark">&gt;_</span> BUILD<span class="dot">.SYS</span></a>
       <ul class="nav-links">
         <li><a href="../index.html#about">ABOUT</a></li>
         <li><a href="../index.html#skills">SKILLS</a></li>
@@ -35,7 +35,7 @@
         <li><a href="../index.html#portfolio">WORK</a></li>
         <li><a href="../index.html#writing">WRITING</a></li>
       </ul>
-      <button class="nav-cmdk" type="button" aria-label="打开命令面板（⌘K）"><span>搜索 / 跳转</span><kbd>⌘K</kbd></button>
+      <button class="nav-cmdk" type="button" title="命令面板：⌘K / Ctrl+K / 斜杠"><span>搜索 / 跳转</span><kbd>⌘K</kbd></button>
       <a class="btn-filled" href="mailto:1539598168@qq.com">CONTACT ↗</a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navSheet" aria-label="打开菜单"><span></span><span></span></button>
     </div>
@@ -130,7 +130,7 @@
     </nav>
 
     <aside class="article-author">
-      <div class="aa-avatar"><img src="../resume/photo.jpg" alt="陈文杰证件照" width="514" height="720" loading="lazy" decoding="async"></div>
+      <div class="aa-avatar"><picture><source srcset="../resume/photo-avatar.webp" type="image/webp"><img src="../resume/photo.jpg" alt="陈文杰证件照" width="160" height="160" loading="lazy" decoding="async"></picture></div>
       <div class="aa-body">
         <div class="aa-name">陈文杰 · Francis Jie</div>
         <p class="aa-desc">AI Agent 开发者 · 全栈实践者。用 LangChain 编排智能体，从设计稿到生产环境独立打通全链路。</p>
@@ -157,7 +157,7 @@
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20260907g"></script>
+  <script src="../js/main.min.js?v=20260908"></script>
   <script>
     /* 阅读进度条 */
     (function () {

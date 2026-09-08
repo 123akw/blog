@@ -56,8 +56,8 @@ blog/
 │   └── 陈文杰简历(1).pdf
 └── site/                # 博客站点（纯静态，无构建步骤）
     ├── index.html       # 主页：Hero / About / Skills / Journey / Work / Archive / Writing / Life / Contact
-    ├── css/style.css    # 全站样式（设计 token + 组件 + 动效层）
-    ├── js/main.js       # 交互层：GSAP 3D 透视编排 / 满装瓶环 / coverflow / 视差 / WebAudio 唱片机
+    ├── css/style.css    # 全站样式源文件（页面引用 style.min.css，由 tools/build.sh 生成）
+    ├── js/main.js       # 交互层源文件：GSAP 3D 透视编排 / 命令面板 / 满装瓶环 / coverflow / WebAudio 唱片机（引用 main.min.js）
     ├── js/build-core.js # Hero 3D 粒子齿轮：原生 WebGL 着色器，零依赖（不引入 three.js）
     ├── vendor/gsap/     # 本地 GSAP + ScrollTrigger（禁止 CDN 依赖）
     ├── resume/          # index.html 在线简历（可打印）+ 由它导出的 陈文杰-简历.pdf
@@ -71,15 +71,16 @@ blog/
         └── multi-agent-langchain.html     # LangChain + Flow 多智能体论文流水线
 ```
 
-## 本地预览
+## 本地预览与压缩
 
-无需构建，直接打开即可：
+页面引用的是压缩后的 `css/style.min.css`、`js/main.min.js`、`js/build-core.min.js`；改完源文件后跑一次压缩（`deploy.sh` 部署前会自动跑）：
 
 ```bash
-open site/index.html
-# 或起本地服务
+./tools/build.sh                      # npx csso-cli + terser，无需全局安装
 python3 -m http.server 8000 --directory site
 ```
+
+Lighthouse（本地，2026-09-08）：桌面 100 / 100 / 100 / 100，移动 92 / 100 / 100 / 100。
 
 ## 设计要点（对应 DESIGN.md）
 
@@ -88,6 +89,7 @@ python3 -m http.server 8000 --directory site
 - **颜色像信号，不像灯带**：青色 = 交互与路径，洋红 = 当前状态与边缘，电黄 `#ffd426` 仅用于在线/实时标记
 - **布局节奏**：桌面内容宽 1320px + 左侧 80px 固定章节轨；Section 垂直节奏 132/118px（移动端 84/72px）
 - **零外部依赖**：系统字体栈分三层（压缩展示 / 几何无衬线 / 等宽状态字），GSAP 本地加载，不依赖任何 CDN；Hero 3D 用原生 WebGL 手写着色器，没有引入 three.js
+- **可读性下限**：任何标签字号 ≥9px，正文 ≥12px；对比度 ≥4.5:1（Lighthouse 无障碍 100）
 
 ## 动效层（3D 版 · 2026-09）
 
