@@ -12,7 +12,8 @@
   if (!canvas) return;
   const hero = canvas.closest('.hero') || document.body;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) { canvas.remove(); return; }
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (reduceMotion || saveData) { canvas.remove(); return; }
 
   const gl = canvas.getContext('webgl', {
     alpha: true, antialias: false, depth: false, stencil: false,

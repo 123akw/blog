@@ -289,14 +289,15 @@
           end: 'bottom 50%',
           onToggle: (self) => row.classList.toggle('route-active', self.isActive),
         });
-        /* 3D 甲板：每行随滚动从下方深处仰起、经过视口中段摊平、离开顶部时再俯下沉入 */
-        gsap.timeline({
+        /* 3D 甲板：每行随滚动从下方深处仰起、经过视口中段摊平、离开顶部时轻微俯下（手机上不做离场，正在读的行不变暗） */
+        const narrow = matchMedia('(max-width: 900px)').matches;
+        const deck = gsap.timeline({
           scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: 0.55 },
         })
           .fromTo(row,
             { rotateX: 24, z: -240, y: 72, autoAlpha: 0.12, transformPerspective: 1100, transformOrigin: '18% 50%' },
-            { rotateX: 0, z: 0, y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 0)
-          .to(row, { rotateX: -14, z: -150, y: -26, autoAlpha: 0.42, duration: 0.3, ease: 'power2.in' }, 0.7);
+            { rotateX: 0, z: 0, y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out' }, 0);
+        if (!narrow) deck.to(row, { rotateX: -10, z: -110, y: -18, autoAlpha: 0.62, duration: 0.22, ease: 'power2.in' }, 0.78);
       });
     }
     /* Contact 大字：随滚动从底部深处仰起摊平 */

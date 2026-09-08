@@ -1,5 +1,14 @@
 # 二次元程序员简历博客改版进度
 
+## 跨平台字体 / 文章页与简历页审计 / 细项（2026-09-08）
+
+- 展示字体：`--font-display` 原首选 Arial Narrow / DIN Condensed，Windows 与 Android 大多没有，标题会退成普通无衬线。自托管 Barlow Condensed 800 Latin 子集（OFL，14.7KB woff2，`assets/fonts/`，附 README 说明来源与许可）置于字体栈首位，`font-display: swap`，首页 preload；中文仍走系统字体。真机 GPU 截图：盖章标题 / 登机卡 / 移动菜单全部命中新字体，无溢出。
+- 文章页 Lighthouse 98→100（补 `<main>` 地标）；简历页对比度：琥珀深色 #d97706→#b45309、意向胶囊改深字浅底、角色胶囊字色 #0284c7→#075985，补 meta description，证件照改 272px WebP（3.5KB，替代 58KB）；PDF 重新导出。简历页 SEO 项 is-crawlable 为有意 noindex，保留。
+- 目录链接色 #6f7e97→#8393ad；favicon.ico（32px PNG-in-ICO）作为 SVG 图标的回退；`navigator.connection.saveData` 开启时不加载 WebGL。
+- Journey 3D 甲板：离场俯角 −14°→−10°、透明度 0.42→0.62、起点 0.7→0.78；≤900px 不做离场，避免手机上正在读的行变暗。
+- Lighthouse（桌面）：首页 100 / 100 / 100 / 100，文章页 100 / 100 / 100 / 100，简历页 100 / 100 / 100 / 66（仅 noindex 扣分）。qa.py 桌面 / 移动 console 0、溢出 0。
+- 未做 / 待裁决：未提交、未部署；nginx webp/svg 缓存头仍待点头。
+
 ## 性能与可读性 · Lighthouse 驱动（2026-09-08）
 
 - 基线（本地 http.server，Lighthouse 13 via npx，Chrome 152）：桌面 98 / 95 / 100 / 100，移动 91 / 95。扣分项：页脚文字对比度 4.45:1、三处可见文本与 aria-label 不一致（品牌、⌘K 按钮、SCROLL）、About 头像用 514×720 原图渲染 72px、Build 徽章过大、CSS/JS 未压缩（阻塞渲染 390ms）、WebGL 几何在脚本加载时同步生成抬高首次输入延迟（桌面 220ms、移动 650ms）。
